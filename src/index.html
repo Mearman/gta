@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 Endings Flowchart</title>
+<meta name="claude:search" content="An interactive, responsive decision tree of the endings of Grand Theft Auto VI, with spoilers. Branches show the choices and stat checks that lead to each of 13 endings; outcome filters highlight endings that share an outcome, such as both characters dying. Also known as a GTA 6 endings guide or branching story map.">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt" aria-describedby="gd">
+  <div class="gatebox">
+    <h2 id="gt">Spoilers ahead</h2>
+    <p id="gd">This page shows every ending of Grand Theft Auto VI and how to reach each one, including how the story finishes.</p>
+    <button class="btn" id="gate-ok" type="button">I understand, show me the spoilers</button>
+  </div>
+</div>
+<div class="page" id="page">
+  <header>
+    <h1>GTA 6 endings: flowchart</h1>
+    <p>Spoilers. Built from fan guides that disagree in places; details may be wrong.</p>
+  </header>
+
+  <section class="state panel" aria-labelledby="sh">
+    <div class="phead"><h2 id="sh">Starting state</h2><button class="btn small" id="clear-state" type="button">Clear</button></div>
+    
+    <div class="scales" id="scales" role="group" aria-label="Starting state levels"></div>
+  </section>
+
+  <aside class="side">
+    <section class="panel" aria-labelledby="fh">
+      <div class="phead"><h2 id="fh">Shared outcomes</h2><button class="btn small" id="clear" type="button">Clear</button></div>
+      <div class="onodes" id="onodes" role="group" aria-label="Outcome nodes"></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+  </aside>
+
+  <main>
+    <section class="panel centre" id="centre" data-view="hybrid" aria-labelledby="ch">
+      <div class="phead">
+        <h2 id="ch">Decision tree: Protective Custody</h2>
+        <div class="ctl">
+          <span class="seg" role="group" aria-label="View"><span class="seglabel">View</span><button type="button" id="t-hybrid" aria-pressed="true">Diagram</button><button type="button" id="t-matrix" aria-pressed="false">Table</button></span>
+          <span class="seg" role="group" aria-label="Old views" hidden><span class="seglabel">View</span><button type="button" id="v-map" aria-pressed="true">Map</button><button type="button" id="v-circuit" aria-pressed="false">Circuit</button><button type="button" id="v-hybrid" aria-pressed="false">Hybrid</button><button type="button" id="v-flow" aria-pressed="false">Flow</button><button type="button" id="v-lanes" aria-pressed="false">Lanes</button><button type="button" id="v-path" aria-pressed="false">Path</button><button type="button" id="v-ribbons" aria-pressed="false">Ribbons</button><button type="button" id="v-tree" aria-pressed="false">Tree</button><button type="button" id="v-matrix" aria-pressed="false">Matrix</button></span>
+          <button class="btn small" id="clear-tree" type="button">Clear</button>
+          <span class="hcount" id="hcount" aria-hidden="true"></span>
+          <span class="seg wide-only links-ctl" hidden role="group" aria-label="Links shown"><span class="seglabel">Links</span><button type="button" id="links-all" aria-pressed="true">All</button><button type="button" id="links-sel" aria-pressed="false">Selected</button></span>
+          <span class="seg tree-only" role="group" aria-label="Fold decisions" hidden><button type="button" id="expand">Expand</button><button type="button" id="collapse">Collapse</button></span>
+        </div>
+      </div>
+      <div class="viewwrap" id="viewwrap">
+        <ul class="tree" id="tree" data-v="tree" aria-label="Decision tree of endings"></ul>
+        <div class="flowscroll" id="flow" data-v="flow"></div>
+        <div class="alt" id="lanes" data-v="lanes"></div>
+        <div class="alt" id="path" data-v="path"></div>
+        <div class="alt" id="ribbons" data-v="ribbons"></div>
+        <div class="alt" id="map" data-v="map"></div>
+        <div class="alt" id="circuit" data-v="circuit"></div>
+        <div class="alt" id="hybrid" data-v="hybrid"></div>
+        <div class="matscroll" id="matrix" data-v="matrix"></div>
+      </div>
+    </section>
+  </main>
+  <svg id="links" aria-hidden="true" focusable="false"></svg>
+
+</div>
+
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

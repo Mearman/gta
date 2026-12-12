@@ -1,0 +1,531 @@
+{
+  "start": {
+    "name": "Start: Protective Custody",
+    "text": "Chapter 5. Mendez lies wounded on his armoured truck. Relationship, profiles and savings are already set."
+  },
+  "outcomeGroups": [
+    {
+      "key": "jason",
+      "label": "Jason's fate"
+    },
+    {
+      "key": "lucia",
+      "label": "Lucia's fate"
+    },
+    {
+      "key": "tommy",
+      "label": "Tommy's fate"
+    },
+    {
+      "key": "after",
+      "label": "The money"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "jfree",
+      "group": "jason",
+      "label": "Jason is at large",
+      "short": "At large",
+      "desc": "Escapes while Lucia is arrested, and is never caught"
+    },
+    {
+      "key": "jarrest",
+      "group": "jason",
+      "label": "Jason is arrested",
+      "short": "Arrested",
+      "desc": "Surrenders on the bridge so Lucia can jump; Family Reunion frees him after two years"
+    },
+    {
+      "key": "jdie",
+      "group": "jason",
+      "label": "Jason dies",
+      "short": "Dies",
+      "desc": "Shot on the bridge or roof, or executed in the swamp"
+    },
+    {
+      "key": "llive",
+      "group": "lucia",
+      "label": "Lucia lives",
+      "short": "Lives",
+      "desc": "Signs Abe's deal or jumps free"
+    },
+    {
+      "key": "ldie",
+      "group": "lucia",
+      "label": "Lucia dies",
+      "short": "Dies",
+      "desc": "Shot on the bridge or roof, or executed in the swamp"
+    },
+    {
+      "key": "tboth",
+      "group": "tommy",
+      "label": "Tommy is with both parents",
+      "short": "With both parents",
+      "desc": "Lucia raises him and Jason rejoins them on release"
+    },
+    {
+      "key": "twith",
+      "group": "tommy",
+      "label": "Tommy is with Lucia",
+      "short": "With Lucia",
+      "desc": "She raises him while Jason is in prison or at large"
+    },
+    {
+      "key": "talone",
+      "group": "tommy",
+      "label": "Tommy grows up without them",
+      "short": "Without his parents",
+      "desc": "Both parents dead, or Lucia goes free without him"
+    },
+    {
+      "key": "mfree",
+      "group": "after",
+      "label": "The savings buy Jason's release",
+      "short": "Buys Jason's release",
+      "desc": "Lucia pays $2.5M of the grown savings to free Jason; about $292k is left for the family"
+    },
+    {
+      "key": "mkeep",
+      "group": "after",
+      "label": "The family keeps the $2M",
+      "short": "Family keeps $2M",
+      "desc": "Lucia receives the savings and buys a home for herself and Tommy"
+    },
+    {
+      "key": "lorena",
+      "group": "after",
+      "label": "$2M reaches Lorena",
+      "desc": "Abe delivers the savings to Lucia's aunt for Tommy"
+    },
+    {
+      "key": "mlow",
+      "group": "after",
+      "label": "Under $2M saved",
+      "short": "Under $2M",
+      "desc": "The ending needs savings below the $2M goal, so there is no fortune to pass on"
+    },
+    {
+      "key": "munk",
+      "group": "after",
+      "label": "Money not stated",
+      "short": "Not stated",
+      "desc": "The ending happens at any savings level. A $2M scene for the swamp ending is only a rumour"
+    }
+  ],
+  "levels": {
+    "relationship": [
+      "Running on Empty",
+      "Not So Hot",
+      "Crazy in Love",
+      "Hot Together"
+    ],
+    "savings": [
+      "Under $500k",
+      "$500k",
+      "$2M"
+    ]
+  },
+  "aliases": {
+    "< $2M": [
+      "Under $500k",
+      "$500k"
+    ]
+  },
+  "tree": {
+    "choice": "Shoot Mendez or take his deal?",
+    "branches": [
+      {
+        "answer": "Shoot",
+        "then": {
+          "check": "relationship",
+          "branches": [
+            {
+              "answer": "Crazy in Love / Hot Together",
+              "then": {
+                "choice": "Bridge: Swim for It or No Surrender?",
+                "branches": [
+                  {
+                    "answer": "Swim for It",
+                    "then": {
+                      "check": "jprofile",
+                      "branches": [
+                        {
+                          "answer": "Violent / Psycho / Irredeemable",
+                          "then": {
+                            "check": "savings",
+                            "creditsOf": "Dead Fish",
+                            "branches": [
+                              {
+                                "answer": "< $2M",
+                                "then": {
+                                  "ending": "Dead Fish",
+                                  "text": "Jason gets out armed and police shoot both on the bridge. Tommy stays with Lucia's family. Sources disagree on whether one of the two being Violent or worse is enough, or whether both must be.",
+                                  "outcomes": [
+                                    "jdie",
+                                    "ldie",
+                                    "talone",
+                                    "mlow"
+                                  ],
+                                  "creditsScene": "2 Years Later",
+                                  "rank": "Bad"
+                                }
+                              },
+                              {
+                                "answer": "$2M",
+                                "then": {
+                                  "ending": "Dead Fish, rich",
+                                  "text": "Both shot on the bridge. Two years later Abe delivers the $2M to Lorena, who buys a bigger home for Tommy.",
+                                  "outcomes": [
+                                    "jdie",
+                                    "ldie",
+                                    "talone",
+                                    "lorena"
+                                  ],
+                                  "creditsScene": "A Secured Future",
+                                  "rank": "Bad"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "answer": "Professional / Hardened",
+                          "then": {
+                            "check": "lprofile",
+                            "branches": [
+                              {
+                                "answer": "Professional / Hardened",
+                                "then": {
+                                  "check": "savings",
+                                  "creditsOf": "Busted",
+                                  "branches": [
+                                    {
+                                      "answer": "< $2M",
+                                      "then": {
+                                        "ending": "Jason Takes the Fall",
+                                        "text": "Jason stays behind and is arrested so Lucia can jump. She takes immunity, raises Tommy and visits Jason in prison.",
+                                        "outcomes": [
+                                          "jarrest",
+                                          "llive",
+                                          "twith",
+                                          "mlow"
+                                        ],
+                                        "creditsScene": "Takes the Fall",
+                                        "rank": "Good"
+                                      }
+                                    },
+                                    {
+                                      "answer": "$2M",
+                                      "then": {
+                                        "ending": "Family Reunion",
+                                        "text": "Jason is arrested so Lucia can jump. Two years later she pays $2.5M of the grown savings for his release and the family leaves together. Also known as Happily Ever After.",
+                                        "outcomes": [
+                                          "jarrest",
+                                          "llive",
+                                          "tboth",
+                                          "mfree"
+                                        ],
+                                        "creditsScene": "Family Reunion",
+                                        "rank": "Best"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "answer": "Violent / Psycho / Irredeemable",
+                                "then": {
+                                  "dispute": "Jason low, Lucia high. One source gives Dead Fish, and repeats a rumour that Lucia surrenders while Jason jumps and later visits her in prison. The other does not cover this mix."
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "answer": "No Surrender",
+                    "then": {
+                      "check": "savings",
+                      "creditsOf": "Bonnie & Clyde",
+                      "branches": [
+                        {
+                          "answer": "< $2M",
+                          "then": {
+                            "ending": "Bonnie & Clyde",
+                            "text": "Any profile. They drive at the roadblock and die holding hands. Tommy is raised by Lucia's family.",
+                            "outcomes": [
+                              "jdie",
+                              "ldie",
+                              "talone",
+                              "mlow"
+                            ],
+                            "creditsScene": "2 Years Later",
+                            "rank": "Bad"
+                          }
+                        },
+                        {
+                          "answer": "$2M",
+                          "then": {
+                            "ending": "Bonnie & Clyde, rich",
+                            "text": "They die at the roadblock. Two years later Abe delivers the $2M to Lorena for Tommy.",
+                            "outcomes": [
+                              "jdie",
+                              "ldie",
+                              "talone",
+                              "lorena"
+                            ],
+                            "creditsScene": "A Secured Future",
+                            "rank": "Bad"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "answer": "Running on Empty / Not So Hot",
+              "then": {
+                "check": "lprofile",
+                "branches": [
+                  {
+                    "answer": "Professional / Hardened",
+                    "then": {
+                      "check": "jprofile",
+                      "branches": [
+                        {
+                          "answer": "Professional / Hardened",
+                          "then": {
+                            "check": "savings",
+                            "creditsOf": "Separate Ways",
+                            "branches": [
+                              {
+                                "answer": "Under $500k",
+                                "then": {
+                                  "dispute": "Both low, under $500k saved. One source gives Jason Escapes with Rocco at any amount under $2M. The other says the rooftop shootout happens instead."
+                                }
+                              },
+                              {
+                                "answer": "$500k",
+                                "then": {
+                                  "ending": "Jason Escapes with Rocco",
+                                  "text": "No prompt. Lucia is arrested buying Jason time, then pardoned, and raises Tommy. Two years later Jason leaves a bag of cash at her door and drives off with the dog Rocco. The main scene is also known as Separate Ways.",
+                                  "outcomes": [
+                                    "jfree",
+                                    "llive",
+                                    "twith",
+                                    "mlow"
+                                  ],
+                                  "creditsScene": "Rocco escape",
+                                  "rank": "Secret"
+                                }
+                              },
+                              {
+                                "answer": "$2M",
+                                "then": {
+                                  "ending": "Jason Watches from Afar",
+                                  "text": "No prompt. Lucia is pardoned and buys a home with the savings. Jason watches her and Tommy from a distance, then leaves Leonida with Rocco.",
+                                  "outcomes": [
+                                    "jfree",
+                                    "llive",
+                                    "twith",
+                                    "mkeep"
+                                  ],
+                                  "creditsScene": "Watches from Afar"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "answer": "Violent / Psycho / Irredeemable",
+                          "then": {
+                            "dispute": "Jason high, Lucia low. One source, which only looks at Lucia's profile, gives Jason Escapes. The other says the rooftop shootout happens when either is Violent or worse."
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "answer": "Violent / Psycho / Irredeemable",
+                    "then": {
+                      "choice": "Rooftop: Stay Down or Defend Jason?",
+                      "branches": [
+                        {
+                          "answer": "Stay Down",
+                          "then": {
+                            "check": "savings",
+                            "creditsOf": "The Sacrifice",
+                            "branches": [
+                              {
+                                "answer": "< $2M",
+                                "then": {
+                                  "ending": "The Sacrifice",
+                                  "text": "Jason is shot shielding Lucia. She takes the deal but leaves Tommy with Lorena and goes back to robbery. The main scene is also known as Sacrificial Lamb.",
+                                  "outcomes": [
+                                    "jdie",
+                                    "llive",
+                                    "talone",
+                                    "mlow"
+                                  ],
+                                  "creditsScene": "Grand Theft Auto. Again.",
+                                  "rank": "Bittersweet"
+                                }
+                              },
+                              {
+                                "answer": "$2M",
+                                "then": {
+                                  "ending": "The Sacrifice, rich",
+                                  "text": "Jason is shot shielding Lucia. Two years later she has Abe deliver the savings to her family, watches them from a distance and rides away.",
+                                  "outcomes": [
+                                    "jdie",
+                                    "llive",
+                                    "talone",
+                                    "lorena"
+                                  ],
+                                  "creditsScene": "Moving on to Liberty City",
+                                  "rank": "Bittersweet"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "answer": "Defend Jason",
+                          "then": {
+                            "check": "savings",
+                            "creditsOf": "Defend Jason",
+                            "branches": [
+                              {
+                                "answer": "< $2M",
+                                "then": {
+                                  "ending": "Defend Jason",
+                                  "text": "Lucia opens fire to protect Jason and both are killed. Tommy stays with Lucia's family. Also known as Suicidal Tendencies.",
+                                  "outcomes": [
+                                    "jdie",
+                                    "ldie",
+                                    "talone",
+                                    "mlow"
+                                  ],
+                                  "creditsScene": "2 Years Later",
+                                  "rank": "Bad"
+                                }
+                              },
+                              {
+                                "answer": "$2M",
+                                "then": {
+                                  "ending": "Defend Jason, rich",
+                                  "text": "Both are killed in the shootout. Two years later Abe delivers the $2M to Lorena for Tommy.",
+                                  "outcomes": [
+                                    "jdie",
+                                    "ldie",
+                                    "talone",
+                                    "lorena"
+                                  ],
+                                  "creditsScene": "A Secured Future",
+                                  "rank": "Bad"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "answer": "Take deal",
+        "then": {
+          "check": "jprofile",
+          "branches": [
+            {
+              "answer": "Violent / Psycho / Irredeemable",
+              "then": {
+                "ending": "Méndez's Deal",
+                "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Sources agree when Jason is high and Lucia is low; with Lucia high only one does. A $2M scene is a rumour.",
+                "outcomes": [
+                  "jdie",
+                  "ldie",
+                  "talone",
+                  "munk"
+                ],
+                "rank": "Worst",
+                "variant": {
+                  "of": "Méndez's Deal",
+                  "group": "mendez",
+                  "status": "Agreed",
+                  "label": "Jason high"
+                }
+              }
+            },
+            {
+              "answer": "Professional / Hardened",
+              "then": {
+                "check": "lprofile",
+                "branches": [
+                  {
+                    "answer": "Violent / Psycho / Irredeemable",
+                    "then": {
+                      "ending": "Méndez's Deal (disputed, Lucia high)",
+                      "text": "Jason low, Lucia high. One source gives the swamp because one of them is Violent or worse. The other requires Lucia to be low.",
+                      "outcomes": [
+                        "jdie",
+                        "ldie",
+                        "talone",
+                        "munk"
+                      ],
+                      "rank": "Worst",
+                      "variant": {
+                        "of": "Méndez's Deal",
+                        "group": "mendez",
+                        "status": "Disputed",
+                        "label": "Jason low, Lucia high"
+                      }
+                    }
+                  },
+                  {
+                    "answer": "Professional / Hardened",
+                    "then": {
+                      "check": "relationship",
+                      "branches": [
+                        {
+                          "answer": "Running on Empty / Not So Hot",
+                          "then": {
+                            "ending": "Méndez's Deal (disputed, both low)",
+                            "text": "Both low and broken up. One source gives the swamp whenever Lucia is low. The other says this couple gets a rooftop ending instead. If they are still together there is no choice: Jason shoots Mendez.",
+                            "outcomes": [
+                              "jdie",
+                              "ldie",
+                              "talone",
+                              "munk"
+                            ],
+                            "rank": "Worst",
+                            "variant": {
+                              "of": "Méndez's Deal",
+                              "group": "mendez",
+                              "status": "Disputed",
+                              "label": "Both low, broken up"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
