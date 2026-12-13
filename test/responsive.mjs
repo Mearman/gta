@@ -3,10 +3,9 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { after, before, describe, it } from "node:test";
-import { SPOILER_KEY, startHarness } from "./helpers.mjs";
+import { SPOILER_KEY, TAP_TARGET, clippedText, expectNothing, sidewaysScroll, smallTargets, startHarness, wireCount } from "./helpers.mjs";
 
 const REPO_URL = "https://github.com/Mearman/gta";
-const TAP_TARGET = 44;
 
 const PORTRAIT = [[320, 568], [375, 667], [390, 844], [414, 896], [768, 1024]];
 const LANDSCAPE = [[667, 375], [812, 375], [1024, 768]];
@@ -56,55 +55,6 @@ async function open(width, height, touch) {
   return { context, page, errors };
 }
 
-// text cut off by its own box or an ancestor, an ellipsis in use, or text pushed outside the window
-async function clippedText(page) {
-  return page.evaluate(() => {
-    const out = [];
-    const hidden = (cs) => cs.overflowX === "hidden" || cs.overflowX === "clip";
-    for (const el of document.querySelectorAll("body *")) {
-      if (!(el instanceof HTMLElement) || el.closest("svg") !== null) { continue; }
-      const cs = getComputedStyle(el);
-      const r = el.getBoundingClientRect();
-      if (cs.display === "none" || cs.visibility === "hidden" || r.width <= 1 || r.height <= 1) { continue; }
-      const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() !== "");
-      if (!own) { continue; }
-      const name = `${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 30)}"`;
-      if ((hidden(cs) || cs.textOverflow === "ellipsis") && el.scrollWidth > el.clientWidth + 1) { out.push(`self ${name}`); }
-      for (let a = el.parentElement; a !== null && a !== document.body; a = a.parentElement) {
-        if (!hidden(getComputedStyle(a))) { continue; }
-        const ar = a.getBoundingClientRect();
-        if (r.right > ar.right + 1 || r.left < ar.left - 1) { out.push(`ancestor ${name}`); break; }
-      }
-      if (r.right > innerWidth + 1 || r.left < -1) { out.push(`window ${name}`); }
-    }
-    return out;
-  });
-}
-
-async function smallTargets(page) {
-  return page.evaluate((min) => {
-    const out = [];
-    for (const el of document.querySelectorAll("a[href], button, input, select, [role=button]")) {
-      const cs = getComputedStyle(el);
-      const r = el.getBoundingClientRect();
-      if (cs.display === "none" || cs.visibility === "hidden" || r.width <= 1 || r.height <= 1 || el.closest("[hidden]") !== null) { continue; }
-      if (r.width < min - 0.5 || r.height < min - 0.5) { out.push(`${el.tagName.toLowerCase()}.${el.className} ${Math.round(r.width)}x${Math.round(r.height)} "${el.textContent.trim().slice(0, 24)}"`); }
-    }
-    return out;
-  }, TAP_TARGET);
-}
-
-async function sidewaysScroll(page) {
-  return page.evaluate(() => {
-    const out = [];
-    if (document.documentElement.scrollWidth > innerWidth) { out.push(`page ${document.documentElement.scrollWidth} > ${innerWidth}`); }
-    for (const el of document.querySelectorAll("#viewwrap, #hybrid, #matrix, .mtx, .state, .side, main, .centre")) {
-      if (el.scrollWidth > el.clientWidth + 1) { out.push(`${el.id || el.className} ${el.scrollWidth} > ${el.clientWidth}`); }
-    }
-    return out;
-  });
-}
-
 async function headerLink(page, touch) {
   const link = page.locator(`header a[href="${REPO_URL}"]`);
   assert.equal(await link.count(), 1, "the header has one link to the repository");
@@ -147,12 +97,6 @@ async function openEveryEnding(page) {
     }
   }
   return seen;
-}
-
-// wires are redrawn on the next frame after a change
-async function wireCount(page) {
-  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-  return page.locator("#links path").count();
 }
 
 // the page is a centred column no wider than COLUMN_MAX from COLUMN_FROM up, and wires drawn after a choice stay inside it
@@ -198,10 +142,6 @@ async function checkCompactState(page, w) {
   });
   assert.ok(st.height <= COMPACT_STATE.maxHeight, `the starting-state panel is ${Math.round(st.height)}px tall`);
   assert.ok(st.rows < st.pills, "pills share rows");
-}
-
-function expectNothing(list, what) {
-  assert.deepEqual(list, [], `${what}: ${list.join("; ")}`);
 }
 
 // ---- theme ----

@@ -530,13 +530,13 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;ali
 header h1{grid-column:1}
 header p{grid-column:1 / -1}
 .hbtns{grid-column:2;grid-row:1;display:flex;gap:8px}
-.repo,.theme{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;cursor:pointer;font:inherit;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:.8rem;font-weight:600;text-decoration:none}
-.repo:hover,.theme:hover{background:var(--c-efece1)}
-.repo:focus-visible,.theme:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.repo,.theme,.spoilers{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;cursor:pointer;font:inherit;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:.8rem;font-weight:600;text-decoration:none}
+.repo:hover,.theme:hover,.spoilers:hover{background:var(--c-efece1)}
+.repo:focus-visible,.theme:focus-visible,.spoilers:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .theme .ticon{display:none}
-.theme[data-mode="auto"] .t-auto,.theme[data-mode="light"] .t-light,.theme[data-mode="dark"] .t-dark{display:block}
-@media (max-width:420px){.btnlabel{display:none}.repo,.theme{justify-content:center;padding:0;width:44px}}
-@media (min-width:1240px){header{display:flex}.hbtns{order:1;flex:none}.repo,.theme{min-height:32px;padding:0 10px}}
+.theme[data-mode="auto"] .t-auto,.theme[data-mode="light"] .t-light,.theme[data-mode="dark"] .t-dark,.spoilers[data-mode="shown"] .t-shown,.spoilers[data-mode="hidden"] .t-hidden{display:block}
+@media (max-width:420px){.btnlabel{display:none}.repo,.theme,.spoilers{justify-content:center;padding:0;width:44px}}
+@media (min-width:1240px){header{display:flex}.hbtns{order:1;flex:none}.repo,.theme,.spoilers{min-height:32px;padding:0 10px}}
 
 /* Below 1240px the page is one column: the starting state on top, the diagram in the middle and the shared outcomes
    underneath. The wires run down the margins, so every block keeps a margin as wide as its lanes. */
@@ -611,3 +611,17 @@ header p{grid-column:1 / -1}
   .jump{flex-wrap:nowrap;padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
   .jump-count{flex:0 1 auto}
 }
+
+/* the first-screen choice */
+.gatesub{margin:0 0 16px}
+.gatebtns{display:flex;flex-wrap:wrap;gap:10px}
+.gatebtns .btn{flex:1 1 180px}
+/* Hide spoilers: a node is blurred until the reader reveals it; a table row blurs its cells, which a row cannot carry itself */
+.veil{filter:blur(7px);user-select:none;-webkit-user-select:none}
+tr.veil{filter:none}
+tr.veil > td{filter:blur(7px)}
+.veil[aria-disabled="true"]{cursor:not-allowed}
+
+/* in the narrower desktop title bar the repository link, and below 1300px the spoilers button, keep their icons only, so that the note beside the title still fits on one line */
+@media (min-width:1240px) and (max-width:1499px){.repo .btnlabel{display:none}.repo{width:32px;padding:0;justify-content:center}}
+@media (min-width:1240px) and (max-width:1299px){.spoilers .btnlabel{display:none}.spoilers{width:32px;padding:0;justify-content:center}}
