@@ -11,8 +11,12 @@ const TAP_TARGET = 44;
 const SPOILER_KEY = "gta6-endings-spoiler-ack";
 
 const PORTRAIT = [[320, 568], [375, 667], [390, 844], [414, 896], [768, 1024]];
-const LANDSCAPE = [[667, 375], [812, 375]];
+const LANDSCAPE = [[667, 375], [812, 375], [1024, 768]];
 const DESKTOP = [[1440, 900], [1280, 800], [1920, 1200]];
+// the starting-state panel is compact on common phone widths, and pages are a centred column on tablets
+const COMPACT_STATE = { widths: [375, 390], maxHeight: 720 };
+const COLUMN_MAX = 720;
+const COLUMN_FROM = 720;
 
 const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 const data = JSON.parse(await readFile(new URL("../data/endings.json", import.meta.url), "utf8"));
@@ -165,6 +169,40 @@ async function wireCount(page) {
   return page.locator("#links path").count();
 }
 
+// the page is a centred column no wider than COLUMN_MAX from COLUMN_FROM up, and wires drawn after a choice stay inside it
+async function checkColumn(page) {
+  const col = await page.evaluate(() => { const r = document.querySelector(".page").getBoundingClientRect(); return { width: r.width, left: r.left, right: innerWidth - r.right }; });
+  assert.ok(col.width <= COLUMN_MAX + 0.5, `the page is ${col.width}px wide`);
+  assert.ok(Math.abs(col.left - col.right) <= 1, "the column is centred");
+  await page.locator(".scales .snode", { hasText: "Hot Together" }).click();
+  assert.ok((await wireCount(page)) > 0, "a choice draws wires");
+  const outside = await page.evaluate(() => {
+    const r = document.querySelector(".page").getBoundingClientRect();
+    return [...document.querySelectorAll("#links > g")].filter((g) => { const b = g.getBoundingClientRect(); return b.left < r.left - 1 || b.right > r.right + 1; }).length;
+  });
+  assert.equal(outside, 0, "the wires stay inside the page");
+  await page.locator("#clear-state").click();
+}
+
+// a bar stays at the bottom with a jump button per section and the number of endings still possible
+async function checkJumpBar(page) {
+  const height = page.viewportSize().height;
+  const bar = page.locator("nav.jump");
+  assert.ok(await bar.isVisible(), "the jump bar is visible");
+  assert.match(await bar.locator(".jump-count").innerText(), /^\d+ confirmed endings$/, "the bar counts the endings");
+  for (const [label, target] of [["Outcomes", ".side"], ["Inputs", ".state"], ["Diagram", "#centre"]]) {
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
+    const box = await bar.boundingBox();
+    assert.ok(Math.abs(box.y + box.height - height) <= 1, "the jump bar stays at the bottom of the window");
+    await bar.getByRole("button", { name: label }).click();
+    await page.waitForFunction(([sel, vh]) => { const t = document.querySelector(sel).getBoundingClientRect().top; return t >= -24 && t <= vh / 2; }, [target, height]);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.locator(".scales .snode", { hasText: "Hot Together" }).click();
+  assert.match(await bar.locator(".jump-count").innerText(), /^\d+ of \d+ endings possible$/, "the bar follows the choice");
+  await page.locator("#clear-state").click();
+}
+
 function expectNothing(list, what) {
   assert.deepEqual(list, [], `${what}: ${list.join("; ")}`);
 }
@@ -178,6 +216,18 @@ describe("portrait phones and tablets", () => {
         expectNothing(await sidewaysScroll(page), "sideways scroll");
         expectNothing(await clippedText(page), "clipped text");
         expectNothing(await smallTargets(page), "targets under the tap size");
+        if (COMPACT_STATE.widths.includes(w)) {
+          const st = await page.evaluate(() => {
+            const pills = [...document.querySelectorAll(".scale .snode")];
+            return { height: document.querySelector(".state").getBoundingClientRect().height, rows: new Set(pills.map((p) => Math.round(p.getBoundingClientRect().top))).size, pills: pills.length };
+          });
+          assert.ok(st.height <= COMPACT_STATE.maxHeight, `the starting-state panel is ${Math.round(st.height)}px tall`);
+          assert.ok(st.rows < st.pills, "pills share rows");
+        }
+        if (w >= COLUMN_FROM) { await checkColumn(page); }
+        await checkJumpBar(page);
+        await page.reload();
+        await page.waitForSelector("#hybrid .erow");
         // inputs on top, then the diagram, then the outcomes; the diagram itself runs the same way
         const y = await page.evaluate(() => {
           const top = (s) => document.querySelector(s).getBoundingClientRect();
@@ -227,6 +277,9 @@ describe("landscape phones", () => {
         await headerLink(page, true);
         expectNothing(await sidewaysScroll(page), "sideways scroll");
         expectNothing(await clippedText(page), "clipped text");
+        expectNothing(await smallTargets(page), "targets under the tap size");
+        if (w >= COLUMN_FROM) { await checkColumn(page); }
+        await checkJumpBar(page);
         assert.deepEqual(errors, [], "no console errors");
       } finally { await context.close(); }
     });
