@@ -923,6 +923,7 @@
     if (v === "circuit") { window.requestAnimationFrame(function () { if (document.getElementById("circuit").clientWidth !== circW) { buildCircuit(); refresh(); } }); }
     if (v === "map") { window.requestAnimationFrame(function () { if (document.getElementById("map").clientWidth !== mapW) { buildMap(); refresh(); } }); }
     centreEl.setAttribute("data-view", v);
+    syncAddress();
     setLinks(viewLinks[v]);
     VIEWS.forEach(function (k) { document.getElementById("v-" + k).setAttribute("aria-pressed", k === v ? "true" : "false"); });
     ["hybrid", "matrix"].forEach(function (k) { document.getElementById("t-" + k).setAttribute("aria-pressed", k === v ? "true" : "false"); });
@@ -2746,6 +2747,7 @@
   }
 
   function refresh() {
+    syncAddress();
     var any = selected.length > 0 || (Object.keys(picked).length > 0 || pathPick[0] !== null) || fset() !== null;
     var hits = 0;
     var total = real.length;
@@ -2837,7 +2839,76 @@
   Array.prototype.forEach.call(document.querySelectorAll(".state, .side"), function (p) { p.addEventListener("scroll", schedule, { passive: true }); syncWheel(p); });
   window.addEventListener("resize", schedule);
   if (typeof ResizeObserver !== "undefined") { new ResizeObserver(schedule).observe(pageEl); }
+  // ---- the address follows the selection ----
+  // The query string is written from the state after every change and read once at start, so a link restores what was
+  // chosen. Parameters, in this order: jprofile, lprofile, savings and relationship (a level each), out (outcome keys,
+  // comma separated), dec (the first decision option, then the second), end (an open ending), edge and edgeEnds (a wire or
+  // gate and the endings it covers, separated by "|") and view=table. The theme is not part of it.
+  var ADDRESS_INPUTS = ["jprofile", "lprofile", "savings", "relationship"];
+  var addressReady = false;
+  // an ending is named in the address by its name; the rows that say the guides disagree share a name, so each of those
+  // also carries its place among them, counted in tree order
+  function endingId(e) {
+    if (e.gap === false) { return e.name; }
+    return e.name + "#" + endings.filter(function (o) { return o.gap && o.name === e.name; }).indexOf(e);
+  }
+  function addressQuery() {
+    var q = new URLSearchParams();
+    ADDRESS_INPUTS.forEach(function (c) { if (picked[c] !== undefined) { q.set(c, picked[c]); } });
+    if (selected.length > 0) { q.set("out", selected.join(",")); }
+    if (pathPick[0] !== null) { q.set("dec", pathPick[1] === null ? pathPick[0] : pathPick[0] + "," + pathPick[1]); }
+    if (focus !== null) {
+      q.set("end", endingId(focus));
+    } else if (group !== null && groupEl !== null && typeof groupEl.key === "string" && groupEl.key.indexOf("dec|") !== 0) {
+      // a wire between decisions is named by its drawn path, which is not stable, so only the other wires and gates are kept
+      q.set("edge", groupEl.key);
+      q.set("edgeEnds", group.map(endingId).join("|"));
+    }
+    if (view === "matrix") { q.set("view", "table"); }
+    var text = q.toString().replace(/%2C/g, ",").replace(/%7C/g, "|");
+    return text === "" ? "" : "?" + text;
+  }
+  function syncAddress() {
+    if (addressReady !== true) { return; }
+    var next = window.location.pathname + addressQuery() + window.location.hash;
+    if (next === window.location.pathname + window.location.search + window.location.hash) { return; }
+    try { window.history.replaceState(null, "", next); } catch (err) { /* a sandboxed frame may not change its address */ }
+  }
+  // reads the address into the selection; anything it does not recognise is ignored. Returns the view to start in
+  function applyAddress() {
+    var q = new URLSearchParams(window.location.search);
+    var byId = function (id) { return endings.filter(function (e) { return endingId(e) === id; })[0]; };
+    var end = q.get("end") === null ? undefined : byId(q.get("end"));
+    var names = q.get("edgeEnds") === null ? [] : q.get("edgeEnds").split("|");
+    var ends = names.map(byId);
+    var key = q.get("edge");
+    if (end !== undefined) {
+      focus = end;
+    } else if (key !== null && key !== "" && key.indexOf("dec|") !== 0 && ends.length > 0 && ends.every(function (e) { return e !== undefined; })) {
+      if (groupTokens[key] === undefined) { groupTokens[key] = { key: key }; }
+      group = ends; groupEl = groupTokens[key];
+    } else {
+      ADDRESS_INPUTS.forEach(function (c) {
+        var v = q.get(c);
+        if (v !== null && stateEls.some(function (n) { return n.cat === c && n.label === v; })) { picked[c] = v; }
+      });
+      (q.get("out") === null ? [] : q.get("out").split(",")).forEach(function (k) {
+        var o = OUTCOMES.filter(function (x) { return x.key === k; })[0];
+        if (o !== undefined) { selected = selected.filter(function (x) { return GROUP_OF[x] !== o.group; }).concat([k]); }
+      });
+      var dec = q.get("dec") === null ? [] : q.get("dec").split(",");
+      if (dec.length > 0 && dec.length <= 2 && dec[0] !== "" && (dec[1] === undefined || dec[1] !== "") && real.some(function (e) { return decOk(e, [dec[0], dec[1] === undefined ? null : dec[1]]); })) {
+        pathPick = [dec[0], dec[1] === undefined ? null : dec[1]];
+      }
+      // a combination that no ending has would leave an empty page, so it is dropped as a whole
+      if (real.some(matches) === false) { selected = []; picked = {}; pathPick = [null, null]; }
+    }
+    return q.get("view") === "table" ? "matrix" : "hybrid";
+  }
+  var startView = applyAddress();
   setView("flow");
   refresh();
-  setView("hybrid");
+  setView(startView);
+  addressReady = true;
+  syncAddress();
 })();

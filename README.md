@@ -18,6 +18,21 @@ npm run build
 
 Open `dist/index.html` in a browser. It works straight from disk.
 
+## Address
+
+The query string follows the selection, so a link restores what was chosen. The page rewrites it in place after every change, with no extra history entries, and drops it when nothing is selected. Unknown names and combinations that match no ending are ignored. The theme and the spoiler acknowledgement are kept in the browser and are not part of the address.
+
+| Parameter | Meaning |
+|---|---|
+| `jprofile`, `lprofile`, `savings`, `relationship` | the chosen level of that starting-state group, as shown on the page |
+| `out` | chosen outcomes, as comma separated outcome keys from `data/endings.json` |
+| `dec` | the first decision option, then the second after a comma, for example `Shoot,Swim for It` |
+| `end` | an open ending, by name; a row where the guides disagree is `Sources disagree#` and its place among those rows |
+| `edge`, `edgeEnds` | a chosen gate or wire and the endings it covers, separated by `\|` |
+| `view` | `table` for the table view; the diagram is the default |
+
+`end` or `edge` replaces the others, as opening an ending or a gate does on the page.
+
 ## Test
 
 ```bash

@@ -2,13 +2,11 @@
 // Serves dist/index.html over HTTP (file: URLs are blocked in some browsers) and drives Chrome.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { createServer } from "node:http";
 import { after, before, describe, it } from "node:test";
-import { chromium } from "playwright-core";
+import { SPOILER_KEY, startHarness } from "./helpers.mjs";
 
 const REPO_URL = "https://github.com/Mearman/gta";
 const TAP_TARGET = 44;
-const SPOILER_KEY = "gta6-endings-spoiler-ack";
 
 const PORTRAIT = [[320, 568], [375, 667], [390, 844], [414, 896], [768, 1024]];
 const LANDSCAPE = [[667, 375], [812, 375], [1024, 768]];
@@ -18,7 +16,6 @@ const COMPACT_STATE = { widths: [375, 390], maxHeight: 720 };
 const COLUMN_MAX = 720;
 const COLUMN_FROM = 720;
 
-const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 const data = JSON.parse(await readFile(new URL("../data/endings.json", import.meta.url), "utf8"));
 
 // every ending the data defines; a dispute or undocumented node is not an ending
@@ -28,29 +25,17 @@ function endingTexts(node) {
 }
 const ENDING_TEXTS = endingTexts(data.tree);
 
-let server;
+let harness;
 let origin;
 let browser;
 
 before(async () => {
-  server = createServer((req, res) => {
-    if (req.url === "/" || req.url === "/index.html") {
-      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-      res.end(html);
-    } else {
-      // anything else is missing, as on the real host, so a request for a favicon the page does not declare shows up as a console error
-      res.writeHead(404);
-      res.end();
-    }
-  });
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  origin = `http://127.0.0.1:${server.address().port}/`;
-  browser = await chromium.launch({ channel: "chrome", executablePath: process.env.CHROME_PATH });
+  harness = await startHarness();
+  ({ origin, browser } = harness);
 });
 
 after(async () => {
-  await browser?.close();
-  server?.close();
+  await harness?.close();
 });
 
 async function open(width, height, touch) {
@@ -369,7 +354,8 @@ describe("portrait phones and tablets", () => {
         await checkCompactState(page, w);
         if (w >= COLUMN_FROM) { await checkColumn(page); }
         await checkJumpBar(page);
-        await page.reload();
+        // a reload would keep the selection, which is in the address, so open the bare page
+        await page.goto(origin);
         await page.waitForSelector("#hybrid .erow");
         // inputs on top, then the diagram, then the outcomes; the diagram itself runs the same way
         const y = await page.evaluate(() => {
@@ -389,7 +375,8 @@ describe("portrait phones and tablets", () => {
         expectNothing(await sidewaysScroll(page), "sideways scroll after opening endings");
         expectNothing(await clippedText(page), "clipped text after opening endings");
         // choosing something draws wires down the margins and dims what it rules out; clearing removes both
-        await page.reload();
+        // a reload would keep the selection, which is in the address, so open the bare page
+        await page.goto(origin);
         await page.waitForSelector("#hybrid .erow");
         assert.equal(await wireCount(page), 0, "nothing is drawn before a choice");
         await page.locator(".scales .snode", { hasText: "Hot Together" }).click();
