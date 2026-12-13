@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs && node --test \"test/*.mjs\""
+    "test": "node build.mjs && node --test \"test/*.mjs\"",
+    "og": "node scripts/og.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

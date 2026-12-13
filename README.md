@@ -33,6 +33,10 @@ The query string follows the selection, so a link restores what was chosen. The 
 
 `end` or `edge` replaces the others, as opening an ending or a gate does on the page.
 
+## Link preview
+
+The head carries a description, a canonical link, Open Graph and Twitter card tags and a theme colour, so a shared link shows a card. The addresses in them are absolute and come from `SITE` in `build.mjs`, which is where the page is published. The image is `src/og.png`, 1200 by 630: a committed design file that the build copies to `dist/og.png`. To change it, edit `scripts/og.html` and run `npm run og` (needs Google Chrome, or `CHROME_PATH`), then commit the new PNG. Platforms cache previews, so a changed card can take a while to show up when a link is shared again.
+
 ## Test
 
 ```bash
