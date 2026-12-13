@@ -110,8 +110,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid #1f5f8a;outline-off
 .centre[data-view="tree"] [data-v="tree"],.centre[data-view="flow"] [data-v="flow"]{display:flex;align-items:flex-start}
 .centre[data-view="matrix"] [data-v="matrix"]{display:block}
 .centre:not([data-view="tree"]) .tree-only{display:none}
-.centre[data-view="matrix"] .links-ctl,.centre[data-view="lanes"] .links-ctl,.centre[data-view="path"] .links-ctl,.centre[data-view="ribbons"] .links-ctl,.centre[data-view="map"] .links-ctl,.centre[data-view="circuit"] .links-ctl,.centre[data-view="hybrid"] .links-ctl{display:none}
-.centre[data-view="lanes"] [data-v="lanes"],.centre[data-view="path"] [data-v="path"],.centre[data-view="ribbons"] [data-v="ribbons"],.centre[data-view="map"] [data-v="map"],.centre[data-view="circuit"] [data-v="circuit"],.centre[data-view="hybrid"] [data-v="hybrid"]{display:block}
+.centre[data-view="matrix"] .links-ctl,.centre[data-view="path"] .links-ctl,.centre[data-view="ribbons"] .links-ctl,.centre[data-view="map"] .links-ctl,.centre[data-view="circuit"] .links-ctl,.centre[data-view="hybrid"] .links-ctl{display:none}
+.centre[data-view="path"] [data-v="path"],.centre[data-view="ribbons"] [data-v="ribbons"],.centre[data-view="map"] [data-v="map"],.centre[data-view="circuit"] [data-v="circuit"],.centre[data-view="hybrid"] [data-v="hybrid"]{display:block}
 .seg[hidden]{display:none}
 .onode[data-k="jfree"],.tag.jfree{background:#b7a2ea;color:#1d1d1b}
 .onode[data-k="jarrest"],.tag.jarrest{background:#7350b8;color:#fff}
@@ -142,13 +142,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid #1f5f8a;outline-off
 .hfx{font-size:11.5px;line-height:1.35;font-weight:400;color:#1d1d1b;padding:0 8px 6px;box-sizing:border-box}
 .hfx p{margin:0}
 .hfx .tag{font-size:10.5px;padding:1px 7px;margin:0 3px 3px 0;display:inline-block}
-@media (max-width:1239px){.centre[data-view="hybrid"] [data-v="hybrid"]{display:none}.centre[data-view="hybrid"] [data-v="lanes"]{display:block}}
 .maphead{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:#4a4943}
 .alt{padding:6px 4px 16px}
-.lane{border:1.5px solid var(--line);border-radius:14px;background:#f6f3ea;padding:10px 12px 12px;margin-bottom:12px}
-.lanehead{margin:0 0 8px;font-size:.9rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.lanestep{background:#e9e4d4;border-radius:8px;padding:2px 10px;font-weight:700}
-.lanearrow{color:var(--muted)}
 .lanegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .lcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.84rem;line-height:1.35}
 .lcard[role="button"]{cursor:pointer}
@@ -343,8 +338,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid #1f5f8a;outline-off
   .state{grid-column:1;grid-row:2}
   main{grid-column:2;grid-row:2;padding:0 12px}
   .centre{padding:16px 112px 16px 128px}
-  .centre[data-view="lanes"],.centre[data-view="path"],.centre[data-view="ribbons"],.centre[data-view="map"],.centre[data-view="circuit"],.centre[data-view="hybrid"]{padding:16px}
-  .centre[data-view="lanes"] .phead,.centre[data-view="path"] .phead,.centre[data-view="ribbons"] .phead,.centre[data-view="map"] .phead,.centre[data-view="circuit"] .phead,.centre[data-view="hybrid"] .phead{margin-left:0;margin-right:0}
+  .centre[data-view="path"],.centre[data-view="ribbons"],.centre[data-view="map"],.centre[data-view="circuit"],.centre[data-view="hybrid"]{padding:16px}
+  .centre[data-view="path"] .phead,.centre[data-view="ribbons"] .phead,.centre[data-view="map"] .phead,.centre[data-view="circuit"] .phead,.centre[data-view="hybrid"] .phead{margin-left:0;margin-right:0}
   .centre[data-view="matrix"]{padding:16px}
   .centre[data-view="matrix"] .phead{margin-left:0;margin-right:0}
   .centre .phead{margin-left:-112px;margin-right:-96px}
@@ -506,3 +501,47 @@ button:focus-visible,summary:focus-visible{outline:3px solid #1f5f8a;outline-off
 @media (min-width:1240px) and (max-height:840px){.ogroup .onode{min-height:34px;padding:6px 12px}.ogroup h3{padding:5px 12px}}
 @media (min-width:1240px){.scale .hearts svg{width:10px;height:10px}.scale .hearts{gap:0;flex-shrink:0}.scale.k-relationship .snode{white-space:normal !important;line-height:1.05;gap:3px}}
 #hcount{display:none}
+/* the repository link in the title bar */
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+header h1{grid-column:1}
+header p{grid-column:1 / -1}
+.repo{grid-column:2;grid-row:1;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:.8rem;font-weight:600;text-decoration:none}
+.repo:hover{background:#efece1}
+.repo:focus-visible{outline:3px solid #1f5f8a;outline-offset:2px}
+@media (min-width:1240px){header{display:flex}.repo{order:1;min-height:32px;padding:0 10px;flex:none}}
+
+/* Below 1240px the page is one column: the starting state on top, the diagram in the middle and the shared outcomes
+   underneath. The wires run down the margins, so every block keeps a margin as wide as its lanes. */
+@media (max-width:1239px){
+  :root{--lane:clamp(36px,11vw,56px)}
+  .page{grid-template-columns:minmax(0,1fr);column-gap:0;gap:14px;padding:14px 12px 40px}
+  header{grid-column:1}
+  .state{grid-column:1;grid-row:2;margin-inline:var(--lane);padding:12px}
+  main{grid-column:1;grid-row:3}
+  .side{grid-column:1;grid-row:4;position:static;max-height:none;overflow:visible;margin-inline:var(--lane)}
+  .side > .panel{padding:12px}
+  #links{display:block}
+  /* one group per row, so every wire into or out of a group enters its edge beside the margin and crosses no other group */
+  .scales,.onodes{grid-template-columns:minmax(0,1fr)}
+  .centre > .phead{display:flex}
+  #hybrid{margin-inline:var(--lane);min-height:0;height:auto;padding:6px 0 0}
+  .hd{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;padding:0}
+  .hdw,.hzr,.ftab{display:none}
+  .fork.mendez{grid-template-columns:auto 1fr auto;margin-left:0;padding:5px 12px}
+  .forks{margin-top:0;flex-direction:column;align-items:stretch;gap:12px}
+  .fork.gated{width:auto;min-width:0;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)}
+  .fork.roof{margin-left:0}
+  .fork .opt,.fork.gated .opt{height:auto;min-height:44px;min-width:0;white-space:normal;padding:2px 4px}
+  .fork .ftitle{white-space:normal}
+  .erows{min-width:0;gap:10px;margin-top:0}
+  .erow{min-height:44px}
+  .erows .erow .ebtn,.erows .erow .esub,.erows .erow.gap .ebtn,.erows .erow.grp .ghead,.erows .erow.split .ghead,.erows .erow.shr .eline{min-width:0;min-height:44px;height:auto}
+  .erow .enm,.erow .snm{flex:1 1 auto;min-width:0;white-space:normal}
+  .erow.split,.erow.split.shr{display:flex;flex-direction:column}
+  .erow.split .ghead{border-radius:6px 6px 0 0}
+  .erow.grp.split .esub,.erow.grp.split.shr .esub{min-height:44px;height:auto;border-left:0;border-top:1px solid #e3dfd2;margin:0}
+  .erow.split .hfx{padding-top:5px}
+}
+@media (max-width:1239px) and (pointer:coarse){
+  .ogroup .onode{min-height:44px}
+}

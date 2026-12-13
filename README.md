@@ -18,6 +18,17 @@ npm run build
 
 Open `dist/index.html` in a browser. It works straight from disk.
 
+## Test
+
+```bash
+npm install
+npm test
+```
+
+`npm test` builds the page and checks it in Chrome at phone, tablet and desktop sizes: the repository link in the header, no sideways scrolling or clipped text, tap targets of at least 44 px on touch screens, every ending openable, and on narrow screens the inputs above the diagram and the outcomes below it. It needs Google Chrome; set `CHROME_PATH` to use another Chromium build.
+
+Below 1240 px the page is one column with wires drawn in the side margins. Nothing is drawn until an input, outcome or ending is chosen.
+
 ## Deploy
 
 Pushes to `main` build the page and publish it to GitHub Pages (`.github/workflows/pages.yml`). The repository's Pages source must be set to "GitHub Actions" under Settings, Pages.
