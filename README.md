@@ -18,6 +18,16 @@ npm run build
 
 Open `dist/index.html` in a browser. It works straight from disk.
 
+## Spoilers
+
+The first screen asks how to open the chart. **Show everything** is the page as it has always been. **Hide spoilers** blurs every node except the starting-state inputs: the outcomes, the endings and their lines, the decision options and the table rows. The wires and the shape of the chart stay visible, and the blurred text is hidden from screen readers too, which hear "Hidden. Activate to reveal".
+
+- With nothing selected, a click on any node selects it, which shows it. A second click deselects it and it blurs again.
+- Once something is selected (an input, an outcome, a decision option, an open ending, a wire or gate), only nodes on its path can be clicked. A click on one reveals it and leaves the selection as it is. Nodes off the path stay blurred and ignore clicks.
+- A revealed node blurs again as soon as it is off the selected path, and clearing the selection blurs everything that is not itself selected.
+
+The button in the title bar shows the mode and switches it at any time. The choice is kept in the browser, and the address carries `spoilers=hidden`, so a link opens a reader in teaser mode.
+
 ## Address
 
 The query string follows the selection, so a link restores what was chosen. The page rewrites it in place after every change, with no extra history entries, and drops it when nothing is selected. Unknown names and combinations that match no ending are ignored. The theme and the spoiler acknowledgement are kept in the browser and are not part of the address.
@@ -30,6 +40,7 @@ The query string follows the selection, so a link restores what was chosen. The 
 | `end` | an open ending, by name; a row where the guides disagree is `Sources disagree#` and its place among those rows |
 | `edge`, `edgeEnds` | a chosen gate or wire and the endings it covers, separated by `\|` |
 | `view` | `table` for the table view; the diagram is the default |
+| `spoilers` | `hidden` opens in Hide spoilers; `shown` (or nothing) in Show everything. It wins over the choice kept in the browser for that visit |
 
 `end` or `edge` replaces the others, as opening an ending or a gate does on the page.
 

@@ -15,14 +15,26 @@
     pageRoot.removeAttribute("inert");
     pageRoot.removeAttribute("aria-hidden");
   }
+  // Show everything or Hide spoilers: an address can ask for either, otherwise the last choice is kept, otherwise
+  // everything is shown (a visitor from before the modes existed has no choice stored)
+  var MODE_KEY = "gta6-endings-spoiler-mode";
+  function storedMode() {
+    try { return window.localStorage.getItem(MODE_KEY); } catch (err) { return null; }
+  }
+  var linkMode = new URLSearchParams(window.location.search).get("spoilers");
+  var teaser = (linkMode === "hidden" || linkMode === "shown" ? linkMode : storedMode()) === "hidden";
+  var revealed = {};        // node key -> true: nodes opened by a click while something is selected
+  var veilOriginals = new WeakMap();
+  var veilIndex = new Map();
   if (readAck()) {
     closeGate();
   } else {
     pageRoot.setAttribute("inert", "");
     pageRoot.setAttribute("aria-hidden", "true");
-    document.getElementById("gate-ok").focus();
+    document.getElementById(teaser ? "gate-hide" : "gate-show").focus();
   }
-  document.getElementById("gate-ok").addEventListener("click", function () { writeAck(); closeGate(); schedule(); });
+  document.getElementById("gate-show").addEventListener("click", function () { writeAck(); setMode("shown"); closeGate(); schedule(); });
+  document.getElementById("gate-hide").addEventListener("click", function () { writeAck(); setMode("hidden"); closeGate(); schedule(); });
 
   // the theme button cycles auto (the system's choice), light and dark; the head sets it before first paint
   (function () {
@@ -2808,6 +2820,7 @@
     });
     stateEls.forEach(function (n) { n.el.setAttribute("aria-pressed", picked[n.cat] === n.label ? "true" : "false"); });
     edgePills.forEach(function (p) { p.el.classList.toggle("pick", fset() !== null ? p.ends.some(inF) : (picked[p.cat] !== undefined && labelHas(p.label, picked[p.cat]))); });
+    applyTeaser();
     schedule();
   }
 
@@ -2839,6 +2852,115 @@
   Array.prototype.forEach.call(document.querySelectorAll(".state, .side"), function (p) { p.addEventListener("scroll", schedule, { passive: true }); syncWheel(p); });
   window.addEventListener("resize", schedule);
   if (typeof ResizeObserver !== "undefined") { new ResizeObserver(schedule).observe(pageEl); }
+  // ---- Hide spoilers ----
+  // In this mode every node but the starting-state inputs is blurred, so that the chart is its shape only. With nothing
+  // selected a click acts as it always does, which selects the node and so shows it, and a second click deselects and
+  // blurs it. Once something is selected, only nodes with a live ending under that selection (on its path) can be
+  // clicked, and a click opens such a node without changing the selection. A node that falls off the path blurs again,
+  // and clearing the selection blurs everything that is not itself selected.
+  var HIDDEN_NAME = "Hidden. Activate to reveal";
+  var OFF_PATH_NAME = "Hidden. Not on the selected path";
+  function remember(mode) {
+    try { window.localStorage.setItem(MODE_KEY, mode); } catch (err) { /* storage blocked: the choice lasts for this visit only */ }
+  }
+  function setMode(mode) {
+    teaser = mode === "hidden";
+    remember(mode);
+    refresh();
+  }
+  var spoilerBtn = document.getElementById("spoilers");
+  spoilerBtn.addEventListener("click", function () { setMode(teaser ? "shown" : "hidden"); });
+  function syncSpoilerButton() {
+    spoilerBtn.setAttribute("data-mode", teaser ? "hidden" : "shown");
+    document.getElementById("spoilers-label").textContent = teaser ? "Hidden" : "Shown";
+    spoilerBtn.setAttribute("aria-label", teaser ? "Spoilers: hidden. Show them" : "Spoilers: shown. Hide them");
+    spoilerBtn.title = spoilerBtn.getAttribute("aria-label");
+  }
+  // a node is named by what it stands for, not by its element, because the diagram is rebuilt on every change
+  function veilNodes() {
+    var out = [];
+    var ids = function (ends) { return ends.map(endingId).join(","); };
+    ordered.forEach(function (o) {
+      out.push({ el: nodeEls[o.key], key: "out:" + o.key, ends: real.filter(function (e) { return e.outcomes.indexOf(o.key) !== -1; }), isSel: function () { return selected.indexOf(o.key) !== -1; } });
+    });
+    hyb.nodes.forEach(function (n) {
+      var cl = n.el.classList;
+      if (cl.contains("opt")) {
+        out.push({ el: n.el, key: "dec:" + n.dec.join("|"), ends: n.ends, isSel: n.sel });
+      } else if (cl.contains("eline") || cl.contains("esub")) {
+        out.push({ el: n.el, key: "line:" + ids(n.ends), ends: n.ends, isSel: n.sel });
+      } else if (cl.contains("erow") && cl.contains("shr")) {
+        // the rank the three endings of a shared box have in common is not a button, but it gives them away
+        var rank = n.el.querySelector(":scope > .gtop:not(:empty)");
+        if (rank !== null) { out.push({ el: rank, key: "rank:" + ids(n.ends), ends: n.ends, isSel: n.sel, plain: true }); }
+      } else if (cl.contains("erow")) {
+        var lead = n.el.querySelector(":scope > .ghead, :scope > .ebtn");
+        if (lead !== null) { out.push({ el: lead, key: (cl.contains("grp") ? "head:" : "row:") + ids(n.ends), ends: n.ends, isSel: n.sel }); }
+      }
+    });
+    endings.forEach(function (e) {
+      if (e.mrow !== null) { out.push({ el: e.mrow, key: "tr:" + endingId(e), ends: [e], isSel: function () { return e === focus; } }); }
+    });
+    return out;
+  }
+  // a node is selected itself when it is, or when it is the whole of the chosen wire or gate
+  function selfSelected(n) {
+    return n.isSel() || (group !== null && n.ends.length > 0 && n.ends.every(function (e) { return group.indexOf(e) !== -1; }));
+  }
+  function veil(n) {
+    veilOriginals.set(n.el, { label: n.el.getAttribute("aria-label"), title: n.el.getAttribute("title"), disabled: n.el.getAttribute("aria-disabled"), hidden: n.el.getAttribute("aria-hidden") });
+    n.el.classList.add("veil");
+    n.el.removeAttribute("title");
+    if (n.plain === true) {
+      n.el.setAttribute("aria-hidden", "true");
+    } else {
+      n.el.setAttribute("aria-label", n.ok ? HIDDEN_NAME : OFF_PATH_NAME);
+      if (n.ok === false) { n.el.setAttribute("aria-disabled", "true"); }
+    }
+    veilIndex.set(n.el, n);
+  }
+  function unveil(el) {
+    var was = veilOriginals.get(el);
+    el.classList.remove("veil");
+    if (was === undefined) { return; }
+    [["aria-label", was.label], ["title", was.title], ["aria-disabled", was.disabled], ["aria-hidden", was.hidden]].forEach(function (pair) {
+      if (pair[1] === null) { el.removeAttribute(pair[0]); } else { el.setAttribute(pair[0], pair[1]); }
+    });
+    veilOriginals.delete(el);
+  }
+  function applyTeaser() {
+    syncSpoilerButton();
+    Array.prototype.forEach.call(document.querySelectorAll(".veil"), unveil);
+    veilIndex = new Map();
+    if (teaser === false) { revealed = {}; return; }
+    var any = anySel();
+    if (any === false) { revealed = {}; }
+    var nodes = veilNodes();
+    nodes.forEach(function (n) {
+      n.ok = any === false || n.ends.some(okEnd);
+      if (n.ok === false) { delete revealed[n.key]; }
+    });
+    nodes.forEach(function (n) {
+      if (selfSelected(n) === false && revealed[n.key] !== true) { veil(n); }
+    });
+  }
+  // while something is selected a click on a blurred node on its path only reveals it, and one off the path does nothing;
+  // with nothing selected the click goes through, selects the node and so shows it
+  function guardVeil(ev) {
+    if (teaser === false) { return; }
+    var target = ev.target.closest(".veil");
+    var node = target === null ? undefined : veilIndex.get(target);
+    if (node === undefined || anySel() === false) { return; }
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (node.ok) { revealed[node.key] = true; applyTeaser(); }
+  }
+  document.addEventListener("click", guardVeil, true);
+  // table rows are not buttons, so their keys are handled by the row itself
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.key === "Enter" || ev.key === " ") && ev.target.tagName === "TR") { guardVeil(ev); }
+  }, true);
+
   // ---- the address follows the selection ----
   // The query string is written from the state after every change and read once at start, so a link restores what was
   // chosen. Parameters, in this order: jprofile, lprofile, savings and relationship (a level each), out (outcome keys,
@@ -2854,6 +2976,7 @@
   }
   function addressQuery() {
     var q = new URLSearchParams();
+    if (teaser) { q.set("spoilers", "hidden"); }
     ADDRESS_INPUTS.forEach(function (c) { if (picked[c] !== undefined) { q.set(c, picked[c]); } });
     if (selected.length > 0) { q.set("out", selected.join(",")); }
     if (pathPick[0] !== null) { q.set("dec", pathPick[1] === null ? pathPick[0] : pathPick[0] + "," + pathPick[1]); }
