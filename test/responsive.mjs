@@ -38,7 +38,8 @@ before(async () => {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       res.end(html);
     } else {
-      res.writeHead(204);
+      // anything else is missing, as on the real host, so a request for a favicon the page does not declare shows up as a console error
+      res.writeHead(404);
       res.end();
     }
   });
