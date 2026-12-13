@@ -1986,7 +1986,10 @@
     if (sharedGroups.length > seen) { sharedRow(sharedGroups); }
     rowsFor(stay.ends, "stay", gated[0].skip);
     rowsFor(defend.ends.filter(function (e) { return e.generic === false; }), "defend", gated[0].skip);
-    groupRow(byChoice("Take deal", undefined), "swamp", ["jprofile", "lprofile", "relationship"], true);
+    // the deal's cases the guides agree on share one box; a case they disagree on is a row of its own
+    var dealEnds = byChoice("Take deal", undefined);
+    groupRow(dealEnds.filter(function (e) { return e.gap === false; }), "swamp", ["jprofile", "lprofile", "relationship"], true);
+    rowsFor(dealEnds.filter(function (e) { return e.gap; }), "swamp", []);
     gated.forEach(function (g) { feedFacts({ el: g.pin }, g.ends, g.common); });
     // a row's wires enter its left edge one grid step apart: the decision wire first, then each input below it.
     // A row with many inputs is made tall enough to hold them

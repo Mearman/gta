@@ -450,21 +450,35 @@
             {
               "answer": "Violent / Psycho / Irredeemable",
               "then": {
-                "ending": "Méndez's Deal",
-                "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Sources agree when Jason is high and Lucia is low; with Lucia high only one does. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped.",
-                "outcomes": [
-                  "jdie",
-                  "ldie",
-                  "talone",
-                  "munk"
-                ],
-                "rank": "Worst",
-                "variant": {
-                  "of": "Méndez's Deal",
-                  "group": "mendez",
-                  "status": "Agreed",
-                  "label": "Jason high"
-                }
+                "check": "relationship",
+                "branches": [
+                  {
+                    "answer": "Crazy in Love / Hot Together",
+                    "then": {
+                      "ending": "Méndez's Deal",
+                      "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Sources agree when Jason is high and Lucia is low; with Lucia high only one does. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped.",
+                      "outcomes": [
+                        "jdie",
+                        "ldie",
+                        "talone",
+                        "munk"
+                      ],
+                      "rank": "Worst",
+                      "variant": {
+                        "of": "Méndez's Deal",
+                        "group": "mendez",
+                        "status": "Agreed",
+                        "label": "Jason high"
+                      }
+                    }
+                  },
+                  {
+                    "answer": "Running on Empty / Not So Hot",
+                    "then": {
+                      "dispute": "Jason high, broken up. Four guides (VGC, GameLeap, PowerPyx, Retrobroker) give a rooftop ending here, Stay Down or Defend Jason, after taking the deal. PC Gamer, Heist Atlas, Ragequit and Tech4Gamers put those endings after Shoot with a poor relationship instead, which is where this tree has them. A guide that reads a low relationship as Jason shooting Mendez himself (gta.wiki) would make both true."
+                    }
+                  }
+                ]
               }
             },
             {
@@ -500,21 +514,35 @@
                         {
                           "answer": "Running on Empty / Not So Hot",
                           "then": {
-                            "ending": "Méndez's Deal (disputed, both low)",
-                            "text": "Both low and broken up. One source gives the swamp whenever Lucia is low. The other says this couple gets a rooftop ending instead. If they are still together there is no choice: Jason shoots Mendez. Five guides instead give Jason Escapes with Rocco here when both are Professional and at least $500k is saved, and one gives Stay Down for a Hardened pair.",
-                            "outcomes": [
-                              "jdie",
-                              "ldie",
-                              "talone",
-                              "munk"
-                            ],
-                            "rank": "Worst",
-                            "variant": {
-                              "of": "Méndez's Deal",
-                              "group": "mendez",
-                              "status": "Disputed",
-                              "label": "Both low, broken up"
-                            }
+                            "check": "savings",
+                            "branches": [
+                              {
+                                "answer": "Under $500k",
+                                "then": {
+                                  "ending": "Méndez's Deal (disputed, both low)",
+                                  "text": "Both low and broken up. One source gives the swamp whenever Lucia is low. The other says this couple gets a rooftop ending instead. If they are still together there is no choice: Jason shoots Mendez. Five guides instead give Jason Escapes with Rocco here when both are Professional and at least $500k is saved, and one gives Stay Down for a Hardened pair.",
+                                  "outcomes": [
+                                    "jdie",
+                                    "ldie",
+                                    "talone",
+                                    "munk"
+                                  ],
+                                  "rank": "Worst",
+                                  "variant": {
+                                    "of": "Méndez's Deal",
+                                    "group": "mendez",
+                                    "status": "Disputed",
+                                    "label": "Both low, broken up"
+                                  }
+                                }
+                              },
+                              {
+                                "answer": "$500k / $2M",
+                                "then": {
+                                  "dispute": "Both low, broken up, $500k or more saved. PC Gamer, Tech4Gamers, Ragequit, PowerPyx and GameLeap give Jason Escapes with Rocco after taking the deal. GTABase, as relayed by Heist Atlas and Retrobroker, gives the swamp, and this tree has Rocco after Shoot."
+                                }
+                              }
+                            ]
                           }
                         }
                       ]
