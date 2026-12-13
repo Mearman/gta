@@ -203,6 +203,17 @@ async function checkJumpBar(page) {
   await page.locator("#clear-state").click();
 }
 
+// the starting-state panel is compact on common phone widths
+async function checkCompactState(page, w) {
+  if (!COMPACT_STATE.widths.includes(w)) { return; }
+  const st = await page.evaluate(() => {
+    const pills = [...document.querySelectorAll(".scale .snode")];
+    return { height: document.querySelector(".state").getBoundingClientRect().height, rows: new Set(pills.map((p) => Math.round(p.getBoundingClientRect().top))).size, pills: pills.length };
+  });
+  assert.ok(st.height <= COMPACT_STATE.maxHeight, `the starting-state panel is ${Math.round(st.height)}px tall`);
+  assert.ok(st.rows < st.pills, "pills share rows");
+}
+
 function expectNothing(list, what) {
   assert.deepEqual(list, [], `${what}: ${list.join("; ")}`);
 }
@@ -323,7 +334,17 @@ describe("theme button", () => {
           return out;
         });
         assert.deepEqual(faint, [], "wires stand out from the dark page");
-        if (touch) { expectNothing(await smallTargets(page), "targets under the tap size in dark"); }
+        if (touch) {
+          // the portrait guarantees hold in dark as well
+          await page.locator("#clear-state").click();
+          expectNothing(await smallTargets(page), "targets under the tap size in dark");
+          await checkCompactState(page, w);
+          if (w >= COLUMN_FROM) { await checkColumn(page); }
+          await checkJumpBar(page);
+          const opened = await openEveryEnding(page);
+          for (const text of ENDING_TEXTS) { assert.ok(opened.has(text), `an ending can be opened in dark: ${text.slice(0, 40)}`); }
+          expectNothing(await clippedText(page), "clipped text after opening endings in dark");
+        }
         assert.deepEqual(dark.errors, [], "no console errors");
       } finally { await dark.context.close(); }
       // auto follows a light system too
@@ -344,14 +365,7 @@ describe("portrait phones and tablets", () => {
         expectNothing(await sidewaysScroll(page), "sideways scroll");
         expectNothing(await clippedText(page), "clipped text");
         expectNothing(await smallTargets(page), "targets under the tap size");
-        if (COMPACT_STATE.widths.includes(w)) {
-          const st = await page.evaluate(() => {
-            const pills = [...document.querySelectorAll(".scale .snode")];
-            return { height: document.querySelector(".state").getBoundingClientRect().height, rows: new Set(pills.map((p) => Math.round(p.getBoundingClientRect().top))).size, pills: pills.length };
-          });
-          assert.ok(st.height <= COMPACT_STATE.maxHeight, `the starting-state panel is ${Math.round(st.height)}px tall`);
-          assert.ok(st.rows < st.pills, "pills share rows");
-        }
+        await checkCompactState(page, w);
         if (w >= COLUMN_FROM) { await checkColumn(page); }
         await checkJumpBar(page);
         await page.reload();
