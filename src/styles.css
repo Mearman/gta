@@ -545,3 +545,20 @@ header p{grid-column:1 / -1}
 @media (max-width:1239px) and (pointer:coarse){
   .ogroup .onode{min-height:44px}
 }
+
+/* the table becomes one card per ending, so it fits a narrow screen without scrolling sideways */
+@media (max-width:1239px){
+  .matscroll{overflow-x:visible}
+  .mtx,.mtx tbody,.mtx tr.mdet,.mtx tr.mdet td{display:block}
+  .mtx thead{display:none}
+  .mtx tr.mrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;min-height:44px;margin-bottom:8px;padding:8px 10px;border:1.5px solid #d6d2c4;border-radius:10px;background:#fff}
+  .mtx tr.mrow.cont{margin-top:-6px;border-top-left-radius:0;border-top-right-radius:0}
+  .mtx tr.mrow.hasnext{margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+  .mtx td{display:block;min-width:0;padding:3px 0;border:0}
+  .mtx td.name,.mtx td.path{grid-column:1 / -1;min-width:0;white-space:normal}
+  .mtx td.name:empty{display:none}
+  .mtx td[data-label]::before{content:attr(data-label);display:block;font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .mtx td.path div{display:inline}
+  .mtx td.path div + div::before{content:" / "}
+  .mtx .tag{white-space:normal}
+}
