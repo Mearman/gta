@@ -2169,7 +2169,7 @@
       animateOpen(host, prev, startScroll, viewWrap.scrollTop);
     }
     var left = real.filter(okEnd).length;
-    document.getElementById("hcount").textContent = any ? countNames(real.filter(okEnd)) + " of " + countNames(real) + " endings possible" : countNames(real) + " confirmed endings";
+    document.getElementById("jump-count").textContent = any ? countNames(real.filter(okEnd)) + " of " + countNames(real) + " endings possible" : countNames(real) + " confirmed endings";
     hyb.links.forEach(function (l) { l.el.setAttribute("opacity", l.gate === true ? (any && l.test() === false ? 0.3 : 1) : any ? (l.test() ? 0.95 : 0.07) : 0.65); });
     hyb.nodes.forEach(function (n) {
       var s = n.sel();
@@ -2389,7 +2389,13 @@
   ["hybrid", "matrix"].forEach(function (k) { document.getElementById("t-" + k).addEventListener("click", function () { setView(k); }); });
   if (typeof ResizeObserver !== "undefined") { new ResizeObserver(function () { drawFlow(); }).observe(flowGrid); }
   viewWrap.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
+  // on narrow screens a bar at the bottom jumps between the three blocks of the one-column page
+  Array.prototype.forEach.call(document.querySelectorAll(".jump button"), function (b) {
+    b.addEventListener("click", function () {
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelector(b.getAttribute("data-to")).scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    });
+  });
   // wheel scrolling is done here, on the main thread, so the wires are redrawn in the same frame as the content moves
   function gridTop(t, dir, max) {
     if (view !== "hybrid") { return t; }

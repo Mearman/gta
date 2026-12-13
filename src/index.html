@@ -46,7 +46,6 @@
           <span class="seg" role="group" aria-label="View"><span class="seglabel">View</span><button type="button" id="t-hybrid" aria-pressed="true">Diagram</button><button type="button" id="t-matrix" aria-pressed="false">Table</button></span>
           <span class="seg" role="group" aria-label="Old views" hidden><span class="seglabel">View</span><button type="button" id="v-map" aria-pressed="true">Map</button><button type="button" id="v-circuit" aria-pressed="false">Circuit</button><button type="button" id="v-hybrid" aria-pressed="false">Hybrid</button><button type="button" id="v-flow" aria-pressed="false">Flow</button><button type="button" id="v-lanes" aria-pressed="false">Lanes</button><button type="button" id="v-path" aria-pressed="false">Path</button><button type="button" id="v-ribbons" aria-pressed="false">Ribbons</button><button type="button" id="v-tree" aria-pressed="false">Tree</button><button type="button" id="v-matrix" aria-pressed="false">Matrix</button></span>
           <button class="btn small" id="clear-tree" type="button">Clear</button>
-          <span class="hcount" id="hcount" aria-hidden="true"></span>
           <span class="seg wide-only links-ctl" hidden role="group" aria-label="Links shown"><span class="seglabel">Links</span><button type="button" id="links-all" aria-pressed="true">All</button><button type="button" id="links-sel" aria-pressed="false">Selected</button></span>
           <span class="seg tree-only" role="group" aria-label="Fold decisions" hidden><button type="button" id="expand">Expand</button><button type="button" id="collapse">Collapse</button></span>
         </div>
@@ -64,6 +63,12 @@
     </section>
   </main>
   <svg id="links" aria-hidden="true" focusable="false"></svg>
+  <nav class="jump" aria-label="Jump to a section">
+    <span class="jump-count" id="jump-count"></span>
+    <button type="button" class="btn small" data-to=".state">Inputs</button>
+    <button type="button" class="btn small" data-to="#centre">Diagram</button>
+    <button type="button" class="btn small" data-to=".side">Outcomes</button>
+  </nav>
 
 </div>
 
