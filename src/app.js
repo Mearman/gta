@@ -747,6 +747,9 @@
 
   var TSHORT = { tboth: "Both parents", talone: "No parents", mfree: "Frees Jason", mkeep: "Kept", lorena: "To Lorena" };
   var MSHORT = { "Professional / Hardened": "Low", "Violent / Psycho / Irredeemable": "High", "Crazy in Love / Hot Together": "Together", "Running on Empty / Not So Hot": "Broken up", "< $2M": "Under $2M" };
+  // the table's columns: the starting-state categories, then the outcome groups
+  var MATRIX_INPUTS = [["jprofile", "Jason's profile"], ["lprofile", "Lucia's profile"], ["savings", "Savings"], ["relationship", "Relationship"]];
+  var MATRIX_OUTCOMES = [["jason", "Jason"], ["lucia", "Lucia"], ["tommy", "Tommy"], ["after", "Money"]];
   function buildMatrix() {
     var host = document.getElementById("matrix");
     var tbl = el("table", "mtx");
@@ -757,7 +760,7 @@
     var g2 = el("th", "grp", "Outcomes"); g2.colSpan = 4; r1.appendChild(g2);
     head.appendChild(r1);
     var r2 = el("tr");
-    ["Jason's profile", "Lucia's profile", "Savings", "Relationship", "Jason", "Lucia", "Tommy", "Money"].forEach(function (t) { r2.appendChild(el("th", undefined, t)); });
+    MATRIX_INPUTS.concat(MATRIX_OUTCOMES).forEach(function (c) { r2.appendChild(el("th", undefined, c[1])); });
     head.appendChild(r2);
     tbl.appendChild(head);
     var body = el("tbody");
@@ -790,10 +793,13 @@
       if (gk === null && RANKS[e.name] !== undefined) { ntd.appendChild(rankChip(e.name)); }
       tr.appendChild(ntd);
       var ptd = el("td", "path");
+      ptd.setAttribute("data-label", "Path");
       e.choices.forEach(function (c) { ptd.appendChild(el("div", undefined, c)); });
       tr.appendChild(ptd);
-      ["jprofile", "lprofile", "savings", "relationship"].forEach(function (cat) {
+      MATRIX_INPUTS.forEach(function (col) {
+        var cat = col[0];
         var td = el("td");
+        td.setAttribute("data-label", col[1]);
         var f = e.facts.filter(function (x) { return x.cat === cat; })[0];
         if (f === undefined) {
           td.appendChild(el("span", "any", "Any"));
@@ -810,8 +816,10 @@
         }
         tr.appendChild(td);
       });
-      ["jason", "lucia", "tommy", "after"].forEach(function (g) {
+      MATRIX_OUTCOMES.forEach(function (col) {
+        var g = col[0];
         var td = el("td");
+        td.setAttribute("data-label", col[1]);
         var ks = e.outcomes.filter(function (k) { return GROUP_OF[k] === g; });
         if (ks.length === 0) { td.appendChild(el("span", "any", "-")); }
         ks.forEach(function (k) {

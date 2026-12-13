@@ -108,7 +108,7 @@ async function sidewaysScroll(page) {
   return page.evaluate(() => {
     const out = [];
     if (document.documentElement.scrollWidth > innerWidth) { out.push(`page ${document.documentElement.scrollWidth} > ${innerWidth}`); }
-    for (const el of document.querySelectorAll("#viewwrap, #hybrid, .state, .side, main, .centre")) {
+    for (const el of document.querySelectorAll("#viewwrap, #hybrid, #matrix, .mtx, .state, .side, main, .centre")) {
       if (el.scrollWidth > el.clientWidth + 1) { out.push(`${el.id || el.className} ${el.scrollWidth} > ${el.clientWidth}`); }
     }
     return out;
@@ -133,6 +133,8 @@ async function openEveryEnding(page) {
   const record = async () => {
     const text = await page.locator("#hybrid .hfx:not(.ghost)").first().innerText().catch(() => "");
     if (text.trim() !== "") { seen.add(text.trim()); }
+    // a chosen ending is the one open card
+    assert.equal(await page.locator("#hybrid .erow.open").count(), 1, "the chosen ending is selected");
   };
   const rows = await page.locator("#hybrid .erow:not(.gap)").count();
   for (let i = 0; i < rows; i += 1) {
@@ -207,8 +209,10 @@ describe("portrait phones and tablets", () => {
         await page.locator("#clear").click();
         // the table view is usable too
         await page.locator("#t-matrix").click();
-        expectNothing((await sidewaysScroll(page)).filter((m) => m.startsWith("page")), "page sideways scroll in the table");
-        assert.ok((await page.locator("#matrix tbody tr").count()) > 0, "the table lists the endings");
+        expectNothing(await sidewaysScroll(page), "sideways scroll in the table");
+        expectNothing(await clippedText(page), "clipped text in the table");
+        expectNothing(await smallTargets(page), "table targets under the tap size");
+        assert.ok((await page.locator("#matrix tbody tr.mrow").count()) > 0, "the table lists the endings");
         assert.deepEqual(errors, [], "no console errors");
       } finally { await context.close(); }
     });
