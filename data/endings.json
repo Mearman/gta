@@ -365,7 +365,7 @@
                                 "answer": "< $2M",
                                 "then": {
                                   "ending": "The Sacrifice",
-                                  "text": "Jason is shot shielding Lucia. She takes the deal but leaves Tommy with Lorena and goes back to robbery. The main scene is also known as Sacrificial Lamb. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal.",
+                                  "text": "Jason is shot shielding Lucia. She takes the deal but leaves Tommy with Lorena and goes back to robbery. The main scene is also known as Sacrificial Lamb. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot.",
                                   "outcomes": [
                                     "jdie",
                                     "llive",
@@ -380,7 +380,7 @@
                                 "answer": "$2M",
                                 "then": {
                                   "ending": "The Sacrifice, rich",
-                                  "text": "Jason is shot shielding Lucia. Two years later she has Abe deliver the savings to her family, watches them from a distance and rides away. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal.",
+                                  "text": "Jason is shot shielding Lucia. Two years later she has Abe deliver the savings to her family, watches them from a distance and rides away. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot.",
                                   "outcomes": [
                                     "jdie",
                                     "llive",
@@ -404,7 +404,7 @@
                                 "answer": "< $2M",
                                 "then": {
                                   "ending": "Defend Jason",
-                                  "text": "Lucia opens fire to protect Jason and both are killed. Tommy stays with Lucia's family. Also known as Suicidal Tendencies.",
+                                  "text": "Lucia opens fire to protect Jason and both are killed. Tommy stays with Lucia's family. Also known as Suicidal Tendencies. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",
@@ -419,7 +419,7 @@
                                 "answer": "$2M",
                                 "then": {
                                   "ending": "Defend Jason, rich",
-                                  "text": "Both are killed in the shootout. Two years later Abe delivers the $2M to Lorena for Tommy.",
+                                  "text": "Both are killed in the shootout. Two years later Abe delivers the $2M to Lorena for Tommy. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",
