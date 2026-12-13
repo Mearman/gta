@@ -877,7 +877,7 @@
     });
   }
 
-  var VIEWS = ["flow", "lanes", "path", "ribbons", "map", "circuit", "hybrid", "tree", "matrix"];
+  var VIEWS = ["flow", "path", "ribbons", "map", "circuit", "hybrid", "tree", "matrix"];
   function setView(v) {
     view = v;
     if (v === "path" && fset() !== null) { focus = null; group = null; groupEl = null; }
@@ -894,7 +894,7 @@
   }
   buildFlow();
   buildMatrix();
-  // ---- alternative layouts: lanes, guided path, ribbons ----
+  // ---- alternative layouts: guided path, ribbons ----
   var CHIP_COL = { profile: ["#d4e3fb", "#12305f"], jprofile: ["#d4e3fb", "#12305f"], lprofile: ["#dff1ec", "#0f4438"], savings: ["#f6d3e5", "#5c123b"], relationship: ["#dfe3e8", "#2a2f36"] };
   var altCards = [];   // { el, rec }
   function altCard(rec, clickable) {
@@ -931,30 +931,6 @@
     return c;
   }
   function routeOf(e) { return e.choices.join(" → "); }
-
-  function buildLanes() {
-    var host = document.getElementById("lanes");
-    var order = [];
-    var byRoute = {};
-    endings.forEach(function (e) {
-      var r = routeOf(e);
-      if (byRoute[r] === undefined) { byRoute[r] = []; order.push(r); }
-      byRoute[r].push(e);
-    });
-    order.forEach(function (r) {
-      var lane = el("section", "lane");
-      var h = el("h3", "lanehead");
-      byRoute[r][0].choices.forEach(function (c, i) {
-        if (i > 0) { h.appendChild(el("span", "lanearrow", "→")); }
-        h.appendChild(el("span", "lanestep", c));
-      });
-      lane.appendChild(h);
-      var grid = el("div", "lanegrid");
-      byRoute[r].forEach(function (e) { grid.appendChild(altCard(e, true)); });
-      lane.appendChild(grid);
-      host.appendChild(lane);
-    });
-  }
 
   function pathLeft(pk, c0, c1) {
     return endings.filter(function (e) {
@@ -1133,7 +1109,6 @@
     circState(any);
     hybState(any);
   }
-  buildLanes();
   // buildRibbons(); old view, not built in the port
   var mapW = 0;
   var mapLinks = [];   // { el, test }
@@ -2103,7 +2078,8 @@
       wire(path + " H " + EXl, lw.ends);
     });
     };
-    hyb.place();
+    // the one-column layout draws its own wires in the margins (drawStackLinks), so the grid's are not needed
+    if (wide3.matches) { hyb.place(); }
     hyb.ors.forEach(function (o, i) {
       hyb.ors.slice(0, i).forEach(function (p) {
         if (p.cat === o.cat && p.col === o.col && p.levels.some(function (lv) { return o.levels.indexOf(lv) !== -1; })) { o.col = p.col + 1; }
@@ -2405,6 +2381,7 @@
   ["hybrid", "matrix"].forEach(function (k) { document.getElementById("t-" + k).addEventListener("click", function () { setView(k); }); });
   if (typeof ResizeObserver !== "undefined") { new ResizeObserver(function () { drawFlow(); }).observe(flowGrid); }
   viewWrap.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
   // wheel scrolling is done here, on the main thread, so the wires are redrawn in the same frame as the content moves
   function gridTop(t, dir, max) {
     if (view !== "hybrid") { return t; }
@@ -2573,8 +2550,83 @@
     });
   }
 
+  // Below 1240px the page is one column: the starting state on top, the diagram in the middle, the outcomes below.
+  // Wires run down the margins. An input group has a lane on the left and every outcome has a lane on the right;
+  // nothing is drawn until something is chosen, so that the list stays readable.
+  function drawStackLinks() {
+    var pr = pageEl.getBoundingClientRect();
+    linksSvg.setAttribute("width", String(pr.width));
+    linksSvg.setAttribute("height", String(pr.height));
+    var foc = fset() !== null;
+    var any = foc || selected.length > 0 || Object.keys(picked).length > 0 || pathPick[0] !== null;
+    if (any === false) { return; }
+    var live = real.filter(okEnd);
+    var rows = hyb.nodes.filter(function (n) { return n.el.classList.contains("erow") && n.ends.some(okEnd); });
+    var padL = parseFloat(window.getComputedStyle(pageEl).paddingLeft), padR = parseFloat(window.getComputedStyle(pageEl).paddingRight);
+    var stR = document.querySelector(".state").getBoundingClientRect(), sdR = document.querySelector(".side").getBoundingClientRect();
+    var lane = stR.left - pr.left - padL;
+    var leftX = padL + 3, rightX = pr.width - padR - 3;
+    var cats = STATE_CATS.map(function (g) { return g[0]; }).filter(function (c) {
+      return live.some(function (e) { return e.facts.some(function (f) { return f.cat === c; }); }) && (picked[c] !== undefined || foc);
+    });
+    var keys = ordered.filter(function (o) { return live.some(function (e) { return e.outcomes.indexOf(o.key) !== -1; }); });
+    var lp = cats.length > 1 ? Math.min(8, (lane - 12) / (cats.length - 1)) : 0;
+    var rp = keys.length > 1 ? Math.min(8, (lane - 12) / (keys.length - 1)) : 0;
+    var hop = [];
+    var left = cats.map(function (c, i) {
+      var box = document.querySelector(".scale.k-" + c).getBoundingClientRect();
+      var col = stateEls.filter(function (n) { return n.cat === c; })[0].col;
+      var y0 = document.querySelector(".scale.k-" + c + " h2").getBoundingClientRect();
+      return { key: c, col: col, x: leftX + i * lp, x0: box.left - pr.left, y0: y0.top + y0.height / 2 - pr.top, ys: [] };
+    });
+    var right = keys.map(function (o, i) {
+      var nr = nodeEls[o.key].getBoundingClientRect();
+      return { key: o.key, col: COLORS[o.key], x: rightX - i * rp, nx: nr.right - pr.left, ny: nr.top + nr.height / 2 - pr.top, ys: [] };
+    });
+    rows.forEach(function (rw) {
+      var r = rw.el.getBoundingClientRect();
+      var mine = rw.ends.filter(okEnd);
+      var k = 0;
+      left.forEach(function (l) {
+        if (mine.some(function (e) { return e.facts.some(function (f) { return f.cat === l.key; }); }) === false) { return; }
+        l.ys.push({ y: r.top - pr.top + 10 + k * 6, x: r.left - pr.left });
+        k += 1;
+      });
+      k = 0;
+      right.forEach(function (o) {
+        if (mine.some(function (e) { return e.outcomes.indexOf(o.key) !== -1; }) === false) { return; }
+        o.ys.push({ y: r.top - pr.top + 10 + k * 6, x: r.right - pr.left });
+        k += 1;
+      });
+    });
+    var lv = left.map(function (l) { var ys = l.ys.map(function (p) { return p.y; }).concat([l.y0]); return { key: l.key, x: l.x, lo: Math.min.apply(null, ys), hi: Math.max.apply(null, ys) }; });
+    var rv = right.map(function (o) { var ys = o.ys.map(function (p) { return p.y; }).concat([o.ny]); return { key: o.key, x: o.x, lo: Math.min.apply(null, ys), hi: Math.max.apply(null, ys) }; });
+    function group(col, w) { return svgEl("g", { fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0.9 }); }
+    left.forEach(function (l, i) {
+      var g = group(l.col, 2);
+      g.appendChild(svgEl("circle", { cx: l.x0, cy: l.y0, r: 3.5, fill: l.col, stroke: "none" }));
+      g.appendChild(svgEl("path", { d: "M " + l.x0 + " " + l.y0 + " H " + l.x + " V " + lv[i].hi }));
+      l.ys.forEach(function (p) {
+        g.appendChild(svgEl("path", { d: hopPath(l.x, p.x - 8, p.y, lv, l.key) }));
+        g.appendChild(svgEl("polygon", { points: p.x + "," + p.y + " " + (p.x - 9) + "," + (p.y - 5) + " " + (p.x - 9) + "," + (p.y + 5), fill: l.col, stroke: "none" }));
+      });
+      linksSvg.appendChild(g);
+    });
+    right.forEach(function (o, i) {
+      var g = group(o.col, 2);
+      o.ys.forEach(function (p) {
+        g.appendChild(svgEl("circle", { cx: p.x, cy: p.y, r: 3.5, fill: o.col, stroke: "none" }));
+        g.appendChild(svgEl("path", { d: hopPath(p.x, o.x, p.y, rv, o.key) }));
+      });
+      g.appendChild(svgEl("path", { d: "M " + o.x + " " + rv[i].lo + " V " + o.ny + " H " + (o.nx + 8) }));
+      g.appendChild(svgEl("polygon", { points: o.nx + "," + o.ny + " " + (o.nx + 9) + "," + (o.ny - 5) + " " + (o.nx + 9) + "," + (o.ny + 5), fill: o.col, stroke: "none" }));
+      linksSvg.appendChild(g);
+    });
+  }
+
   function drawLinks() {
     while (linksSvg.firstChild !== null) { linksSvg.removeChild(linksSvg.firstChild); }
+    if (view === "hybrid" && wide3.matches === false) { drawStackLinks(); return; }
     if (wide.matches === false || (view !== "flow" && view !== "tree" && view !== "map" && view !== "circuit" && view !== "hybrid")) { return; }
     var pr = pageEl.getBoundingClientRect();
     linksSvg.setAttribute("width", String(pr.width));
@@ -2725,7 +2777,7 @@
   document.getElementById("clear").addEventListener("click", function () { selected = []; group = null; groupEl = null; focus = null; focusPath = []; refresh(); });
   var linkAll = document.getElementById("links-all");
   var linkSel = document.getElementById("links-sel");
-  var viewLinks = { flow: true, tree: true, matrix: true, lanes: true, path: true, ribbons: true, map: true, circuit: true, hybrid: true };
+  var viewLinks = { flow: true, tree: true, matrix: true, path: true, ribbons: true, map: true, circuit: true, hybrid: true };
   function setLinks(all) {
     showAll = all;
     viewLinks[view] = all;
