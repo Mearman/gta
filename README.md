@@ -25,7 +25,9 @@ npm install
 npm test
 ```
 
-`npm test` builds the page and checks it in Chrome at phone, tablet and desktop sizes: the repository link in the header, no sideways scrolling or clipped text, tap targets of at least 44 px on touch screens, every ending openable, and on narrow screens the inputs above the diagram and the outcomes below it. It needs Google Chrome; set `CHROME_PATH` to use another Chromium build.
+The theme button in the title bar cycles auto, light and dark; auto follows the system and the choice is kept in the browser. The neutral colours are `light-dark()` pairs defined once at the top of `src/styles.css`.
+
+`npm test` builds the page and checks it in Chrome at phone, tablet and desktop sizes: the repository link in the header, no sideways scrolling or clipped text, tap targets of at least 44 px on touch screens, every ending openable, a theme button that cycles and persists, text and wires that stay readable in dark, and on narrow screens the inputs above the diagram and the outcomes below it. It needs Google Chrome; set `CHROME_PATH` to use another Chromium build.
 
 Below 1240 px the page is a column no wider than 720 px with wires drawn in the side margins. Nothing is drawn until an input, outcome or ending is chosen. A bar at the bottom of the window jumps between the inputs, the diagram and the outcomes, and shows how many endings are still possible.
 

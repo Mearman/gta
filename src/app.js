@@ -24,6 +24,28 @@
   }
   document.getElementById("gate-ok").addEventListener("click", function () { writeAck(); closeGate(); schedule(); });
 
+  // the theme button cycles auto (the system's choice), light and dark; the head sets it before first paint
+  (function () {
+    var THEME_KEY = "gta6-endings-theme", MODES = ["auto", "light", "dark"];
+    var NAMES = { auto: "Auto", light: "Light", dark: "Dark" };
+    var btn = document.getElementById("theme");
+    var mode = document.documentElement.getAttribute("data-theme") === null ? "auto" : document.documentElement.getAttribute("data-theme");
+    function show() {
+      var next = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+      btn.setAttribute("data-mode", mode);
+      document.getElementById("theme-label").textContent = NAMES[mode];
+      btn.setAttribute("aria-label", "Theme: " + mode + (mode === "auto" ? " (follows the system)" : "") + ". Switch to " + next);
+      btn.title = btn.getAttribute("aria-label");
+    }
+    btn.addEventListener("click", function () {
+      mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+      if (mode === "auto") { document.documentElement.removeAttribute("data-theme"); } else { document.documentElement.setAttribute("data-theme", mode); }
+      try { window.localStorage.setItem(THEME_KEY, mode); } catch (err) { /* storage blocked: the choice lasts for this visit only */ }
+      show();
+    });
+    show();
+  }());
+
   // everything the page says about the game comes from data/endings.json, which the build puts in the page
   var DATA = JSON.parse(document.getElementById("data").textContent);
   var GROUPS = DATA.outcomeGroups;
@@ -92,7 +114,8 @@
     });
     return out;
   }
-  var TINT_FG = { profile: "#1f4688", jprofile: "#1f4688", lprofile: "#14594a", savings: "#7d1b52", relationship: "#3f4650" };
+  // the text colour of a range, which is shown on the tint of its kind; wires of a range use it too
+  var TINT_FG = { profile: themed("#1f4688", "#a9c4f5"), jprofile: themed("#1f4688", "#a9c4f5"), lprofile: themed("#14594a", "#8fdcc6"), savings: themed("#7d1b52", "#f0a6cc"), relationship: themed("#3f4650", "#c3cad4") };
   var VALUES = {
     profile: {
       "Professional": { step: null, span: [0, 0.2] },
@@ -123,7 +146,7 @@
     if (v.step === null) { bg = null; fg = TINT_FG[cat]; } else { bg = RAMPS[cat][v.step][0]; fg = RAMPS[cat][v.step][1]; }
     if (bg !== null) { node.style.background = bg; }
     node.style.color = fg;
-    node.style.setProperty("--pb", bg !== null ? bg : (cat === "savings" ? "#f6e1ee" : "#e6e8eb"));
+    node.style.setProperty("--pb", bg !== null ? bg : (cat === "savings" ? "light-dark(#f6e1ee,#3d1a2f)" : "light-dark(#e6e8eb,#2a2e33)"));
     if (cat === "savings" && levelsOf("savings", label).length > 0) {
       var gw = el("span", "goals");
       gw.setAttribute("aria-hidden", "true");
@@ -422,11 +445,13 @@
   var PROFILE_LEVELS = ["Professional", "Hardened", "Violent", "Psycho", "Irredeemable"];
   var STATE_CATS = [["jprofile", PROFILE_LEVELS], ["lprofile", PROFILE_LEVELS], ["savings", LEVELS.savings], ["relationship", LEVELS.relationship]];
   var stateEls = [];   // { cat, label, el, col }
+  // a wire colour that is too dark to show on the dark page has a lighter counterpart for it
+  function themed(light, dark) { return dark === undefined ? light : "light-dark(" + light + "," + dark + ")"; }
   var STATE_COLORS = {
-    profile: ["#c99a00", "#d9731a", "#7a3fc0", "#8a8a9c", "#3a3f4a"],
-    jprofile: ["#c99a00", "#d9731a", "#7a3fc0", "#8a8a9c", "#3a3f4a"],
-    lprofile: ["#a88200", "#b85e12", "#63309f", "#74748a", "#2a2e36"],
-    savings: ["#d58bb3", "#b84a8a", "#7d1b52"],
+    profile: ["#c99a00", "#d9731a", themed("#7a3fc0", "#a477e6"), "#8a8a9c", themed("#3a3f4a", "#9aa3b5")],
+    jprofile: ["#c99a00", "#d9731a", themed("#7a3fc0", "#a477e6"), "#8a8a9c", themed("#3a3f4a", "#9aa3b5")],
+    lprofile: ["#a88200", "#b85e12", themed("#63309f", "#a67de0"), "#74748a", themed("#2a2e36", "#8d96a8")],
+    savings: ["#d58bb3", "#b84a8a", themed("#7d1b52", "#d06aa5")],
     relationship: ["#7b8490", "#8f6fc2", "#e0449a", "#e8642c"]
   };
   function labelHas(label, level) { return expandLabel(label).indexOf(level) !== -1; }
@@ -485,7 +510,7 @@
     refresh();
   }
 
-  var COLORS = { jfree: "#b7a2ea", jarrest: "#7350b8", jdie: "#3d2470", llive: "#6cc4bd", ldie: "#0f5551", tboth: "#8db4f2", twith: "#3b66c4", talone: "#1d357a", mfree: "#e9d58a", mkeep: "#f3d37a", lorena: "#e0a21b", mlow: "#8f5f07", munk: "#857f72" };
+  var COLORS = { jfree: "#b7a2ea", jarrest: themed("#7350b8", "#9677d6"), jdie: themed("#3d2470", "#9b7be0"), llive: "#6cc4bd", ldie: themed("#0f5551", "#3fb5ab"), tboth: "#8db4f2", twith: "#3b66c4", talone: themed("#1d357a", "#6a8fe8"), mfree: "#e9d58a", mkeep: "#f3d37a", lorena: "#e0a21b", mlow: themed("#8f5f07", "#c28a2b"), munk: "#857f72" };
   var onodesEl = document.getElementById("onodes");
   var linksSvg = document.getElementById("links");
   var pageEl = document.querySelector(".page");
@@ -602,7 +627,11 @@
   var NS = "http://www.w3.org/2000/svg";
   function svgEl(tag, attrs) {
     var e = document.createElementNS(NS, tag);
-    Object.keys(attrs).forEach(function (k) { e.setAttribute(k, String(attrs[k])); });
+    // a presentation attribute cannot take var(), so a colour taken from the theme goes in as a style
+    Object.keys(attrs).forEach(function (k) {
+      var v = String(attrs[k]);
+      if (/^(var|light-dark|color-mix)\(/.test(v)) { e.style.setProperty(k, v); } else { e.setAttribute(k, v); }
+    });
     return e;
   }
 
@@ -1158,7 +1187,7 @@
       if (opt.glyph === true) {
         var gh = (mine.length - 1) * step + 14;
         var lit = any === false || mine.some(function (m) { return m.test(); });
-        linksSvg.appendChild(svgEl("path", { d: orShape(b.left - pr.left - inset - 3, b.top + b.height / 2 - gh / 2 - pr.top, inset + 1, gh), fill: "#ffffff", stroke: "#1d1d1b", "stroke-width": 1.5, "stroke-linejoin": "round", "clip-path": "url(#lkclip)", opacity: lit ? 1 : 0.3 }));
+        linksSvg.appendChild(svgEl("path", { d: orShape(b.left - pr.left - inset - 3, b.top + b.height / 2 - gh / 2 - pr.top, inset + 1, gh), fill: "var(--card)", stroke: "var(--ink)", "stroke-width": 1.5, "stroke-linejoin": "round", "clip-path": "url(#lkclip)", opacity: lit ? 1 : 0.3 }));
       }
     });
     if (store[side] === null) {
@@ -1433,7 +1462,7 @@
       linksSvg.appendChild(th);
     });
     gates.forEach(function (g) {
-      var gp = svgEl("path", { d: g.d, fill: "#ffffff", stroke: "#1d1d1b", "stroke-width": 1.5, "stroke-linejoin": "round", "clip-path": "url(#lkclip)", opacity: g.lit ? 1 : 0.3, "pointer-events": "all" });
+      var gp = svgEl("path", { d: g.d, fill: "var(--card)", stroke: "var(--ink)", "stroke-width": 1.5, "stroke-linejoin": "round", "clip-path": "url(#lkclip)", opacity: g.lit ? 1 : 0.3, "pointer-events": "all" });
       linksSvg.appendChild(clickable(gp, "or|" + g.o.cat + "|" + g.o.levels.join("/"), function () { return g.o.ends; }, "OR gate: any one of these levels. Click to show its endings"));
     });
     return taps.map(function (t) { return { net: null, x: t.tx, lo: Math.min(t.cy, t.py), hi: Math.max(t.cy, t.py) }; });
@@ -1599,7 +1628,7 @@
       });
       var lit = any === false || (alive && catOk(g.a.cat, g.a.levels) && catOk(g.b.cat, g.b.levels));
       var ag = svgEl("path", { d: "M " + gl + " " + (gy - gh / 2) + " H " + (gl + gw - gh / 2) + " A " + (gh / 2) + " " + (gh / 2) + " 0 0 1 " + (gl + gw - gh / 2) + " " + (gy + gh / 2) + " H " + gl + " Z",
-        fill: "#ffffff", stroke: "#1d1d1b", "stroke-width": 1.5, "stroke-linejoin": "round", "clip-path": "url(#lkclip)", opacity: lit ? 1 : 0.3, "pointer-events": "all" });
+        fill: "var(--card)", stroke: "var(--ink)", "stroke-width": 1.5, "stroke-linejoin": "round", "clip-path": "url(#lkclip)", opacity: lit ? 1 : 0.3, "pointer-events": "all" });
       linksSvg.appendChild(clickable(ag, "and|" + g.a.levels.join("/"), function () { return g.ends; }, "AND gate: Jason and Lucia both in this band. Click to show its endings"));
       g.out = { x: gl + gw + pr.left, y: gy + pr.top };
     });
@@ -1634,7 +1663,7 @@
     });
     var hw = hyb.gate.w / 2;
     linksSvg.appendChild(svgEl("path", { d: "M " + (gx - hw) + " " + gt + " H " + (gx + hw) + " V " + (gt + hyb.gate.s) + " A " + hw + " " + hw + " 0 0 1 " + (gx - hw) + " " + (gt + hyb.gate.s) + " Z",
-      fill: "#ffffff", stroke: any && hyb.gate.ends.some(okEnd) === false ? "#bbb9b3" : "#1d1d1b", "stroke-width": 1.5, "stroke-linejoin": "round", "clip-path": "url(#lkclip)" }));
+      fill: "var(--card)", stroke: any && hyb.gate.ends.some(okEnd) === false ? "var(--c-bbb9b3)" : "var(--ink)", "stroke-width": 1.5, "stroke-linejoin": "round", "clip-path": "url(#lkclip)" }));
   }
   // HTML and CSS port: the forks and endings are ordinary elements placed by a CSS grid and a flex column.
   // Script only measures where the browser put them, then draws the wires between them.
@@ -1642,7 +1671,7 @@
     var host = document.getElementById("hybrid");
     while (host.firstChild !== null) { host.removeChild(host.firstChild); }
     hyb.links = []; hyb.nodes = []; hyb.vsegs = []; hyb.focusBuilt = focus; hyb.focusEl = null; hyb.outer = []; hyb.ors = []; hyb.ands = []; hyb.order = { "in": null, out: null };
-    var DARK = "#3a3832";
+    var DARK = "var(--c-3a3832)";
     var hd = el("div", "hd");
     var svg = svgEl("svg", { "aria-hidden": "true" });
     svg.setAttribute("class", "hdw");

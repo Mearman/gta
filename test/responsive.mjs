@@ -207,6 +207,134 @@ function expectNothing(list, what) {
   assert.deepEqual(list, [], `${what}: ${list.join("; ")}`);
 }
 
+// ---- theme ----
+
+// text colour against the nearest opaque background, for every visible text element that is not deliberately dimmed
+async function textContrast(page) {
+  return page.evaluate(() => {
+    const parse = (c) => {
+      const m = c.match(/-?[\d.]+/g).map(Number);
+      return c.startsWith("color(") ? { r: m[0] * 255, g: m[1] * 255, b: m[2] * 255, a: m.length > 3 ? m[3] : 1 } : { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 };
+    };
+    const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const out = {};
+    for (const el of document.querySelectorAll("body *")) {
+      if (!(el instanceof HTMLElement) || el.closest("svg") !== null || el.closest("[opacity]") !== null) { continue; }
+      const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() !== "");
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      if (!own || r.width <= 1 || r.height <= 1 || cs.visibility === "hidden" || cs.display === "none") { continue; }
+      let bg = null, skip = false, faded = false;
+      for (let a = el; a !== null; a = a.parentElement) {
+        const s = getComputedStyle(a);
+        if (Number(s.opacity) < 1) { faded = true; }
+        if (s.backgroundImage !== "none") { skip = true; break; }
+        // a box can be painted by a pseudo-element behind its content (the fork frames are)
+        const behind = getComputedStyle(a, "::before");
+        if (behind.content !== "none" && behind.zIndex === "-1" && behind.backgroundColor !== "rgba(0, 0, 0, 0)") { bg = parse(behind.backgroundColor); break; }
+        const c = parse(s.backgroundColor);
+        if (c.a > 0.95) { bg = c; break; }
+      }
+      if (skip || faded || bg === null) { continue; }
+      const fg = parse(cs.color);
+      const l1 = lum(fg), l2 = lum(bg);
+      const key = `${el.tagName.toLowerCase()}.${el.className} ${el.textContent.trim().slice(0, 24)}`;
+      out[key] = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+    return out;
+  });
+}
+
+const backgroundLuminance = (page) => page.evaluate(() => {
+  const m = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number);
+  return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255;
+});
+
+async function themeContext(width, height, touch, scheme) {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: touch ? 2 : 1, hasTouch: touch, isMobile: touch, colorScheme: scheme });
+  await context.addInitScript((key) => localStorage.setItem(key, "1"), SPOILER_KEY);
+  const page = await context.newPage();
+  page.setDefaultTimeout(4000);
+  const errors = [];
+  page.on("console", (m) => { if (m.type() === "error") { errors.push(m.text()); } });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto(origin);
+  await page.waitForSelector("#hybrid .erow");
+  return { context, page, errors };
+}
+
+describe("theme button", () => {
+  for (const [w, h, touch] of [[320, 568, true], [375, 667, true], [768, 1024, true], [1280, 800, false], [1440, 900, false], [1920, 1200, false]]) {
+    it(`${w}x${h}`, async () => {
+      const dark = await themeContext(w, h, touch, "dark");
+      try {
+        const page = dark.page;
+        const button = page.locator("header #theme");
+        assert.equal(await button.count(), 1, "the title bar has a theme button");
+        const box = await button.boundingBox();
+        assert.ok(box.x >= 0 && box.x + box.width <= w, "the theme button is inside the window");
+        if (touch) { assert.ok(box.width >= TAP_TARGET && box.height >= TAP_TARGET, "the theme button is at least the tap size"); }
+        const gap = await page.evaluate(() => { const a = document.querySelector("header .repo").getBoundingClientRect(), b = document.querySelector("header #theme").getBoundingClientRect(); return b.left - a.right; });
+        assert.ok(gap >= 4, "the header buttons do not touch");
+        // auto follows the system: dark here, with no data-theme set
+        assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-theme")), null, "auto sets no data-theme");
+        assert.ok((await backgroundLuminance(page)) < 0.2, "auto is dark when the system is dark");
+        assert.match(await button.getAttribute("aria-label"), /^Theme: auto \(follows the system\)\. Switch to light$/);
+        // the cycle is auto, light, dark, auto, and the label and accessible name follow it
+        const seen = [];
+        for (let i = 0; i < 3; i += 1) {
+          await button.click();
+          seen.push([await page.evaluate(() => document.documentElement.getAttribute("data-theme")), (await button.getAttribute("aria-label")).split(".")[0], await page.locator("#theme-label").innerText()]);
+          if (i === 0) { assert.ok((await backgroundLuminance(page)) > 0.8, "light stays light when the system is dark"); }
+          if (i === 1) { assert.ok((await backgroundLuminance(page)) < 0.2, "dark is dark"); }
+        }
+        assert.deepEqual(seen, [["light", "Theme: light", "Light"], ["dark", "Theme: dark", "Dark"], [null, "Theme: auto (follows the system)", "Auto"]]);
+        // the choice survives a reload
+        await button.click();
+        await button.click();
+        await page.reload();
+        await page.waitForSelector("#hybrid .erow");
+        assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-theme")), "dark", "dark survives a reload");
+        assert.equal(await page.locator("#theme-label").innerText(), "Dark");
+        // dark: nothing clipped or sideways, readable text, visible wires
+        expectNothing(await sidewaysScroll(page), "sideways scroll in dark");
+        expectNothing(await clippedText(page), "clipped text in dark");
+        const darkText = await textContrast(page);
+        await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
+        const lightText = await textContrast(page);
+        await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+        const worse = Object.keys(darkText).filter((k) => lightText[k] !== undefined && darkText[k] < Math.min(4.5, lightText[k]) * 0.9);
+        assert.deepEqual(worse, [], `text no less readable in dark: ${worse.map((k) => `${k} ${darkText[k].toFixed(1)} vs ${lightText[k].toFixed(1)}`).join("; ")}`);
+        assert.ok(Object.keys(darkText).length > 40, "enough text was measured");
+        await page.locator(".scales .snode", { hasText: "Hot Together" }).click();
+        assert.ok((await wireCount(page)) > 0, "wires are drawn in dark");
+        const faint = await page.evaluate(() => {
+          const bg = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number);
+          const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+          const out = [];
+          for (const p of document.querySelectorAll("#links g > path, .hdw path")) {
+            const cs = getComputedStyle(p);
+            // a wire also has a wider invisible stroke to be clicked on, which is not drawn
+            if (cs.stroke === "none" || Number(cs.strokeOpacity) === 0 || Number(cs.opacity) < 0.6 || p.closest("[opacity]") !== null && Number(p.closest("[opacity]").getAttribute("opacity")) < 0.6) { continue; }
+            const s = cs.stroke.match(/[\d.]+/g).map(Number);
+            const ratio = (Math.max(lum(s), lum(bg)) + 0.05) / (Math.min(lum(s), lum(bg)) + 0.05);
+            if (ratio < 1.8) { out.push(`${cs.stroke} ${ratio.toFixed(1)}`); }
+          }
+          return out;
+        });
+        assert.deepEqual(faint, [], "wires stand out from the dark page");
+        if (touch) { expectNothing(await smallTargets(page), "targets under the tap size in dark"); }
+        assert.deepEqual(dark.errors, [], "no console errors");
+      } finally { await dark.context.close(); }
+      // auto follows a light system too
+      const light = await themeContext(w, h, touch, "light");
+      try {
+        assert.ok((await backgroundLuminance(light.page)) > 0.8, "auto is light when the system is light");
+      } finally { await light.context.close(); }
+    });
+  }
+});
+
 describe("portrait phones and tablets", () => {
   for (const [w, h] of PORTRAIT) {
     it(`${w}x${h}`, async () => {
