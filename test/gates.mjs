@@ -16,19 +16,27 @@ let harness;
 before(async () => { harness = await startHarness(); });
 after(async () => { await harness?.close(); });
 
-async function measure(width, height) {
+async function measure(width, height, inject = false) {
   const context = await harness.browser.newContext({ viewport: { width, height } });
   await context.addInitScript((key) => localStorage.setItem(key, "1"), SPOILER_KEY);
   const page = await context.newPage();
   await page.goto(harness.origin);
   await page.waitForSelector("#hybrid .erow");
-  const result = await page.evaluate(() => {
+  const result = await page.evaluate((plant) => {
+    // plant: draw one wire through a node and one through an AND gate, to prove the checks below can fail
+    if (plant) {
+      const svg = document.querySelector("#hybrid svg.hdw") ?? document.querySelector("svg");
+      const through = (r) => { const m = svg.getScreenCTM().inverse(); const x = m.a * (r.left + r.width / 2) + m.e; const y0 = m.d * (r.top - 6) + m.f, y1 = m.d * (r.bottom + 6) + m.f; const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", `M ${x} ${y0} V ${y1}`); p.setAttribute("fill", "none"); p.setAttribute("stroke", "red"); p.setAttribute("stroke-width", "2.2"); svg.appendChild(p); };
+      through(document.querySelector("#hybrid .erow:not(.shr)").getBoundingClientRect());
+      through([...document.querySelectorAll("svg path")].filter((q) => /^AND gate/.test(q.querySelector(":scope > title")?.textContent ?? "")).pop().getBoundingClientRect());
+    }
     const gates = [...document.querySelectorAll("svg path")].map((p) => ({ p, t: p.querySelector(":scope > title") }))
       .filter((x) => x.t !== null && /^(AND|OR) gate/.test(x.t.textContent))
       .map((x) => { const r = x.p.getBoundingClientRect(); return { kind: x.t.textContent.slice(0, 3).trim(), l: r.left, t: r.top, r: r.right, b: r.bottom }; });
+    // a fork is a trapezoid, so its bounding box has empty corners: only the middle of it counts
     const nodes = [...document.querySelectorAll("#hybrid .fork, #hybrid .erow:not(.shr), #onodes .onode, .scales .snode")]
-      .map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0)
-      .map((r) => ({ l: r.left + 3, t: r.top + 3, r: r.right - 3, b: r.bottom - 3 }));
+      .map((e) => ({ r: e.getBoundingClientRect(), side: e.classList.contains("fork") ? 18 : 3 })).filter((n) => n.r.width > 0)
+      .map(({ r, side }) => ({ l: r.left + side, t: r.top + 3, r: r.right - side, b: r.bottom - 3 }));
     const wires = [...document.querySelectorAll("svg path")].filter((p) => p.getAttribute("fill") === "none" && ["2.2", "2.4", "3"].includes(p.getAttribute("stroke-width")) && p.getAttribute("stroke-opacity") !== "0");
     const H = new Map(), V = new Map(), inGate = [], inNode = [];
     wires.forEach((w, id) => {
@@ -64,7 +72,7 @@ async function measure(width, height) {
       }
     }));
     return { gates, inGate, inNode, tight, crossings: crossings.size };
-  });
+  }, inject);
   await context.close();
   return result;
 }
@@ -84,4 +92,10 @@ describe("gates", () => {
       assert.deepEqual(tight.slice(0, 5), [], `parallel wires keep ${MIN_CLEARANCE}px between their centres`);
     });
   }
+
+  it("the checks catch a wire through a node and a wire through a gate", async () => {
+    const { inGate, inNode } = await measure(1440, 900, true);
+    assert.ok(inNode.length > 0, "a wire planted through a node is found");
+    assert.ok(inGate.length > 0, "a wire planted through an AND gate is found");
+  });
 });
