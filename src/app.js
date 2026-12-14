@@ -1616,34 +1616,51 @@
   var hybW = 0, hybH = 0, hybLay = [8, 4];
   var hyb = { links: [], nodes: [], outer: [], ors: [], order: { "in": null, out: null }, zrEl: null, focusBuilt: null, focusEl: null, vsegs: [], svg: null };
   var BOTH_COL = "#17566b";
-  // AND gates that bind Jason's and Lucia's profile: each takes the two OR-gate outputs and sits between the two panels
+  // AND gates join nets near the starting state: the first binds Jason's and Lucia's profile, later ones join that wire or an OR gate
+  // with others that the same endings need, so one wire runs on instead of several
+  var CAT_WORD = { jprofile: "Jason", lprofile: "Lucia", savings: "savings", relationship: "relationship" };
   function drawAndGates(pr, any, fix) {
     var vs = [];
+    hyb.ands.forEach(function (g) { g.placed = false; });
+    var rowYs = stateEls.map(function (n) { var r = n.el.getBoundingClientRect(); return fix(r.top + r.height / 2 - pr.top); });
     hyb.ands.forEach(function (g) {
       var ax = g.a.out.x - pr.left, ay = g.a.out.y - pr.top, bx = g.b.out.x - pr.left, by = g.b.out.y - pr.top;
-      var tx = Math.max(ax, bx) + 8, gl = tx + 7, gw = 15, gh = 16;
+      var gw = 15, gh = 16;
       var gy = fix((ay + by) / 2);
-      // keep clear of any OR gate's output wire at the same height
-      while (hyb.ors.some(function (o) { return Math.abs(o.out.y - pr.top - gy) < 2 * GRID - 1; })) { gy += GRID; }
+      // keep clear of any OR gate's output wire, of a starting-state row's own wire, and of another AND gate, at the same height
+      while (rowYs.some(function (ry) { return Math.abs(ry - gy) < gh / 2 + 6; }) || hyb.ors.some(function (o) { return Math.abs(o.out.y - pr.top - gy) < 2 * GRID - 1; }) ||
+        hyb.ands.some(function (o) { return o.placed && o !== g.a && o !== g.b && Math.abs(o.out.y - pr.top - gy) < gh + 10; })) { gy += GRID; }
+      // each gate's two vertical feeds take a lane of their own, so that another gate's feeds never run along them
+      var lo = Math.min(ay, by, gy - 4), hi = Math.max(ay, by, gy + 4), tx = Math.max(ax, bx) + 8;
+      // and no feed runs through a gate body, nor does a gate body sit on a feed: a gate moves right until neither happens
+      var bodies = hyb.ands.filter(function (o) { return o.placed; }).map(function (o) { return o.body; });
+      while (vs.some(function (v) { return Math.abs(v.x - tx) < 7 && v.lo < hi + 3 && v.hi > lo - 3; }) ||
+        bodies.some(function (bd) { return tx > bd.l - 4 && tx < bd.r + 4 && bd.t < hi + 3 && bd.b > lo - 3; }) ||
+        vs.some(function (v) { return v.x > tx + 7 - 4 && v.x < tx + 7 + gw + 4 && v.lo < gy + gh / 2 + 3 && v.hi > gy - gh / 2 - 3; })) { tx += 7; }
+      var gl = tx + 7;
+      g.body = { l: gl, r: gl + gw, t: gy - gh / 2, b: gy + gh / 2 };
       var alive = g.ends.some(okEnd);
+      var reqsOk = function (n) { return n.reqs.every(function (r) { return catOk(r.cat, r.levels); }); };
       [[ax, ay, gy - 4, g.a], [bx, by, gy + 4, g.b]].forEach(function (q) {
-        var on = any === false ? 0.7 : (alive && catOk(q[3].cat, q[3].levels) ? 0.95 : 0.07);
-        var col = TINT_FG[q[3].cat];
-        if (hyb.outer.some(function (m) { return m.net === q[3]; })) {
+        var net = q[3], on = any === false ? 0.7 : (alive && reqsOk(net) ? 0.95 : 0.07);
+        var col = net.a === undefined ? TINT_FG[net.cat] : BOTH_COL;
+        if (hyb.outer.some(function (m) { return m.net === net; })) {
           linksSvg.appendChild(svgEl("circle", { cx: tx, cy: q[1], r: 3.4, fill: col, stroke: "none", "clip-path": "url(#lkclip)", opacity: on }));
         }
         linksSvg.appendChild(svgEl("path", { d: "M " + q[0] + " " + q[1] + " H " + tx + " V " + q[2] + " H " + (gl + 1), "data-lead": "1",
           fill: "none", stroke: col, "stroke-width": 2.2, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#lkclip)", opacity: on }));
-        var lh = hitPath("M " + q[0] + " " + q[1] + " H " + tx + " V " + q[2] + " H " + (gl + 1), "and|" + g.a.levels.join("/"), function () { return g.ends; }, "Show the endings behind this gate");
+        var lh = hitPath("M " + q[0] + " " + q[1] + " H " + tx + " V " + q[2] + " H " + (gl + 1), "and|" + g.key, function () { return g.ends; }, "Show the endings behind this gate");
         lh.setAttribute("clip-path", "url(#lkclip)"); lh.setAttribute("data-lead", "1");
         linksSvg.appendChild(lh);
         vs.push({ net: null, x: tx, lo: Math.min(q[1], q[2]), hi: Math.max(q[1], q[2]) });
       });
-      var lit = any === false || (alive && catOk(g.a.cat, g.a.levels) && catOk(g.b.cat, g.b.levels));
+      var lit = any === false || (alive && reqsOk(g));
       var ag = svgEl("path", { d: "M " + gl + " " + (gy - gh / 2) + " H " + (gl + gw - gh / 2) + " A " + (gh / 2) + " " + (gh / 2) + " 0 0 1 " + (gl + gw - gh / 2) + " " + (gy + gh / 2) + " H " + gl + " Z",
         fill: "var(--card)", stroke: "var(--ink)", "stroke-width": 1.5, "stroke-linejoin": "round", "clip-path": "url(#lkclip)", opacity: lit ? 1 : 0.3, "pointer-events": "all" });
-      linksSvg.appendChild(clickable(ag, "and|" + g.a.levels.join("/"), function () { return g.ends; }, "AND gate: Jason and Lucia both in this band. Click to show its endings"));
+      var words = g.reqs.map(function (r) { return CAT_WORD[r.cat]; }).filter(function (w, i, all) { return all.indexOf(w) === i; });
+      linksSvg.appendChild(clickable(ag, "and|" + g.key, function () { return g.ends; }, "AND gate: all of " + words.join(", ") + " in these bands. Click to show its endings"));
       g.out = { x: gl + gw + pr.left, y: gy + pr.top };
+      g.placed = true;
     });
     return vs;
   }
@@ -1697,40 +1714,82 @@
       svg.appendChild(hitPath(d, "dec|" + d, function () { return ends; }, "Show the endings on this wire"));
       hyb.links.push({ el: p, test: function () { return ends.some(okEnd); } });
     }
-    var orBy = {};
-    function feed(target, ends, cat, label) {
-      var levels = expandLabel(label);
-      var test = function () { return ends.some(okEnd) && catOk(cat, levels); };
-      if (levels.length === 1) {
-        var sn = stateEl(cat, levels[0]);
-        hyb.outer.push({ side: "in", src: sn.el, route: target, col: sn.col, w: 2.2, test: test, ends: ends, gkey: "in|" + cat + "|" + label });
-        return;
-      }
-      var og = orGate(cat, label, ends);
-      hyb.outer.push({ side: "in", net: og, pt: function () { return og.out; }, route: target, col: TINT_FG[cat], w: 2.2, test: test, ends: ends, gkey: "in|" + cat + "|" + label });
-    }
+    var orBy = {}, andBy = {}, feeds = [];
     function orGate(cat, label, ends) {
       var key = cat + "|" + label;
-      if (orBy[key] === undefined) { orBy[key] = { cat: cat, levels: expandLabel(label), ends: [], col: 0, out: { x: 0, y: 0 } }; hyb.ors.push(orBy[key]); }
+      if (orBy[key] === undefined) {
+        var levels = expandLabel(label);
+        orBy[key] = { key: key, cat: cat, label: label, levels: levels, reqs: [{ cat: cat, levels: levels }], ends: [], col: 0, out: { x: 0, y: 0 } };
+        hyb.ors.push(orBy[key]);
+      }
       orBy[key].ends = orBy[key].ends.concat(ends);
       return orBy[key];
     }
-    // when an ending needs the same band from Jason and from Lucia, one AND gate binds the two profiles and a single wire runs on
-    var andBy = {};
-    function feedBoth(target, ends, label) {
-      var a = orGate("jprofile", label, ends), b = orGate("lprofile", label, ends);
-      if (andBy[label] === undefined) { andBy[label] = { a: a, b: b, ends: [], out: { x: 0, y: 0 } }; hyb.ands.push(andBy[label]); }
-      var ag = andBy[label];
-      ag.ends = ag.ends.concat(ends);
-      hyb.outer.push({ side: "in", net: ag, pt: function () { return ag.out; }, route: target, col: BOTH_COL, w: 2.2, ends: ends, gkey: "andnet|" + label,
-        test: function () { return ends.some(okEnd) && catOk("jprofile", a.levels) && catOk("lprofile", b.levels); } });
+    // an AND gate takes two nets, which are OR gates or the outputs of earlier AND gates; one wire runs on from it
+    function andGate(a, b, ends) {
+      var key = a.key + " & " + b.key;
+      if (andBy[key] === undefined) { andBy[key] = { key: key, a: a, b: b, reqs: a.reqs.concat(b.reqs), ends: [], out: { x: 0, y: 0 }, placed: false }; hyb.ands.push(andBy[key]); }
+      andBy[key].ends = andBy[key].ends.concat(ends);
+      return andBy[key];
     }
-    // wires one target (an ending row or a fork's gate) to everything in facts
-    function feedFacts(target, ends, facts) {
-      var jf = facts.filter(function (f) { return f.cat === "jprofile"; })[0], lf = facts.filter(function (f) { return f.cat === "lprofile"; })[0];
-      var bound = jf !== undefined && lf !== undefined && jf.label === lf.label && expandLabel(jf.label).length > 1;
-      if (bound) { feedBoth(target, ends, jf.label); }
-      facts.forEach(function (f) { if (bound === false || (f.cat !== "jprofile" && f.cat !== "lprofile")) { feed(target, ends, f.cat, f.label); } });
+    // the wires are queued, because which inputs are worth joining only shows once every target is known
+    function feedFacts(target, ends, facts) { feeds.push({ target: target, ends: ends, facts: facts }); }
+    // Jason's and Lucia's profile are joined when a target needs the same band of both. After that, any two nets that
+    // enough targets need together are joined by one gate placed near the starting state, and so on until none is left.
+    // a join adds a wire to the bus beside the starting state, so it takes at least this many targets to save more than it costs
+    var MIN_JOIN = 3;
+    // the joins need the wide layout: below it the gutter beside the starting state has no room for another track at the clearance
+    var JOINS_FROM = "(min-width:1400px)";
+    function flushFeeds() {
+      var joining = window.matchMedia(JOINS_FROM).matches;
+      var calls = feeds.map(function (c) {
+        var jf = c.facts.filter(function (f) { return f.cat === "jprofile"; })[0], lf = c.facts.filter(function (f) { return f.cat === "lprofile"; })[0];
+        var bound = jf !== undefined && lf !== undefined && jf.label === lf.label && expandLabel(jf.label).length > 1;
+        var terms = [];
+        if (bound) { terms.push({ net: andGate(orGate("jprofile", jf.label, c.ends), orGate("lprofile", lf.label, c.ends), c.ends) }); }
+        c.facts.forEach(function (f) {
+          if (bound && (f.cat === "jprofile" || f.cat === "lprofile")) { return; }
+          terms.push(expandLabel(f.label).length === 1 ? { fact: f } : { net: orGate(f.cat, f.label, c.ends) });
+        });
+        return { c: c, terms: terms };
+      });
+      var pairKey = function (p, q) { return [p.net.key, q.net.key].sort().join(" + "); };
+      var pairsOf = function (k) {
+        var nets = k.terms.filter(function (t) { return t.net !== undefined; }), out = [];
+        for (var i = 0; i < nets.length; i += 1) { for (var j = i + 1; j < nets.length; j += 1) { out.push([nets[i], nets[j]]); } }
+        return out;
+      };
+      for (;;) {
+        var count = {};
+        calls.forEach(function (k) { pairsOf(k).forEach(function (pq) { var key = pairKey(pq[0], pq[1]); count[key] = (count[key] || 0) + 1; }); });
+        var best = null;
+        if (joining === false) { break; }
+        Object.keys(count).sort().forEach(function (key) { if (count[key] >= MIN_JOIN && (best === null || count[key] > count[best])) { best = key; } });
+        if (best === null) { break; }
+        calls.forEach(function (k) {
+          var hit = pairsOf(k).filter(function (pq) { return pairKey(pq[0], pq[1]) === best; })[0];
+          if (hit === undefined) { return; }
+          var at = k.terms.indexOf(hit[0]), other = k.terms.indexOf(hit[1]);
+          k.terms[Math.min(at, other)] = { net: andGate(hit[0].net, hit[1].net, k.c.ends) };
+          k.terms.splice(Math.max(at, other), 1);
+        });
+      }
+      calls.forEach(function (k) {
+        var ends = k.c.ends;
+        k.terms.forEach(function (t) {
+          if (t.fact !== undefined) {
+            var level = expandLabel(t.fact.label)[0], sn = stateEl(t.fact.cat, level);
+            hyb.outer.push({ side: "in", src: sn.el, route: k.c.target, col: sn.col, w: 2.2, ends: ends, gkey: "in|" + t.fact.cat + "|" + t.fact.label,
+              test: function () { return ends.some(okEnd) && catOk(t.fact.cat, [level]); } });
+            return;
+          }
+          var n = t.net, joined = n.a !== undefined;
+          hyb.outer.push({ side: "in", net: n, pt: function () { return n.out; }, route: k.c.target, col: joined ? BOTH_COL : TINT_FG[n.cat], w: 2.2, ends: ends,
+            gkey: joined ? "andnet|" + n.key : "in|" + n.cat + "|" + n.label,
+            test: function () { return ends.some(okEnd) && n.reqs.every(function (r) { return catOk(r.cat, r.levels); }); } });
+        });
+      });
+      feeds = [];
     }
     // what every one of these endings needs
     function commonFacts(ends) {
@@ -2016,6 +2075,7 @@
     groupRow(dealEnds.filter(function (e) { return e.gap === false; }), "swamp", ["jprofile", "lprofile", "relationship"], true);
     rowsFor(dealEnds.filter(function (e) { return e.gap; }), "swamp", []);
     gated.forEach(function (g) { feedFacts({ el: g.pin }, g.ends, g.common); });
+    flushFeeds();
     // a row's wires enter its left edge one grid step apart: the decision wire first, then each input below it.
     // A row with many inputs is made tall enough to hold them
     function inputsOf(pin) { return hyb.outer.filter(function (m) { return m.side === "in" && m.route !== undefined && m.route.el === pin; }).length; }

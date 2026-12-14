@@ -18,6 +18,12 @@ npm run build
 
 Open `dist/index.html` in a browser. It works straight from disk.
 
+## Gates
+
+Each ending is the AND of the starting-state levels it needs, drawn as wires from the starting-state panel. A level range is one OR gate. When an ending needs the same band of Jason's and Lucia's profile, one AND gate binds the two and a single wire runs on. From 1400px wide, any two inputs that three or more targets need together are joined the same way, so one wire replaces several; narrower, the gutter beside the starting state has no room for the extra track.
+
+The drawing keeps its geometry at every width, and `test/gates.mjs` checks it: no gate overlaps another, no wire runs through a gate or a node, wires of different colours cross only where one hops over the other, and parallel wires keep a minimum clearance.
+
 ## Spoilers
 
 The first screen asks how to open the chart. **Show everything** is the page as it has always been. **Hide spoilers** blurs every node except the starting-state inputs: the outcomes, the endings and their lines, the decision options and the table rows. The wires and the shape of the chart stay visible, and the blurred text is hidden from screen readers too, which hear "Hidden. Activate to reveal".
