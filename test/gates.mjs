@@ -98,4 +98,29 @@ describe("gates", () => {
     assert.ok(inNode.length > 0, "a wire planted through a node is found");
     assert.ok(inGate.length > 0, "a wire planted through an AND gate is found");
   });
+
+  it("a wire that a gate has joined alternates the colours of the wires it joined", async () => {
+    const context = await harness.browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await context.addInitScript((key) => localStorage.setItem(key, "1"), SPOILER_KEY);
+    const page = await context.newPage();
+    await page.goto(harness.origin);
+    await page.waitForSelector("#hybrid .erow");
+    // each colour of a joined wire is one layer on the same route; the dash of every layer is one turn and its offset is that layer's turn
+    const layers = await page.evaluate(() => {
+      const by = new Map();
+      document.querySelectorAll("svg [stroke-dashoffset]").forEach((p) => {
+        const [on, off] = p.getAttribute("stroke-dasharray").split(" ").map(Number);
+                const k = [...p.querySelectorAll("path"), p].map((q) => q.getAttribute("d")).join("|");
+        by.set(k, [...(by.get(k) ?? []), { stroke: getComputedStyle(p).stroke, on, off, offset: Number(p.getAttribute("stroke-dashoffset")) }]);
+      });
+      return [...by.values()];
+    });
+    await context.close();
+    assert.ok(layers.length > 0, "at least one joined wire is drawn in alternating colours");
+    layers.forEach((group) => {
+      assert.equal(new Set(group.map((l) => l.stroke)).size, group.length, "every layer has its own colour");
+      group.forEach((l) => assert.equal(l.off, l.on * (group.length - 1), "the others fill the rest of each turn"));
+      assert.deepEqual(group.map((l) => l.offset), group.map((_, i) => (i === 0 ? 0 : -i * group[0].on)), "the layers follow one another");
+    });
+  });
 });

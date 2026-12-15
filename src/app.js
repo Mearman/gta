@@ -1395,13 +1395,15 @@
       var groups = any ? [[mine.filter(function (m) { return m.on === false; }), 0.07], [mine.filter(function (m) { return m.on; }), 0.95]] : [[mine, 0.7]];
       groups.forEach(function (gr) {
         if (gr[0].length === 0) { return; }
-        var g = svgEl("g", { fill: "none", stroke: mine[0].col, "stroke-width": mine[0].w, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#lkclip)", opacity: gr[1] });
-        gr[0].forEach(function (m) {
-          g.appendChild(svgEl("path", { d: hopPath(m) }));
-          if (m.j0) { g.appendChild(svgEl("circle", { cx: m.xt, cy: m.y0, r: 3.6, fill: m.col, stroke: "none" })); }
-          if (m.j1) { g.appendChild(svgEl("circle", { cx: m.xt, cy: m.y1, r: 3.6, fill: m.col, stroke: "none" })); }
+        stripes(mine[0].cols === undefined ? [mine[0].col] : mine[0].cols).forEach(function (sp, si) {
+          var g = svgEl("g", Object.assign({ fill: "none", "stroke-width": mine[0].w, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#lkclip)", opacity: gr[1] }, sp));
+          gr[0].forEach(function (m) {
+            g.appendChild(svgEl("path", { d: hopPath(m) }));
+            if (si === 0 && m.j0) { g.appendChild(svgEl("circle", { cx: m.xt, cy: m.y0, r: 3.6, fill: m.col, stroke: "none" })); }
+            if (si === 0 && m.j1) { g.appendChild(svgEl("circle", { cx: m.xt, cy: m.y1, r: 3.6, fill: m.col, stroke: "none" })); }
+          });
+          linksSvg.appendChild(g);
         });
-        linksSvg.appendChild(g);
       });
       if (mine[0].gkey !== undefined) {
         var hg = svgEl("g", { "clip-path": "url(#lkclip)" });
@@ -1615,7 +1617,13 @@
   // ---- hybrid view: the Map's time order, with real gates in place of the Check boxes ----
   var hybW = 0, hybH = 0, hybLay = [8, 4];
   var hyb = { links: [], nodes: [], outer: [], ors: [], order: { "in": null, out: null }, zrEl: null, focusBuilt: null, focusEl: null, vsegs: [], svg: null };
-  var BOTH_COL = "#17566b";
+  // a wire that a gate has joined alternates the colours of the wires it joined: one layer per colour, each drawn in its own turn of the dash
+  var STRIPE = 8;
+  function stripes(cols) {
+    return cols.map(function (c, i) {
+      return cols.length === 1 ? { stroke: c } : { stroke: c, "stroke-dasharray": STRIPE + " " + (cols.length - 1) * STRIPE, "stroke-dashoffset": i === 0 ? 0 : -i * STRIPE, "stroke-linecap": "butt" };
+    });
+  }
   // AND gates join nets near the starting state: the first binds Jason's and Lucia's profile, later ones join that wire or an OR gate
   // with others that the same endings need, so one wire runs on instead of several
   var CAT_WORD = { jprofile: "Jason", lprofile: "Lucia", savings: "savings", relationship: "relationship" };
@@ -1643,12 +1651,15 @@
       var reqsOk = function (n) { return n.reqs.every(function (r) { return catOk(r.cat, r.levels); }); };
       [[ax, ay, gy - 4, g.a], [bx, by, gy + 4, g.b]].forEach(function (q) {
         var net = q[3], on = any === false ? 0.7 : (alive && reqsOk(net) ? 0.95 : 0.07);
-        var col = net.a === undefined ? TINT_FG[net.cat] : BOTH_COL;
+        var cols = net.cols;
+        var col = cols[0];
         if (hyb.outer.some(function (m) { return m.net === net; })) {
           linksSvg.appendChild(svgEl("circle", { cx: tx, cy: q[1], r: 3.4, fill: col, stroke: "none", "clip-path": "url(#lkclip)", opacity: on }));
         }
-        linksSvg.appendChild(svgEl("path", { d: "M " + q[0] + " " + q[1] + " H " + tx + " V " + q[2] + " H " + (gl + 1), "data-lead": "1",
-          fill: "none", stroke: col, "stroke-width": 2.2, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#lkclip)", opacity: on }));
+        stripes(cols).forEach(function (sp) {
+          linksSvg.appendChild(svgEl("path", Object.assign({ d: "M " + q[0] + " " + q[1] + " H " + tx + " V " + q[2] + " H " + (gl + 1), "data-lead": "1",
+            fill: "none", "stroke-width": 2.2, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#lkclip)", opacity: on }, sp)));
+        });
         var lh = hitPath("M " + q[0] + " " + q[1] + " H " + tx + " V " + q[2] + " H " + (gl + 1), "and|" + g.key, function () { return g.ends; }, "Show the endings behind this gate");
         lh.setAttribute("clip-path", "url(#lkclip)"); lh.setAttribute("data-lead", "1");
         linksSvg.appendChild(lh);
@@ -1682,14 +1693,18 @@
     gi.forEach(function (m, i) {
       var tx = gx - hyb.gate.step * (gi.length - 1 - i);
       var d = "M " + (m.x1 - 1) + " " + m.y1 + " H " + (tx - 4) + " Q " + tx + " " + m.y1 + " " + tx + " " + (m.y1 + 4) + " V " + (gt + 1);
-      linksSvg.appendChild(svgEl("path", { d: d, fill: "none", stroke: m.col, "stroke-width": m.w, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#lkclip)", opacity: any ? (m.on ? 0.95 : 0.07) : 0.7 }));
+      stripes(m.cols === undefined ? [m.col] : m.cols).forEach(function (sp) {
+        linksSvg.appendChild(svgEl("path", Object.assign({ d: d, fill: "none", "stroke-width": m.w, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#lkclip)", opacity: any ? (m.on ? 0.95 : 0.07) : 0.7 }, sp)));
+      });
     });
     var bi = ins.filter(function (m) { return m.route.el === hyb.bridgeIn.pin; });
     var bx = hyb.bridgeIn.x + sr.left - pr.left, by = hyb.bridgeIn.y + sr.top - pr.top;
     bi.forEach(function (m, i) {
       var tx = bx - 8 - GRID * i, ey = by + GRID * (i - (bi.length - 1) / 2);
       var d = "M " + (m.x1 - 1) + " " + m.y1 + " H " + (tx - 4) + " Q " + tx + " " + m.y1 + " " + tx + " " + (m.y1 + 4) + " V " + (ey - 4) + " Q " + tx + " " + ey + " " + (tx + 4) + " " + ey + " H " + bx;
-      linksSvg.appendChild(svgEl("path", { d: d, fill: "none", stroke: m.col, "stroke-width": m.w, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#lkclip)", opacity: any ? (m.on ? 0.95 : 0.07) : 0.7 }));
+      stripes(m.cols === undefined ? [m.col] : m.cols).forEach(function (sp) {
+        linksSvg.appendChild(svgEl("path", Object.assign({ d: d, fill: "none", "stroke-width": m.w, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#lkclip)", opacity: any ? (m.on ? 0.95 : 0.07) : 0.7 }, sp)));
+      });
     });
     var hw = hyb.gate.w / 2;
     linksSvg.appendChild(svgEl("path", { d: "M " + (gx - hw) + " " + gt + " H " + (gx + hw) + " V " + (gt + hyb.gate.s) + " A " + hw + " " + hw + " 0 0 1 " + (gx - hw) + " " + (gt + hyb.gate.s) + " Z",
@@ -1719,7 +1734,7 @@
       var key = cat + "|" + label;
       if (orBy[key] === undefined) {
         var levels = expandLabel(label);
-        orBy[key] = { key: key, cat: cat, label: label, levels: levels, reqs: [{ cat: cat, levels: levels }], ends: [], col: 0, out: { x: 0, y: 0 } };
+        orBy[key] = { key: key, cat: cat, label: label, levels: levels, reqs: [{ cat: cat, levels: levels }], cols: [TINT_FG[cat]], ends: [], col: 0, out: { x: 0, y: 0 } };
         hyb.ors.push(orBy[key]);
       }
       orBy[key].ends = orBy[key].ends.concat(ends);
@@ -1728,7 +1743,7 @@
     // an AND gate takes two nets, which are OR gates or the outputs of earlier AND gates; one wire runs on from it
     function andGate(a, b, ends) {
       var key = a.key + " & " + b.key;
-      if (andBy[key] === undefined) { andBy[key] = { key: key, a: a, b: b, reqs: a.reqs.concat(b.reqs), ends: [], out: { x: 0, y: 0 }, placed: false }; hyb.ands.push(andBy[key]); }
+      if (andBy[key] === undefined) { andBy[key] = { key: key, a: a, b: b, reqs: a.reqs.concat(b.reqs), cols: a.cols.concat(b.cols.filter(function (c) { return a.cols.indexOf(c) === -1; })), ends: [], out: { x: 0, y: 0 }, placed: false }; hyb.ands.push(andBy[key]); }
       andBy[key].ends = andBy[key].ends.concat(ends);
       return andBy[key];
     }
@@ -1784,7 +1799,7 @@
             return;
           }
           var n = t.net, joined = n.a !== undefined;
-          hyb.outer.push({ side: "in", net: n, pt: function () { return n.out; }, route: k.c.target, col: joined ? BOTH_COL : TINT_FG[n.cat], w: 2.2, ends: ends,
+          hyb.outer.push({ side: "in", net: n, pt: function () { return n.out; }, route: k.c.target, col: n.cols[0], cols: n.cols, w: 2.2, ends: ends,
             gkey: joined ? "andnet|" + n.key : "in|" + n.cat + "|" + n.label,
             test: function () { return ends.some(okEnd) && n.reqs.every(function (r) { return catOk(r.cat, r.levels); }); } });
         });
