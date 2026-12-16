@@ -3,9 +3,9 @@
     "deal": {"shoot": ["Shoot"], "take": ["Take deal"]},
     "bridge": {"swim": ["Swim for It"], "nosurrender": ["No Surrender"]},
     "roof": {"stay": ["Stay Down"], "defend": ["Defend Jason"]},
-    "rel": {"broken": ["Running on Empty", "Not So Hot"], "together": ["Crazy in Love", "Hot Together"], "HT": ["Hot Together"]},
-    "profile": {"low": ["Professional", "Hardened"], "high": ["Violent", "Psycho", "Irredeemable"], "P": ["Professional"], "H": ["Hardened"], "psi": ["Psycho", "Irredeemable"], "vps": ["Violent", "Psycho"], "ps": ["Psycho"]},
-    "savings": {"<2M": ["Under $500k", "$500k"], ">=500k": ["$500k", "$2M"], "$2M": ["$2M"], "$500k": ["$500k"]}
+    "rel": {"broken": ["Running on Empty", "Not So Hot"], "together": ["Crazy in Love", "Hot Together"], "HT": ["Hot Together"], "RoE": ["Running on Empty"], "notHT": ["Running on Empty", "Not So Hot", "Crazy in Love"]},
+    "profile": {"low": ["Professional", "Hardened"], "high": ["Violent", "Psycho", "Irredeemable"], "P": ["Professional"], "H": ["Hardened"], "psi": ["Psycho", "Irredeemable"], "vps": ["Violent", "Psycho"], "ps": ["Psycho"], "notP": ["Hardened", "Violent", "Psycho", "Irredeemable"], "nops": ["Professional", "Hardened", "Violent"]},
+    "savings": {"<2M": ["Under $500k", "$500k"], ">=500k": ["$500k", "$2M"], "$2M": ["$2M"], "$500k": ["$500k"], "<500k": ["Under $500k"]}
   },
   "guides": {
     "gtabase": [
@@ -33,7 +33,7 @@
       {"ending": "Méndez's Deal", "when": {"deal": "take"}},
       {"ending": "Jason Escapes with Rocco", "when": {"deal": "shoot", "rel": "broken", "both": "P", "savings": ">=500k"}},
       {"ending": "Defend Jason", "when": {"deal": "shoot", "rel": "broken", "roof": "defend"}},
-      {"ending": "The Sacrifice", "when": {"deal": "shoot", "rel": "broken", "roof": "stay"}},
+      {"ending": "The Sacrifice", "when": {"deal": "shoot", "rel": "broken", "roof": "stay", "either": "notP"}},
       {"ending": "Dead Fish", "when": {"deal": "shoot", "rel": "together", "bridge": "swim", "either": "high"}},
       {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "rel": "together", "bridge": "nosurrender"}},
       {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "low", "savings": "<2M"}},
@@ -47,7 +47,7 @@
       {"ending": "Dead Fish", "when": {"deal": "shoot", "bridge": "swim", "either": "psi"}},
       {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "rel": "together", "bridge": "swim", "both": "low", "savings": "<2M"}},
       {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "P", "savings": "$2M"}},
-      {"ending": "Jason Escapes with Rocco", "when": {"deal": "shoot", "rel": "broken", "both": "low"}}
+      {"ending": "Jason Escapes with Rocco", "when": {"deal": "shoot", "rel": "RoE", "jp": "low"}}
     ],
     "duuro": [
       {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "low", "savings": "$2M"}},
@@ -55,8 +55,9 @@
       {"ending": "Jason Escapes with Rocco", "when": {"rel": "broken", "both": "P", "savings": ">=500k"}},
       {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "rel": "together", "bridge": "nosurrender"}},
       {"ending": "Dead Fish", "when": {"deal": "shoot", "rel": "together", "bridge": "swim", "either": "high"}},
-      {"ending": "Defend Jason", "when": {"rel": "broken", "roof": "defend", "either": "high"}},
-      {"ending": "The Sacrifice", "when": {"rel": "broken", "roof": "stay"}},
+      {"ending": "Defend Jason", "when": {"rel": "broken", "roof": "defend"}},
+      {"ending": "Defend Jason", "when": {"roof": "defend", "either": "high"}},
+      {"ending": "The Sacrifice", "when": {"rel": "broken", "roof": "stay", "either": "notP"}},
       {"ending": "Méndez's Deal", "when": {"deal": "take"}}
     ],
     "conquestcapped": [
@@ -127,7 +128,8 @@
     "guidesfactory": [
       {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "P", "savings": "$2M"}},
       {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "H", "savings": "<2M"}},
-      {"ending": "Dead Fish", "when": {"deal": "shoot", "bridge": "swim", "either": "psi"}},
+      {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "rel": "together", "bridge": "swim", "savings": "$2M"}},
+      {"ending": "Dead Fish", "when": {"deal": "shoot", "bridge": "swim", "either": "psi", "rel": "together"}},
       {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "rel": "together", "bridge": "nosurrender"}},
       {"ending": "The Sacrifice", "when": {"rel": "broken", "both": "ps", "savings": "$2M", "roof": "stay"}},
       {"ending": "Defend Jason", "when": {"rel": "broken", "both": "ps", "roof": "defend"}},
@@ -141,10 +143,10 @@
       {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "rel": "together", "bridge": "nosurrender"}},
       {"ending": "Dead Fish", "when": {"deal": "shoot", "bridge": "swim", "either": "high"}},
       {"ending": "Defend Jason", "when": {"deal": "shoot", "rel": "broken", "roof": "defend"}},
-      {"ending": "Méndez's Deal", "when": {"deal": "take", "rel": "together", "both": "P"}}
+      {"ending": "Méndez's Deal", "when": {"deal": "take", "rel": "together", "both": "P", "savings": "<500k"}}
     ],
     "gamesradar": [
-      {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "bridge": "nosurrender", "both": "low"}},
+      {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "bridge": "nosurrender", "both": "low", "rel": "together"}},
       {"ending": "Dead Fish", "when": {"deal": "shoot", "rel": "together", "bridge": "swim", "both": "high"}},
       {"ending": "Defend Jason", "when": {"deal": "shoot", "rel": "broken", "both": "high", "roof": "defend"}},
       {"ending": "The Sacrifice", "when": {"deal": "shoot", "rel": "broken", "both": "high", "roof": "stay"}},
@@ -153,10 +155,10 @@
     "heistatlas": [
       {"ending": "Méndez's Deal", "when": {"deal": "take"}},
       {"ending": "Jason Escapes with Rocco", "when": {"deal": "shoot", "rel": "broken", "both": "P", "savings": ">=500k"}},
-      {"ending": "Defend Jason", "when": {"deal": "shoot", "rel": "broken", "roof": "defend"}},
-      {"ending": "The Sacrifice", "when": {"deal": "shoot", "rel": "broken", "roof": "stay"}},
-      {"ending": "Dead Fish", "when": {"deal": "shoot", "rel": "together", "bridge": "swim", "either": "high"}},
-      {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "rel": "together", "bridge": "nosurrender"}},
+      {"ending": "Defend Jason", "when": {"deal": "shoot", "roof": "defend", "rel": "broken"}},
+      {"ending": "The Sacrifice", "when": {"deal": "shoot", "roof": "stay", "rel": "broken"}},
+      {"ending": "Dead Fish", "when": {"deal": "shoot", "bridge": "swim", "either": "high"}},
+      {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "bridge": "nosurrender"}},
       {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "low", "savings": "<2M"}},
       {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "P", "savings": "$2M"}}
     ],
@@ -174,17 +176,17 @@
       {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "P", "savings": "$2M"}},
       {"ending": "Dead Fish", "when": {"deal": "shoot", "rel": "together", "bridge": "swim", "either": "psi"}},
       {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "rel": "together", "bridge": "nosurrender"}},
-      {"ending": "The Sacrifice", "when": {"rel": "broken", "both": "ps", "roof": "stay"}},
-      {"ending": "Defend Jason", "when": {"rel": "broken", "both": "ps", "roof": "defend"}},
-      {"ending": "The Sacrifice", "when": {"rel": "broken", "both": "H", "savings": "<2M", "roof": "stay"}},
+      {"ending": "The Sacrifice", "when": {"rel": "broken", "both": "ps", "roof": "stay", "deal": "take", "savings": "$2M"}},
+      {"ending": "Defend Jason", "when": {"rel": "broken", "both": "ps", "roof": "defend", "deal": "take", "savings": "$2M"}},
+      {"ending": "The Sacrifice", "when": {"rel": "broken", "both": "H", "savings": "<2M", "roof": "stay", "deal": "take"}},
       {"ending": "Jason Escapes with Rocco", "when": {"deal": "take", "rel": "broken", "both": "P", "savings": "$500k"}}
     ],
     "pcgamer": [
       {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "rel": "together", "bridge": "nosurrender"}},
       {"ending": "Dead Fish", "when": {"deal": "shoot", "bridge": "swim", "either": "high"}},
       {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "low", "savings": "$2M"}},
-      {"ending": "The Sacrifice", "when": {"rel": "broken", "roof": "stay"}},
-      {"ending": "Defend Jason", "when": {"rel": "broken", "roof": "defend"}},
+      {"ending": "The Sacrifice", "when": {"rel": "broken", "roof": "stay", "deal": "shoot"}},
+      {"ending": "Defend Jason", "when": {"rel": "broken", "roof": "defend", "deal": "shoot"}},
       {"ending": "Jason Escapes with Rocco", "when": {"deal": "take", "rel": "broken", "savings": ">=500k"}},
       {"ending": "Méndez's Deal", "when": {"deal": "take"}}
     ],
@@ -198,10 +200,10 @@
     ],
     "gtascoop": [
       {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "bridge": "nosurrender"}},
-      {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "bridge": "swim", "both": "P", "savings": "<2M"}},
-      {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "P", "savings": "$2M"}},
+      {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "bridge": "swim", "both": "low", "savings": "<2M"}},
+      {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "together", "bridge": "swim", "both": "P", "savings": "$2M"}},
       {"ending": "Dead Fish", "when": {"deal": "shoot", "bridge": "swim", "either": "high"}},
-      {"ending": "Jason Escapes with Rocco", "when": {"deal": "take", "rel": "broken", "both": "P", "savings": ">=500k"}},
+      {"ending": "Jason Escapes with Rocco", "when": {"deal": "take", "rel": "broken"}},
       {"ending": "Méndez's Deal", "when": {"deal": "take"}}
     ],
     "comicbook": [
@@ -210,20 +212,20 @@
       {"ending": "Defend Jason", "when": {"deal": "take", "roof": "defend"}},
       {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "bridge": "nosurrender"}},
       {"ending": "Dead Fish", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "either": "psi"}},
-      {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "bridge": "swim", "both": "low"}},
-      {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "low", "savings": "$2M"}}
+      {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "bridge": "swim", "both": "nops", "rel": "HT", "savings": "<2M"}},
+      {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "nops", "savings": "$2M"}}
     ],
     "retrobroker": [
       {"ending": "Méndez's Deal", "when": {"deal": "take"}},
       {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "bridge": "nosurrender"}},
       {"ending": "Dead Fish", "when": {"deal": "shoot", "bridge": "swim", "either": "psi"}},
-      {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "savings": "$2M"}},
-      {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "bridge": "swim", "both": "low"}}
+      {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "savings": "$2M", "both": "P"}},
+      {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "bridge": "swim", "both": "P", "savings": "<2M"}},
+      {"ending": "Jason Takes the Fall", "when": {"deal": "shoot", "bridge": "swim", "both": "P", "rel": "notHT"}}
     ],
     "meowdb": [
-      {"ending": "Family Reunion", "when": {"deal": "shoot", "rel": "HT", "bridge": "swim", "both": "P", "savings": "$2M"}},
       {"ending": "Méndez's Deal", "when": {"deal": "take"}},
-      {"ending": "Dead Fish", "when": {"deal": "shoot", "bridge": "swim", "either": "ps"}},
+      {"ending": "Dead Fish", "when": {"deal": "shoot", "bridge": "swim", "either": "vps"}},
       {"ending": "Bonnie & Clyde", "when": {"deal": "shoot", "bridge": "nosurrender"}}
     ]
   }
