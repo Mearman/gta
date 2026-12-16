@@ -55,7 +55,6 @@ describe("permutations of the inputs", () => {
     const lines = (await csv(data)).split("\n");
     assert.equal(lines.length, rows.length + 1);
     assert.ok(lines.slice(1).every((l) => /,"(confirmed|majority|disputed)",/.test(l)));
-    assert.ok(lines.slice(1).every((l) => l.split("http://web.archive.org/web/").length > 1 || /,"disputed",/.test(l)), "every combination lists the snapshots of the guides it rests on");
     assert.ok(lines.slice(1).every((l) => l.includes("http://web.archive.org/web/")), "every combination lists at least one snapshot");
   });
 });
