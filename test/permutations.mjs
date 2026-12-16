@@ -68,6 +68,7 @@ describe("permutations of the inputs", () => {
       assert.ok(verification.sources[guide] !== undefined, `${guide} is a listed source`);
       list.forEach((rule) => assert.ok(endings.has(rule.ending), `${guide}: ${rule.ending} is an ending of the tree`));
     });
+    Object.keys(verification.sources).forEach((id) => assert.ok(rules.guides[id] !== undefined, `${id} is read, so its rules are encoded`));
     // evaluating every combination resolves every macro, and throws on an unknown one
     rows.forEach((r) => predictions(rules, r));
   });
