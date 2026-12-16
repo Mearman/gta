@@ -491,7 +491,6 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outlin
 /* a scene line is only rounded where it really is the card's bottom right corner */
 .erow.grp.shr .esub,.erow.grp.open .esub{border-radius:0}
 .erow.split .gtop:empty{display:none}
-.erow.shr .gtop{padding:0 2px}.erow.shr .gtop .rank{font-size:8.5px;padding:0 4px}
 .erow.grp.split .esub{height:auto;min-height:33px;margin:0;padding:0 6px;font-size:10.5px;border-left:1px solid var(--rule)}
 .erow.grp.split.shr .esub{min-height:0;padding:0 4px 0 6px;gap:5px}
 .erow.split .esub:first-of-type{border-top:0}
