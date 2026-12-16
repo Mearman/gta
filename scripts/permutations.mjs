@@ -123,10 +123,11 @@ export async function csv(data) {
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const data = await loadData();
-  if (process.argv.includes("--csv")) { console.log(await csv(data)); process.exit(0); }
-  const rows = table(data);
-  const by = new Map();
-  rows.forEach((r) => { const k = r.ending ?? (r.dispute !== undefined ? `DISPUTE ${r.dispute.slice(0, 50)}` : `ERROR ${r.error}`); by.set(k, (by.get(k) ?? 0) + 1); });
-  console.log(`${rows.length} assignments`);
-  [...by].sort((a, b) => b[1] - a[1]).forEach(([k, n]) => console.log(String(n).padStart(5), k));
+  if (process.argv.includes("--csv")) { console.log(await csv(data)); } else {
+    const rows = table(data);
+    const by = new Map();
+    rows.forEach((r) => { const k = r.ending ?? (r.dispute !== undefined ? `DISPUTE ${r.dispute.slice(0, 50)}` : `ERROR ${r.error}`); by.set(k, (by.get(k) ?? 0) + 1); });
+    console.log(`${rows.length} assignments`);
+    [...by].sort((a, b) => b[1] - a[1]).forEach(([k, n]) => console.log(String(n).padStart(5), k));
+  }
 }

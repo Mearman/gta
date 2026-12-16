@@ -1,6 +1,8 @@
 // Every combination of the inputs reaches exactly one outcome, and every outcome carries the sources it was checked against.
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
+import { promisify } from "node:util";
 import { describe, it } from "node:test";
 import { csv, family, loadData, loadRules, predictions, table } from "../scripts/permutations.mjs";
 
@@ -90,5 +92,10 @@ describe("permutations of the inputs", () => {
     changed.guides.gtabase = changed.guides.gtabase.filter((rule) => rule.ending !== "Dead Fish");
     const after = rows.filter((r) => predictions(changed, r).some((p) => p.guide === "gtabase" && p.endings.includes("Dead Fish"))).length;
     assert.ok(before > 0 && after === 0);
+  });
+
+  it("the listing printed by the script through a pipe is complete", async () => {
+    const { stdout } = await promisify(execFile)(process.execPath, [new URL("../scripts/permutations.mjs", import.meta.url).pathname, "--csv"], { maxBuffer: 1 << 28 });
+    assert.equal(stdout.trimEnd().split("\n").length, rows.length + 1);
   });
 });
