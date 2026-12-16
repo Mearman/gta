@@ -236,7 +236,7 @@
                               {
                                 "answer": "Violent / Psycho / Irredeemable",
                                 "then": {
-                                  "dispute": "Jason low, Lucia high. One source gives Dead Fish, and repeats a rumour that Lucia surrenders while Jason jumps and later visits her in prison. The other does not cover this mix."
+                                  "dispute": "Jason low, Lucia high. ConquestCapped and ComicBook.com say either character's profile gives Dead Fish. One source repeats a rumour that Lucia surrenders while Jason jumps and later visits her in prison. The other guides give a single profile rule and do not cover this mix."
                                 }
                               }
                             ]
@@ -456,7 +456,7 @@
                     "answer": "Crazy in Love / Hot Together",
                     "then": {
                       "ending": "Méndez's Deal",
-                      "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Sources agree when Jason is high and Lucia is low; with Lucia high only one does. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped.",
+                      "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Most sources agree when the couple is still together: Screen Rant, GTABase, Beebom and Duuro give it for any relationship and any profile. ConquestCapped says a together couple with clean profiles has no deal option, and Game Rant puts a high profile on the rooftop after Take Deal. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped.",
                       "outcomes": [
                         "jdie",
                         "ldie",
@@ -468,7 +468,7 @@
                         "of": "Méndez's Deal",
                         "group": "mendez",
                         "status": "Agreed",
-                        "label": "Jason high"
+                        "label": "Together"
                       }
                     }
                   },
@@ -512,6 +512,26 @@
                       "check": "relationship",
                       "branches": [
                         {
+                          "answer": "Crazy in Love / Hot Together",
+                          "then": {
+                            "ending": "Méndez's Deal",
+                            "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Most sources agree when the couple is still together: Screen Rant, GTABase, Beebom and Duuro give it for any relationship and any profile. ConquestCapped says a together couple with clean profiles has no deal option, and Game Rant puts a high profile on the rooftop after Take Deal. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped.",
+                            "outcomes": [
+                              "jdie",
+                              "ldie",
+                              "talone",
+                              "munk"
+                            ],
+                            "rank": "Worst",
+                            "variant": {
+                              "of": "Méndez's Deal",
+                              "group": "mendez",
+                              "status": "Agreed",
+                              "label": "Together"
+                            }
+                          }
+                        },
+                        {
                           "answer": "Running on Empty / Not So Hot",
                           "then": {
                             "check": "savings",
@@ -520,7 +540,7 @@
                                 "answer": "Under $500k",
                                 "then": {
                                   "ending": "Méndez's Deal (disputed, both low)",
-                                  "text": "Both low and broken up. One source gives the swamp whenever Lucia is low. The other says this couple gets a rooftop ending instead. If they are still together there is no choice: Jason shoots Mendez. Five guides instead give Jason Escapes with Rocco here when both are Professional and at least $500k is saved, and one gives Stay Down for a Hardened pair.",
+                                  "text": "Both low and broken up. One source gives the swamp whenever Lucia is low. The other says this couple gets a rooftop ending instead. Five guides instead give Jason Escapes with Rocco here when both are Professional and at least $500k is saved, and one gives Stay Down for a Hardened pair.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",
