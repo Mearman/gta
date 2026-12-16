@@ -160,7 +160,7 @@
                                 "answer": "< $2M",
                                 "then": {
                                   "ending": "Dead Fish",
-                                  "text": "Jason gets out armed and police shoot both on the bridge. Tommy stays with Lucia's family. Letting the Exit prompt expire after Swim for It also ends here. Sources disagree on whether Violent is enough or only Psycho or Irredeemable, and on whether one of the two or both must be. Sources disagree: Beebom, ComicBook.com, PowerPyx and Guides Factory name only Psycho and Irredeemable.",
+                                  "text": "Jason gets out armed and police shoot both on the bridge. Tommy stays with Lucia's family. Letting the Exit prompt expire after Swim for It also ends here. Sources disagree on whether Violent is enough or only Psycho or Irredeemable, and on whether one of the two or both must be. Some guides differ: Beebom, ComicBook.com, PowerPyx and Guides Factory name only Psycho and Irredeemable.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",
@@ -175,7 +175,7 @@
                                 "answer": "$2M",
                                 "then": {
                                   "ending": "Dead Fish, rich",
-                                  "text": "Both shot on the bridge. Two years later Abe delivers the $2M to Lorena, who buys a bigger home for Tommy. Letting the Exit prompt expire after Swim for It also ends here. Sources disagree: Beebom and Retrobroker name only Psycho and Irredeemable, not Violent.",
+                                  "text": "Both shot on the bridge. Two years later Abe delivers the $2M to Lorena, who buys a bigger home for Tommy. Letting the Exit prompt expire after Swim for It also ends here. Some guides differ: Beebom and Retrobroker name only Psycho and Irredeemable, not Violent.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",
@@ -219,7 +219,7 @@
                                       "answer": "$2M",
                                       "then": {
                                         "ending": "Family Reunion",
-                                        "text": "Jason is arrested so Lucia can jump. Two years later she pays $2.5M of the grown savings for his release and the family leaves together. Also known as Happily Ever After. Sources disagree: Beebom, ComicBook.com and Retrobroker require Hot Together where others accept Crazy in Love, and Beebom wants both Professional where others accept Hardened.",
+                                        "text": "Jason is arrested so Lucia can jump. Two years later she pays $2.5M of the grown savings for his release and the family leaves together. Also known as Happily Ever After. Some guides differ: Beebom, ComicBook.com and Retrobroker require Hot Together where others accept Crazy in Love, and Beebom wants both Professional where others accept Hardened.",
                                         "outcomes": [
                                           "jarrest",
                                           "llive",
@@ -236,7 +236,40 @@
                               {
                                 "answer": "Violent / Psycho / Irredeemable",
                                 "then": {
-                                  "dispute": "Jason low, Lucia high. ConquestCapped and ComicBook.com say either character's profile gives Dead Fish. One source repeats a rumour that Lucia surrenders while Jason jumps and later visits her in prison. The other guides give a single profile rule and do not cover this mix."
+                                  "check": "savings",
+                                  "creditsOf": "Dead Fish",
+                                  "branches": [
+                                    {
+                                      "answer": "< $2M",
+                                      "then": {
+                                        "ending": "Dead Fish",
+                                        "text": "Jason gets out armed and police shoot both on the bridge. Tommy stays with Lucia's family. Letting the Exit prompt expire after Swim for It also ends here. Sources disagree on whether Violent is enough or only Psycho or Irredeemable, and on whether one of the two or both must be. Some guides differ: Beebom, ComicBook.com, PowerPyx and Guides Factory name only Psycho and Irredeemable. Some guides differ: GamesRadar says both profiles must be high.",
+                                        "outcomes": [
+                                          "jdie",
+                                          "ldie",
+                                          "talone",
+                                          "mlow"
+                                        ],
+                                        "creditsScene": "2 Years Later",
+                                        "rank": "Bad"
+                                      }
+                                    },
+                                    {
+                                      "answer": "$2M",
+                                      "then": {
+                                        "ending": "Dead Fish, rich",
+                                        "text": "Both shot on the bridge. Two years later Abe delivers the $2M to Lorena, who buys a bigger home for Tommy. Letting the Exit prompt expire after Swim for It also ends here. Some guides differ: Beebom and Retrobroker name only Psycho and Irredeemable, not Violent. Some guides differ: GamesRadar says both profiles must be high.",
+                                        "outcomes": [
+                                          "jdie",
+                                          "ldie",
+                                          "talone",
+                                          "lorena"
+                                        ],
+                                        "creditsScene": "A Secured Future",
+                                        "rank": "Bad"
+                                      }
+                                    }
+                                  ]
                                 }
                               }
                             ]
@@ -313,7 +346,7 @@
                                 "answer": "$500k",
                                 "then": {
                                   "ending": "Jason Escapes with Rocco",
-                                  "text": "No prompt. Lucia is arrested buying Jason time, then pardoned, and raises Tommy. Two years later Jason leaves a bag of cash at her door and drives off with the dog Rocco. The main scene is also known as Separate Ways. Several guides require Professional, not Hardened, and most reach it by taking the deal after the break-up rather than by shooting. Sources disagree: Beebom gives Rocco at any savings, and Game Rant and ConquestCapped accept Hardened.",
+                                  "text": "No prompt. Lucia is arrested buying Jason time, then pardoned, and raises Tommy. Two years later Jason leaves a bag of cash at her door and drives off with the dog Rocco. The main scene is also known as Separate Ways. Several guides require Professional, not Hardened, and most reach it by taking the deal after the break-up rather than by shooting. Some guides differ: Beebom gives Rocco at any savings, and Game Rant and ConquestCapped accept Hardened.",
                                   "outcomes": [
                                     "jfree",
                                     "llive",
@@ -328,7 +361,7 @@
                                 "answer": "$2M",
                                 "then": {
                                   "ending": "Jason Watches from Afar",
-                                  "text": "No prompt. Lucia is pardoned and buys a home with the savings. Jason watches her and Tommy from a distance, then leaves Leonida with Rocco. Sources disagree: GTABase, Screen Rant, Duuro and others give Jason Escapes with Rocco for a broken-up pair with both Professional and at least $500k, which includes $2M, and have no separate ending at $2M.",
+                                  "text": "No prompt. Lucia is pardoned and buys a home with the savings. Jason watches her and Tommy from a distance, then leaves Leonida with Rocco. Some guides differ: GTABase, Screen Rant, Duuro and others give Jason Escapes with Rocco for a broken-up pair with both Professional and at least $500k, which includes $2M, and have no separate ending at $2M.",
                                   "outcomes": [
                                     "jfree",
                                     "llive",
@@ -344,7 +377,87 @@
                         {
                           "answer": "Violent / Psycho / Irredeemable",
                           "then": {
-                            "dispute": "Jason high, Lucia low. One source, which only looks at Lucia's profile, gives Jason Escapes. The other says the rooftop shootout happens when either is Violent or worse."
+                            "choice": "Rooftop: Stay Down or Defend Jason?",
+                            "branches": [
+                              {
+                                "answer": "Stay Down",
+                                "then": {
+                                  "check": "savings",
+                                  "creditsOf": "The Sacrifice",
+                                  "branches": [
+                                    {
+                                      "answer": "< $2M",
+                                      "then": {
+                                        "ending": "The Sacrifice",
+                                        "text": "Jason is shot shielding Lucia. She takes the deal but leaves Tommy with Lorena and goes back to robbery. The main scene is also known as Sacrificial Lamb. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Some guides differ: Beebom wants Crazy in Love or better, and Game Rant reaches Stay Down through Take Deal. Some guides differ: ComicBook.com looks only at Lucia's profile and gives Jason Escapes with Rocco.",
+                                        "outcomes": [
+                                          "jdie",
+                                          "llive",
+                                          "talone",
+                                          "mlow"
+                                        ],
+                                        "creditsScene": "Grand Theft Auto. Again.",
+                                        "rank": "Bittersweet"
+                                      }
+                                    },
+                                    {
+                                      "answer": "$2M",
+                                      "then": {
+                                        "ending": "The Sacrifice, rich",
+                                        "text": "Jason is shot shielding Lucia. Two years later she has Abe deliver the savings to her family, watches them from a distance and rides away. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Some guides differ: Beebom wants Crazy in Love or better, and some guides reach Stay Down through Take Deal. Some guides differ: ComicBook.com looks only at Lucia's profile and gives Jason Escapes with Rocco.",
+                                        "outcomes": [
+                                          "jdie",
+                                          "llive",
+                                          "talone",
+                                          "lorena"
+                                        ],
+                                        "creditsScene": "Moving on to Liberty City",
+                                        "rank": "Bittersweet"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "answer": "Defend Jason",
+                                "then": {
+                                  "check": "savings",
+                                  "creditsOf": "Defend Jason",
+                                  "branches": [
+                                    {
+                                      "answer": "< $2M",
+                                      "then": {
+                                        "ending": "Defend Jason",
+                                        "text": "Lucia opens fire to protect Jason and both are killed. Tommy stays with Lucia's family. Also known as Suicidal Tendencies. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Some guides differ: Game Rant and ComicBook.com reach this after Take Deal instead of Shoot. Some guides differ: ComicBook.com looks only at Lucia's profile and gives Jason Escapes with Rocco.",
+                                        "outcomes": [
+                                          "jdie",
+                                          "ldie",
+                                          "talone",
+                                          "mlow"
+                                        ],
+                                        "creditsScene": "2 Years Later",
+                                        "rank": "Bad"
+                                      }
+                                    },
+                                    {
+                                      "answer": "$2M",
+                                      "then": {
+                                        "ending": "Defend Jason, rich",
+                                        "text": "Both are killed in the shootout. Two years later Abe delivers the $2M to Lorena for Tommy. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Sources disagree: Game Rant and ComicBook.com reach this after Take Deal instead of Shoot. Sources disagree: ComicBook.com looks only at Lucia's profile and gives Jason Escapes with Rocco.",
+                                        "outcomes": [
+                                          "jdie",
+                                          "ldie",
+                                          "talone",
+                                          "lorena"
+                                        ],
+                                        "creditsScene": "A Secured Future",
+                                        "rank": "Bad"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
                           }
                         }
                       ]
@@ -365,7 +478,7 @@
                                 "answer": "< $2M",
                                 "then": {
                                   "ending": "The Sacrifice",
-                                  "text": "Jason is shot shielding Lucia. She takes the deal but leaves Tommy with Lorena and goes back to robbery. The main scene is also known as Sacrificial Lamb. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Sources disagree: Beebom wants Crazy in Love or better, and Game Rant reaches Stay Down through Take Deal.",
+                                  "text": "Jason is shot shielding Lucia. She takes the deal but leaves Tommy with Lorena and goes back to robbery. The main scene is also known as Sacrificial Lamb. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Some guides differ: Beebom wants Crazy in Love or better, and Game Rant reaches Stay Down through Take Deal.",
                                   "outcomes": [
                                     "jdie",
                                     "llive",
@@ -380,7 +493,7 @@
                                 "answer": "$2M",
                                 "then": {
                                   "ending": "The Sacrifice, rich",
-                                  "text": "Jason is shot shielding Lucia. Two years later she has Abe deliver the savings to her family, watches them from a distance and rides away. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Sources disagree: Beebom wants Crazy in Love or better, and some guides reach Stay Down through Take Deal.",
+                                  "text": "Jason is shot shielding Lucia. Two years later she has Abe deliver the savings to her family, watches them from a distance and rides away. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Some guides differ: Beebom wants Crazy in Love or better, and some guides reach Stay Down through Take Deal.",
                                   "outcomes": [
                                     "jdie",
                                     "llive",
@@ -404,7 +517,7 @@
                                 "answer": "< $2M",
                                 "then": {
                                   "ending": "Defend Jason",
-                                  "text": "Lucia opens fire to protect Jason and both are killed. Tommy stays with Lucia's family. Also known as Suicidal Tendencies. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Sources disagree: Game Rant and ComicBook.com reach this after Take Deal instead of Shoot.",
+                                  "text": "Lucia opens fire to protect Jason and both are killed. Tommy stays with Lucia's family. Also known as Suicidal Tendencies. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Some guides differ: Game Rant and ComicBook.com reach this after Take Deal instead of Shoot.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",
@@ -456,7 +569,7 @@
                     "answer": "Crazy in Love / Hot Together",
                     "then": {
                       "ending": "Méndez's Deal",
-                      "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Most sources agree when the couple is still together: Screen Rant, GTABase, Beebom and Duuro give it for any relationship and any profile. ConquestCapped says a together couple with clean profiles has no deal option, and Game Rant puts a high profile on the rooftop after Take Deal. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped. Sources disagree: ConquestCapped needs both profiles clean for the swamp, and Game Rant gives a rooftop ending after Take Deal.",
+                      "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Most sources agree when the couple is still together: Screen Rant, GTABase, Beebom and Duuro give it for any relationship and any profile. ConquestCapped says a together couple with clean profiles has no deal option, and Game Rant puts a high profile on the rooftop after Take Deal. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped. Some guides differ: ConquestCapped needs both profiles clean for the swamp, and Game Rant gives a rooftop ending after Take Deal.",
                       "outcomes": [
                         "jdie",
                         "ldie",
@@ -515,7 +628,7 @@
                           "answer": "Crazy in Love / Hot Together",
                           "then": {
                             "ending": "Méndez's Deal",
-                            "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Most sources agree when the couple is still together: Screen Rant, GTABase, Beebom and Duuro give it for any relationship and any profile. ConquestCapped says a together couple with clean profiles has no deal option, and Game Rant puts a high profile on the rooftop after Take Deal. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped. Sources disagree: ConquestCapped says a together couple with clean profiles gets no deal option.",
+                            "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Most sources agree when the couple is still together: Screen Rant, GTABase, Beebom and Duuro give it for any relationship and any profile. ConquestCapped says a together couple with clean profiles has no deal option, and Game Rant puts a high profile on the rooftop after Take Deal. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped. Some guides differ: ConquestCapped says a together couple with clean profiles gets no deal option.",
                             "outcomes": [
                               "jdie",
                               "ldie",
