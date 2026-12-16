@@ -99,24 +99,24 @@
       "name": "GamesRadar",
       "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-endings/",
       "wayback": "http://web.archive.org/web/20261212175942/https://www.gamesradar.com/games/grand-theft-auto/gta-6-endings/"
+    },
+    "retrobroker": {
+      "name": "Retrobroker",
+      "url": "https://retrobroker.com/en-US/us/blog/gta-6-endings-guide-outcomes",
+      "wayback": "http://web.archive.org/web/20261216121529/https://retrobroker.com/en-US/us/blog/gta-6-endings-guide-outcomes"
+    },
+    "metaforge": {
+      "name": "MetaForge",
+      "url": "https://metaforge.app/gta-6/gta-6-endings-how-to-get-every-ending",
+      "wayback": "http://web.archive.org/web/20261216121538/https://metaforge.app/gta-6/gta-6-endings-how-to-get-every-ending"
+    },
+    "overgear": {
+      "name": "Overgear",
+      "url": "https://overgear.com/guides/gta-6/endings/",
+      "wayback": "http://web.archive.org/web/20261216121550/https://overgear.com/guides/gta-6/endings/"
     }
   },
   "unread": [
-    {
-      "name": "Retrobroker",
-      "url": "https://retrobroker.com/en-US/us/blog/gta-6-endings-guide-outcomes",
-      "reason": "HTTP 403 on every route tried, and no Wayback snapshot"
-    },
-    {
-      "name": "MetaForge",
-      "url": "https://metaforge.app/gta-6/gta-6-endings-how-to-get-every-ending",
-      "reason": "HTTP 403 on every route tried, and no Wayback snapshot"
-    },
-    {
-      "name": "Overgear",
-      "url": "https://overgear.com/guides/gta-6/endings/",
-      "reason": "HTTP 403 on every route tried, and no Wayback snapshot"
-    },
     {
       "name": "Ragequit",
       "url": "https://ragequit.gg/",
@@ -161,6 +161,7 @@
         "gtascoop",
         "heistatlas",
         "insider",
+        "metaforge",
         "pcgamer",
         "powerpyx",
         "screenrant",
@@ -169,6 +170,7 @@
       "dissent": [
         "beebom",
         "gamerant",
+        "overgear",
         "vgc"
       ],
       "note": "Stay Down after Shoot with a poor relationship and Lucia high, under $2M. Beebom wants Crazy in Love or better, and Game Rant and PowerPyx reach Stay Down through Take Deal."
@@ -201,7 +203,9 @@
         "guidesfactory",
         "heistatlas",
         "insider",
+        "metaforge",
         "mgn",
+        "overgear",
         "pcgamer",
         "powerpyx",
         "screenrant",
@@ -241,11 +245,13 @@
         "gamesradar",
         "guidesfactory",
         "heistatlas",
+        "metaforge",
         "powerpyx",
         "screenrant"
       ],
       "dissent": [
-        "beebom"
+        "beebom",
+        "overgear"
       ],
       "note": "Stay Down, Lucia high, $2M. Two variants by savings agree across guides. PowerPyx and Guides Factory route it through Take Deal."
     },
@@ -267,8 +273,11 @@
         "guidesfactory",
         "heistatlas",
         "insider",
+        "metaforge",
         "mgn",
+        "overgear",
         "powerpyx",
+        "retrobroker",
         "screenrant",
         "tech4gamers",
         "vgc"
@@ -284,7 +293,9 @@
       "agree": [
         "comicbook",
         "conquestcapped",
-        "game8"
+        "game8",
+        "overgear",
+        "retrobroker"
       ],
       "dissent": [
         "gamesradar"
@@ -306,7 +317,9 @@
         "gtabase",
         "guidesfactory",
         "heistatlas",
+        "metaforge",
         "mgn",
+        "overgear",
         "pcgamer",
         "powerpyx",
         "screenrant",
@@ -315,7 +328,8 @@
       ],
       "dissent": [
         "beebom",
-        "gameleap"
+        "gameleap",
+        "retrobroker"
       ],
       "note": "Dead Fish, Jason high, under $2M. Violent is enough per GTABase, Screen Rant, Game Rant, ConquestCapped and Duuro. PowerPyx, Guides Factory, Beebom and ComicBook.com name only Psycho and Irredeemable."
     },
@@ -338,9 +352,12 @@
         "heistatlas",
         "insider",
         "meowdb",
+        "metaforge",
         "mgn",
+        "overgear",
         "pcgamer",
         "powerpyx",
+        "retrobroker",
         "screenrant",
         "tech4gamers",
         "vgc"
@@ -380,6 +397,8 @@
       ],
       "dissent": [
         "guidesfactory",
+        "metaforge",
+        "overgear",
         "powerpyx"
       ],
       "note": "Take Deal, broken up, both low, under $500k. GTABase, Screen Rant, Duuro and ConquestCapped give the swamp. PowerPyx and Guides Factory give Stay Down for a Hardened pair under $2M and Rocco only from $500k."
@@ -411,6 +430,7 @@
       "agree": [
         "gamerant",
         "guidesfactory",
+        "overgear",
         "powerpyx"
       ],
       "dissent": [
@@ -432,7 +452,9 @@
         "gtascoop",
         "guidesfactory",
         "insider",
+        "metaforge",
         "mgn",
+        "overgear",
         "pcgamer",
         "powerpyx",
         "tech4gamers",
@@ -460,7 +482,10 @@
         "gamesradar",
         "gtabase",
         "insider",
+        "metaforge",
+        "overgear",
         "pcgamer",
+        "retrobroker",
         "screenrant",
         "tech4gamers",
         "vgc"
@@ -482,7 +507,10 @@
         "gtabase",
         "gtascoop",
         "meowdb",
+        "metaforge",
         "mgn",
+        "overgear",
+        "retrobroker",
         "screenrant",
         "tech4gamers",
         "vgc"
@@ -512,15 +540,18 @@
         "heistatlas",
         "insider",
         "meowdb",
+        "metaforge",
         "mgn",
         "pcgamer",
         "powerpyx",
+        "retrobroker",
         "screenrant",
         "tech4gamers"
       ],
       "dissent": [
         "comicbook",
-        "gamerant"
+        "gamerant",
+        "overgear"
       ],
       "note": "Defend Jason, Lucia high, under $2M. Relationship and route differ: most say Shoot with a poor relationship. Game Rant says Take Deal with a together couple, ComicBook.com says Take Deal and no romance effect."
     },
@@ -562,9 +593,12 @@
         "heistatlas",
         "insider",
         "meowdb",
+        "metaforge",
         "mgn",
+        "overgear",
         "pcgamer",
         "powerpyx",
+        "retrobroker",
         "screenrant",
         "tech4gamers",
         "vgc"
