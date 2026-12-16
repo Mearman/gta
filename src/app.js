@@ -2001,8 +2001,10 @@
       b.setAttribute("data-key", "s" + endings.indexOf(all[0]));
       var gtop = el("div", "gtop");
       var pin = el("span", "pin"), pout = el("span", "pout");
-      // six thin grid rows: three ending lines of two rows each beside two scenes of three rows each, the shared rank beside both
-      gtop.style.gridColumn = "3"; gtop.style.gridRow = "1 / span 6";
+      // thin grid rows: each ending line takes two, beside two scenes that split the rows between them, the shared rank beside both
+      var lineRows = 2 * groups.length, sceneRows = groups.length;
+      b.style.setProperty("--srows", String(lineRows));
+      gtop.style.gridColumn = "3"; gtop.style.gridRow = "1 / span " + lineRows;
       var rank0 = RANKS[all[0].name];
       if (rank0 !== undefined && all.every(function (v) { return RANKS[v.name] === rank0; })) { gtop.appendChild(rankChip(all[0].name)); }
       var ins = groups.map(function (g, gi) {
@@ -2032,7 +2034,7 @@
         var recs = groups.map(function (g) { return g.vs[vi]; });
         var sb = el("button", "esub");
         sb.type = "button";
-        sb.style.gridColumn = "2"; sb.style.gridRow = (3 * vi + 1) + " / span 3";
+        sb.style.gridColumn = "2"; sb.style.gridRow = (sceneRows * vi + 1) + " / span " + sceneRows;
         var chip = el("span", "schip", v0.savLabel === "< $2M" ? "<$2M" : v0.savLabel);
         chip.title = "Family Savings: " + (v0.savLabel === "< $2M" ? "under $2M" : v0.savLabel);
         sb.appendChild(chip);
@@ -2083,7 +2085,9 @@
     rowsFor(noSur.ends, "noSur", gated[2].skip);
     rowsFor(defend.ends.filter(function (e) { return e.generic; }), "defend", gated[0].skip);
     if (sharedGroups.length > seen) { sharedRow(sharedGroups); }
+    var seenStay = sharedGroups.length;
     rowsFor(stay.ends, "stay", gated[0].skip);
+    if (sharedGroups.length > seenStay) { sharedRow(sharedGroups.slice(seenStay)); }
     rowsFor(defend.ends.filter(function (e) { return e.generic === false; }), "defend", gated[0].skip);
     // the deal's cases the guides agree on share one box; a case they disagree on is a row of its own
     var dealEnds = byChoice("Take deal", undefined);
