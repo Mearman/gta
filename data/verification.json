@@ -176,6 +176,21 @@
       "note": "Stay Down after Shoot with a poor relationship and Lucia high, under $2M. Beebom wants Crazy in Love or better, and Game Rant and PowerPyx reach Stay Down through Take Deal."
     },
     {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Professional / Hardened > jprofile: Violent / Psycho / Irredeemable",
+      "count": 144,
+      "result": "Sources disagree",
+      "verdict": "disputed",
+      "agree": [
+        "conquestcapped",
+        "game8",
+        "screenrant"
+      ],
+      "dissent": [
+        "comicbook"
+      ],
+      "note": "Jason high, Lucia low, broken up, Shoot. ConquestCapped gives a rooftop ending when only Jason is violent. No guide read gives Jason Escapes for this mix."
+    },
+    {
       "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Professional / Hardened > jprofile: Professional / Hardened > savings: $500k",
       "count": 32,
       "result": "Jason Escapes with Rocco",
@@ -269,6 +284,23 @@
       ],
       "dissent": [],
       "note": "Together, Swim for It, both low, under $2M: Jason takes the fall. GTABase, Heist Atlas, Screen Rant, Duuro, MGN and PowerPyx require Hot Together. Beebom, Game Rant and ConquestCapped accept Crazy in Love (together)."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: Swim for It > jprofile: Professional / Hardened > lprofile: Violent / Psycho / Irredeemable",
+      "count": 72,
+      "result": "Sources disagree",
+      "verdict": "disputed",
+      "agree": [
+        "comicbook",
+        "conquestcapped",
+        "game8",
+        "overgear",
+        "retrobroker"
+      ],
+      "dissent": [
+        "gamesradar"
+      ],
+      "note": "Together, Swim for It, Jason low, Lucia high. ConquestCapped and ComicBook.com say either character's profile triggers the bridge deaths. Other guides give the rule for a single profile. PowerPyx lists both as Psycho or Irredeemable. Game8 says either character's profile is enough and GamesRadar says both must be high."
     },
     {
       "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: Swim for It > jprofile: Violent / Psycho / Irredeemable > savings: < $2M",
@@ -593,100 +625,6 @@
       ],
       "dissent": [],
       "note": "No Surrender with $2M: death plus a credits scene delivering the money."
-    },
-    {
-      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Professional / Hardened > jprofile: Violent / Psycho / Irredeemable > Rooftop: Stay Down or Defend Jason?: Stay Down > savings: < $2M",
-      "count": 48,
-      "result": "The Sacrifice",
-      "verdict": "majority",
-      "agree": [
-        "conquestcapped",
-        "game8",
-        "screenrant"
-      ],
-      "dissent": [
-        "comicbook"
-      ],
-      "note": "Jason high, Lucia low, broken up, Shoot. ConquestCapped gives a rooftop ending when only Jason is violent. No guide read gives Jason Escapes for this mix."
-    },
-    {
-      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Professional / Hardened > jprofile: Violent / Psycho / Irredeemable > Rooftop: Stay Down or Defend Jason?: Stay Down > savings: $2M",
-      "count": 24,
-      "result": "The Sacrifice, rich",
-      "verdict": "majority",
-      "agree": [
-        "conquestcapped",
-        "game8",
-        "screenrant"
-      ],
-      "dissent": [
-        "comicbook"
-      ],
-      "note": "Jason high, Lucia low, broken up, Shoot. ConquestCapped gives a rooftop ending when only Jason is violent. No guide read gives Jason Escapes for this mix."
-    },
-    {
-      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: Swim for It > jprofile: Professional / Hardened > lprofile: Violent / Psycho / Irredeemable > savings: < $2M",
-      "count": 48,
-      "result": "Dead Fish",
-      "verdict": "majority",
-      "agree": [
-        "comicbook",
-        "conquestcapped",
-        "game8",
-        "overgear",
-        "retrobroker"
-      ],
-      "dissent": [
-        "gamesradar"
-      ],
-      "note": "Together, Swim for It, Jason low, Lucia high. ConquestCapped and ComicBook.com say either character's profile triggers the bridge deaths. PowerPyx lists both as Psycho or Irredeemable. Game8 says either character's profile is enough and GamesRadar says both must be high."
-    },
-    {
-      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: Swim for It > jprofile: Professional / Hardened > lprofile: Violent / Psycho / Irredeemable > savings: $2M",
-      "count": 24,
-      "result": "Dead Fish, rich",
-      "verdict": "majority",
-      "agree": [
-        "comicbook",
-        "conquestcapped",
-        "game8",
-        "overgear",
-        "retrobroker"
-      ],
-      "dissent": [
-        "gamesradar"
-      ],
-      "note": "Together, Swim for It, Jason low, Lucia high. ConquestCapped and ComicBook.com say either character's profile triggers the bridge deaths. PowerPyx lists both as Psycho or Irredeemable. Game8 says either character's profile is enough and GamesRadar says both must be high."
-    },
-    {
-      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Professional / Hardened > jprofile: Violent / Psycho / Irredeemable > Rooftop: Stay Down or Defend Jason?: Defend Jason > savings: < $2M",
-      "count": 48,
-      "result": "Defend Jason",
-      "verdict": "majority",
-      "agree": [
-        "conquestcapped",
-        "game8",
-        "screenrant"
-      ],
-      "dissent": [
-        "comicbook"
-      ],
-      "note": "Jason high, Lucia low, broken up, Shoot. ConquestCapped gives a rooftop ending when only Jason is violent. No guide read gives Jason Escapes for this mix."
-    },
-    {
-      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Professional / Hardened > jprofile: Violent / Psycho / Irredeemable > Rooftop: Stay Down or Defend Jason?: Defend Jason > savings: $2M",
-      "count": 24,
-      "result": "Defend Jason, rich",
-      "verdict": "majority",
-      "agree": [
-        "conquestcapped",
-        "game8",
-        "screenrant"
-      ],
-      "dissent": [
-        "comicbook"
-      ],
-      "note": "Jason high, Lucia low, broken up, Shoot. ConquestCapped gives a rooftop ending when only Jason is violent. No guide read gives Jason Escapes for this mix."
     }
   ]
 }
