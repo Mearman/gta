@@ -59,17 +59,18 @@ export function table(data) {
   return [...assignments(data)].map((a) => ({ ...a, ...resolve(data, a) }));
 }
 
-/** One line per combination: the inputs, the ending, and the verdict of the path it follows in data/verification.json. */
+/** One line per combination: the inputs, the ending, the verdict of the path it follows in data/verification.json, and each guide on either side with its Wayback snapshot. */
 export async function csv(data) {
   const verification = JSON.parse(await readFile(new URL("../data/verification.json", import.meta.url), "utf8"));
   const verdicts = new Map(verification.leaves.map((l) => [l.path, l]));
   const { choices, checks } = inputs(data);
   const cols = [...choices.keys(), ...Object.keys(checks)];
+  const snapshot = (id) => verification.sources[id].wayback;
   const quote = (v) => `"${String(v).replaceAll('"', '""')}"`;
-  const lines = [[...cols, "outcome", "verdict", "agree", "dissent"].map(quote).join(",")];
+  const lines = [[...cols, "outcome", "verdict", "agree", "agreeSnapshots", "dissent", "dissentSnapshots"].map(quote).join(",")];
   table(data).forEach((r) => {
     const l = verdicts.get(r.path.join(" > "));
-    lines.push([...cols.map((c) => r.choices[c] ?? r.checks[c]), r.ending ?? "Sources disagree", l.verdict, l.agree.join(" "), l.dissent.join(" ")].map(quote).join(","));
+    lines.push([...cols.map((c) => r.choices[c] ?? r.checks[c]), r.ending ?? "Sources disagree", l.verdict, l.agree.join(" "), l.agree.map(snapshot).join(" "), l.dissent.join(" "), l.dissent.map(snapshot).join(" ")].map(quote).join(","));
   });
   return lines.join("\n");
 }
