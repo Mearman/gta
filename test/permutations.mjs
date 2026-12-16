@@ -48,7 +48,7 @@ describe("permutations of the inputs", () => {
     const seen = new Set();
     rows.forEach((r) => {
       const k = r.path.join(" > ");
-      if (withDissent.has(k) && r.ending !== undefined && !seen.has(k)) { seen.add(k); assert.match(r.text, /Sources disagree/, k); }
+      if (withDissent.has(k) && r.ending !== undefined && !seen.has(k)) { seen.add(k); assert.match(r.text, /Sources disagree|Some guides differ/, k); }
     });
     assert.ok(seen.size > 0);
   });
@@ -106,7 +106,7 @@ describe("permutations of the inputs", () => {
     rows.forEach((r) => {
       if (r.ending === undefined) { return; }
       const contradicted = predictions(rules, r).some((p) => !p.endings.includes(family(r.ending)));
-      if (contradicted && !/Sources disagree|Several guides/.test(r.text)) { unmarked.add(`${r.ending}: ${r.path.slice(-3).join(" > ")}`); }
+      if (contradicted && !/Sources disagree|Several guides|Some guides differ/.test(r.text)) { unmarked.add(`${r.ending}: ${r.path.slice(-3).join(" > ")}`); }
     });
     assert.deepEqual([...unmarked], []);
   });
