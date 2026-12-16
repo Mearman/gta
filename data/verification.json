@@ -1,0 +1,513 @@
+{
+  "sources": {
+    "gtabase": {
+      "name": "GTABase",
+      "url": "https://www.gtabase.com/gta-6/articles/gta-6-endings-explained",
+      "wayback": "http://web.archive.org/web/20261204050616/https://www.gtabase.com/gta-6/articles/gta-6-endings-explained",
+      "waybackNote": null
+    },
+    "powerpyx": {
+      "name": "PowerPyx",
+      "url": "https://www.powerpyx.com/gta-6-all-endings-guide/",
+      "wayback": "http://web.archive.org/web/20261203063149/https://www.powerpyx.com/gta-6-all-endings-guide/",
+      "waybackNote": null
+    },
+    "heistatlas": {
+      "name": "Heist Atlas",
+      "url": "https://heistatlas.com/en/guide/endings/",
+      "wayback": "http://web.archive.org/web/20261204140913/https://heistatlas.com/en/guide/endings/",
+      "waybackNote": null
+    },
+    "screenrant": {
+      "name": "Screen Rant",
+      "url": "https://screenrant.com/gta-6-complete-ending-guide/",
+      "wayback": "http://web.archive.org/web/20261215092459/https://screenrant.com/gta-6-complete-ending-guide/",
+      "waybackNote": null
+    },
+    "beebom": {
+      "name": "Beebom",
+      "url": "https://beebom.com/gta-6-endings/",
+      "wayback": "http://web.archive.org/web/20261207134308/https://beebom.com/gta-6-endings/",
+      "waybackNote": null
+    },
+    "guidesfactory": {
+      "name": "Guides Factory",
+      "url": "https://guides-factory.com/guides/gta-6-endings-guide",
+      "wayback": null,
+      "waybackNote": "the availability API returned no snapshot"
+    },
+    "insider": {
+      "name": "Insider Gaming",
+      "url": "https://insider-gaming.com/all-gta-6-endings-explained-how-to-get-best-ending/",
+      "wayback": "http://web.archive.org/web/20261126215726/https://insider-gaming.com/all-gta-6-endings-explained-how-to-get-best-ending/",
+      "waybackNote": null
+    },
+    "comicbook": {
+      "name": "ComicBook.com",
+      "url": "https://comicbook.com/gaming/list/every-known-ending-of-gta-6-explained-how-to-unlock-each-of-them/",
+      "wayback": "http://web.archive.org/web/20261129095351/https://comicbook.com/gaming/list/every-known-ending-of-gta-6-explained-how-to-unlock-each-of-them/",
+      "waybackNote": null
+    },
+    "gamerant": {
+      "name": "Game Rant",
+      "url": "https://gamerant.com/gta-6-all-endings-requirements/",
+      "wayback": "http://web.archive.org/web/20261203084403/https://gamerant.com/gta-6-all-endings-requirements/",
+      "waybackNote": null
+    },
+    "conquestcapped": {
+      "name": "ConquestCapped",
+      "url": "https://conquestcapped.com/guides/gta-6/endings/",
+      "wayback": "http://web.archive.org/web/20261206085444/https://conquestcapped.com/guides/gta-6/endings/",
+      "waybackNote": null
+    },
+    "mgn": {
+      "name": "MGN",
+      "url": "https://gta6.mgn.gg/endings",
+      "wayback": null,
+      "waybackNote": "the availability API returned no snapshot"
+    },
+    "duuro": {
+      "name": "Duuro Plays",
+      "url": "https://duuro.net/blog/gta-6-endings",
+      "wayback": null,
+      "waybackNote": "the availability API returned no snapshot"
+    },
+    "meowdb": {
+      "name": "MeowDB",
+      "url": "https://meowdb.com/gta6/endings",
+      "wayback": "http://web.archive.org/web/20261213094101/https://meowdb.com/gta6/endings",
+      "waybackNote": null
+    },
+    "gtascoop": {
+      "name": "GTAScoop",
+      "url": "https://gtascoop.com/guides/gta-6-endings/",
+      "wayback": null,
+      "waybackNote": "the availability API returned no snapshot"
+    }
+  },
+  "unread": [
+    {
+      "name": "PC Gamer",
+      "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings/",
+      "reason": "article body truncated in the live page and in the snapshot of 2026-12-10"
+    },
+    {
+      "name": "GamesRadar",
+      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-endings/",
+      "reason": "page body not returned"
+    },
+    {
+      "name": "Retrobroker",
+      "url": "https://retrobroker.com/en-US/us/blog/gta-6-endings-guide-outcomes",
+      "reason": "HTTP 403"
+    },
+    {
+      "name": "MetaForge",
+      "url": "https://metaforge.app/gta-6/gta-6-endings-how-to-get-every-ending",
+      "reason": "HTTP 403"
+    },
+    {
+      "name": "Overgear",
+      "url": "https://overgear.com/guides/gta-6/endings/",
+      "reason": "HTTP 403"
+    }
+  ],
+  "leaves": [
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Professional / Hardened > jprofile: Professional / Hardened > savings: Under $500k",
+      "count": 32,
+      "result": "Sources disagree",
+      "verdict": "disputed",
+      "agree": [
+        "beebom",
+        "conquestcapped",
+        "gamerant"
+      ],
+      "dissent": [
+        "duuro",
+        "gtabase",
+        "gtascoop",
+        "heistatlas",
+        "mgn",
+        "powerpyx",
+        "screenrant"
+      ],
+      "note": "Break-up then Shoot, both low, under $500k. Game Rant and ConquestCapped give a Jason-on-the-run ending under $2M and Beebom gives Rocco at any amount. The rest tie Rocco to both Professional and at least $500k, and say nothing for less."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Violent / Psycho / Irredeemable > Rooftop: Stay Down or Defend Jason?: Stay Down > savings: < $2M",
+      "count": 120,
+      "result": "The Sacrifice",
+      "verdict": "majority",
+      "agree": [
+        "conquestcapped",
+        "duuro",
+        "gtabase",
+        "gtascoop",
+        "heistatlas",
+        "insider",
+        "powerpyx",
+        "screenrant"
+      ],
+      "dissent": [
+        "beebom",
+        "gamerant"
+      ],
+      "note": "Stay Down after Shoot with a poor relationship and Lucia high, under $2M. Beebom wants Crazy in Love or better, and Game Rant and PowerPyx reach Stay Down through Take Deal."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Professional / Hardened > jprofile: Violent / Psycho / Irredeemable",
+      "count": 144,
+      "result": "Sources disagree",
+      "verdict": "disputed",
+      "agree": [
+        "conquestcapped",
+        "screenrant"
+      ],
+      "dissent": [
+        "comicbook"
+      ],
+      "note": "Jason high, Lucia low, broken up, Shoot. ConquestCapped gives a rooftop ending when only Jason is violent. No guide read gives Jason Escapes for this mix."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Professional / Hardened > jprofile: Professional / Hardened > savings: $500k",
+      "count": 32,
+      "result": "Jason Escapes with Rocco",
+      "verdict": "majority",
+      "agree": [
+        "duuro",
+        "gtabase",
+        "gtascoop",
+        "guidesfactory",
+        "heistatlas",
+        "insider",
+        "mgn",
+        "powerpyx",
+        "screenrant"
+      ],
+      "dissent": [
+        "beebom"
+      ],
+      "note": "Rocco needs a break-up, both Professional and at least $500k, sources agree. They split on the route: GTABase, Heist Atlas and Screen Rant say Shoot, PowerPyx, Guides Factory, Insider Gaming and GTAScoop say Take Deal. Game Rant and ConquestCapped accept Hardened."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Professional / Hardened > jprofile: Professional / Hardened > savings: $2M",
+      "count": 32,
+      "result": "Jason Watches from Afar",
+      "verdict": "majority",
+      "agree": [
+        "conquestcapped",
+        "gamerant",
+        "guidesfactory",
+        "powerpyx"
+      ],
+      "dissent": [],
+      "note": "Break-up, both low, $2M, Shoot: Jason watches from afar. Four guides give a distinct $2M ending. GTABase and Screen Rant state only the $500k Rocco condition, which also covers $2M."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Violent / Psycho / Irredeemable > Rooftop: Stay Down or Defend Jason?: Stay Down > savings: $2M",
+      "count": 60,
+      "result": "The Sacrifice, rich",
+      "verdict": "majority",
+      "agree": [
+        "conquestcapped",
+        "guidesfactory",
+        "heistatlas",
+        "powerpyx",
+        "screenrant"
+      ],
+      "dissent": [
+        "beebom"
+      ],
+      "note": "Stay Down, Lucia high, $2M. Two variants by savings agree across guides. PowerPyx and Guides Factory route it through Take Deal."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: Swim for It > jprofile: Professional / Hardened > lprofile: Professional / Hardened > savings: < $2M",
+      "count": 32,
+      "result": "Jason Takes the Fall",
+      "verdict": "majority",
+      "agree": [
+        "beebom",
+        "conquestcapped",
+        "duuro",
+        "gamerant",
+        "gtabase",
+        "gtascoop",
+        "guidesfactory",
+        "heistatlas",
+        "insider",
+        "mgn",
+        "powerpyx",
+        "screenrant"
+      ],
+      "dissent": [],
+      "note": "Together, Swim for It, both low, under $2M: Jason takes the fall. GTABase, Heist Atlas, Screen Rant, Duuro, MGN and PowerPyx require Hot Together. Beebom, Game Rant and ConquestCapped accept Crazy in Love (together)."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: Swim for It > jprofile: Professional / Hardened > lprofile: Violent / Psycho / Irredeemable",
+      "count": 72,
+      "result": "Sources disagree",
+      "verdict": "disputed",
+      "agree": [
+        "comicbook",
+        "conquestcapped"
+      ],
+      "dissent": [],
+      "note": "Together, Swim for It, Jason low, Lucia high. ConquestCapped and ComicBook.com say either character's profile triggers the bridge deaths. Other guides give the rule for a single profile. PowerPyx lists both as Psycho or Irredeemable."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: Swim for It > jprofile: Violent / Psycho / Irredeemable > savings: < $2M",
+      "count": 120,
+      "result": "Dead Fish",
+      "verdict": "majority",
+      "agree": [
+        "comicbook",
+        "conquestcapped",
+        "duuro",
+        "gamerant",
+        "gtabase",
+        "guidesfactory",
+        "heistatlas",
+        "mgn",
+        "powerpyx",
+        "screenrant"
+      ],
+      "dissent": [
+        "beebom"
+      ],
+      "note": "Dead Fish, Jason high, under $2M. Violent is enough per GTABase, Screen Rant, Game Rant, ConquestCapped and Duuro. PowerPyx, Guides Factory, Beebom and ComicBook.com name only Psycho and Irredeemable."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: Swim for It > jprofile: Professional / Hardened > lprofile: Professional / Hardened > savings: $2M",
+      "count": 16,
+      "result": "Family Reunion",
+      "verdict": "majority",
+      "agree": [
+        "beebom",
+        "conquestcapped",
+        "duuro",
+        "gamerant",
+        "gtabase",
+        "gtascoop",
+        "guidesfactory",
+        "heistatlas",
+        "insider",
+        "meowdb",
+        "mgn",
+        "powerpyx",
+        "screenrant"
+      ],
+      "dissent": [],
+      "note": "Together, Swim for It, both low, $2M: Family Reunion. Most require both Professional. Game Rant, ConquestCapped and Duuro accept Hardened. ComicBook.com and Insider Gaming give $2.5M and $2M respectively."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: Swim for It > jprofile: Violent / Psycho / Irredeemable > savings: $2M",
+      "count": 60,
+      "result": "Dead Fish, rich",
+      "verdict": "confirmed",
+      "agree": [
+        "beebom",
+        "conquestcapped",
+        "gtabase",
+        "guidesfactory",
+        "powerpyx"
+      ],
+      "dissent": [],
+      "note": "Dead Fish with $2M: both shot, savings delivered to Lorena. PowerPyx, Guides Factory and Beebom state it. GTABase says savings only add a post-credits scene."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Take deal > jprofile: Professional / Hardened > lprofile: Professional / Hardened > relationship: Running on Empty / Not So Hot > savings: Under $500k",
+      "count": 32,
+      "result": "Méndez's Deal (disputed, both low)",
+      "verdict": "disputed",
+      "agree": [
+        "conquestcapped",
+        "duuro",
+        "gtabase",
+        "screenrant"
+      ],
+      "dissent": [
+        "guidesfactory",
+        "powerpyx"
+      ],
+      "note": "Take Deal, broken up, both low, under $500k. GTABase, Screen Rant, Duuro and ConquestCapped give the swamp. PowerPyx and Guides Factory give Stay Down for a Hardened pair under $2M and Rocco only from $500k."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Take deal > jprofile: Professional / Hardened > lprofile: Violent / Psycho / Irredeemable",
+      "count": 288,
+      "result": "Méndez's Deal (disputed, Lucia high)",
+      "verdict": "disputed",
+      "agree": [
+        "duuro",
+        "gtabase",
+        "screenrant"
+      ],
+      "dissent": [
+        "conquestcapped",
+        "gamerant",
+        "insider"
+      ],
+      "note": "Take Deal, Jason low, Lucia high. GTABase, Screen Rant and Duuro give the swamp whatever the profile. Game Rant puts a high profile after Take Deal on the rooftop, ConquestCapped needs both clean for the swamp, and Insider Gaming needs Professional."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Take deal > jprofile: Violent / Psycho / Irredeemable > relationship: Running on Empty / Not So Hot",
+      "count": 360,
+      "result": "Sources disagree",
+      "verdict": "disputed",
+      "agree": [
+        "gamerant",
+        "guidesfactory",
+        "powerpyx"
+      ],
+      "dissent": [
+        "duuro",
+        "gtabase",
+        "gtascoop",
+        "mgn",
+        "screenrant"
+      ],
+      "note": "Take Deal, Jason high, broken up. PowerPyx, Guides Factory and Game Rant give a rooftop ending. GTABase, Screen Rant, Duuro, MGN and GTAScoop give the swamp."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Take deal > jprofile: Professional / Hardened > lprofile: Professional / Hardened > relationship: Running on Empty / Not So Hot > savings: $500k / $2M",
+      "count": 64,
+      "result": "Sources disagree",
+      "verdict": "disputed",
+      "agree": [
+        "gtascoop",
+        "guidesfactory",
+        "insider",
+        "mgn",
+        "powerpyx"
+      ],
+      "dissent": [
+        "conquestcapped",
+        "duuro",
+        "gtabase",
+        "screenrant"
+      ],
+      "note": "Take Deal, broken up, both low, $500k or more. PowerPyx, Guides Factory, Insider Gaming, GTAScoop and MGN give Rocco. GTABase, Screen Rant, Duuro and ConquestCapped give the swamp."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Take deal > jprofile: Professional / Hardened > lprofile: Professional / Hardened > relationship: Crazy in Love / Hot Together",
+      "count": 96,
+      "result": "Méndez's Deal",
+      "verdict": "majority",
+      "agree": [
+        "beebom",
+        "duuro",
+        "gamerant",
+        "gtabase",
+        "insider",
+        "screenrant"
+      ],
+      "dissent": [
+        "conquestcapped"
+      ],
+      "note": "Take Deal with a couple still together and both low: swamp. ConquestCapped says such a couple has no deal option, because Jason shoots Mendez."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Take deal > jprofile: Violent / Psycho / Irredeemable > relationship: Crazy in Love / Hot Together",
+      "count": 360,
+      "result": "Méndez's Deal",
+      "verdict": "majority",
+      "agree": [
+        "beebom",
+        "duuro",
+        "gtabase",
+        "gtascoop",
+        "meowdb",
+        "mgn",
+        "screenrant"
+      ],
+      "dissent": [
+        "conquestcapped",
+        "gamerant"
+      ],
+      "note": "Take Deal, Jason high, together: swamp. Game Rant gives Stay Down or Defend Jason, and ConquestCapped needs both clean for the swamp."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Violent / Psycho / Irredeemable > Rooftop: Stay Down or Defend Jason?: Defend Jason > savings: < $2M",
+      "count": 120,
+      "result": "Defend Jason",
+      "verdict": "majority",
+      "agree": [
+        "beebom",
+        "conquestcapped",
+        "duuro",
+        "gtabase",
+        "gtascoop",
+        "guidesfactory",
+        "heistatlas",
+        "insider",
+        "meowdb",
+        "mgn",
+        "powerpyx",
+        "screenrant"
+      ],
+      "dissent": [
+        "comicbook",
+        "gamerant"
+      ],
+      "note": "Defend Jason, Lucia high, under $2M. Relationship and route differ: most say Shoot with a poor relationship. Game Rant says Take Deal with a together couple, ComicBook.com says Take Deal and no romance effect."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Violent / Psycho / Irredeemable > Rooftop: Stay Down or Defend Jason?: Defend Jason > savings: $2M",
+      "count": 60,
+      "result": "Defend Jason, rich",
+      "verdict": "majority",
+      "agree": [
+        "beebom",
+        "gtabase",
+        "gtascoop",
+        "powerpyx"
+      ],
+      "dissent": [
+        "comicbook",
+        "gamerant"
+      ],
+      "note": "Defend Jason with $2M: both die and savings go to Lorena. Beebom and GTAScoop state the variant. Routes differ as above."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: No Surrender > savings: < $2M",
+      "count": 200,
+      "result": "Bonnie & Clyde",
+      "verdict": "confirmed",
+      "agree": [
+        "beebom",
+        "comicbook",
+        "conquestcapped",
+        "duuro",
+        "gamerant",
+        "gtabase",
+        "gtascoop",
+        "guidesfactory",
+        "heistatlas",
+        "insider",
+        "meowdb",
+        "mgn",
+        "powerpyx",
+        "screenrant"
+      ],
+      "dissent": [],
+      "note": "No Surrender at the bridge ends in death whatever the profile or savings."
+    },
+    {
+      "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: No Surrender > savings: $2M",
+      "count": 100,
+      "result": "Bonnie & Clyde, rich",
+      "verdict": "confirmed",
+      "agree": [
+        "beebom",
+        "comicbook",
+        "gtabase",
+        "gtascoop",
+        "guidesfactory",
+        "insider",
+        "powerpyx"
+      ],
+      "dissent": [],
+      "note": "No Surrender with $2M: death plus a credits scene delivering the money."
+    }
+  ]
+}

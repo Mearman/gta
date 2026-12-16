@@ -24,6 +24,10 @@ Each ending is the AND of the starting-state levels it needs, drawn as wires fro
 
 The drawing keeps its geometry at every width, and `test/gates.mjs` checks it: no gate overlaps another, no wire runs through a gate or a node, wires of different colours cross only where one hops over the other, and parallel wires keep a minimum clearance.
 
+## Verification
+
+`node scripts/permutations.mjs` walks the tree for every combination of the inputs (decisions, relationship, both profiles, savings, and the bridge and rooftop choices) and lists the ending each reaches. `data/verification.json` records, for each path through the tree, how many combinations it covers, which guides agree or dissent with a link and a Wayback snapshot, and a verdict of confirmed, majority or disputed. `test/permutations.mjs` fails when a combination reaches no outcome, when the file and the tree list different paths or counts, or when a path is disputed in one and not the other.
+
 ## Spoilers
 
 The first screen asks how to open the chart. **Show everything** is the page as it has always been. **Hide spoilers** blurs every node except the starting-state inputs: the outcomes, the endings and their lines, the decision options and the table rows. The wires and the shape of the chart stay visible, and the blurred text is hidden from screen readers too, which hear "Hidden. Activate to reveal".
