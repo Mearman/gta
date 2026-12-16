@@ -26,7 +26,7 @@ The drawing keeps its geometry at every width, and `test/gates.mjs` checks it: n
 
 ## Verification
 
-`node scripts/permutations.mjs` walks the tree for every combination of the inputs (decisions, relationship, both profiles, savings, and the bridge and rooftop choices) and lists the ending each reaches. `data/verification.json` records, for each path through the tree, how many combinations it covers, which guides agree or dissent with a link and a Wayback snapshot, and a verdict of confirmed, majority or disputed. `test/permutations.mjs` fails when a combination reaches no outcome, when the file and the tree list different paths or counts, or when a path is disputed in one and not the other.
+`node scripts/permutations.mjs --csv` prints one line per combination with its ending and the verdict, agreeing guides and dissenting guides of its path. `node scripts/permutations.mjs` walks the tree for every combination of the inputs (decisions, relationship, both profiles, savings, and the bridge and rooftop choices) and lists the ending each reaches. `data/verification.json` records, for each path through the tree, how many combinations it covers, which guides agree or dissent with a link and a Wayback snapshot of every guide, and a verdict of confirmed, majority or disputed. A path whose guides dissent says "Sources disagree" in its ending text. `test/permutations.mjs` fails when a combination reaches no outcome, when the file and the tree list different paths or counts, or when a path is disputed in one and not the other.
 
 ## Spoilers
 

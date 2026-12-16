@@ -3,113 +3,124 @@
     "gtabase": {
       "name": "GTABase",
       "url": "https://www.gtabase.com/gta-6/articles/gta-6-endings-explained",
-      "wayback": "http://web.archive.org/web/20261204050616/https://www.gtabase.com/gta-6/articles/gta-6-endings-explained",
-      "waybackNote": null
+      "wayback": "http://web.archive.org/web/20261204050616/https://www.gtabase.com/gta-6/articles/gta-6-endings-explained"
     },
     "powerpyx": {
       "name": "PowerPyx",
       "url": "https://www.powerpyx.com/gta-6-all-endings-guide/",
-      "wayback": "http://web.archive.org/web/20261203063149/https://www.powerpyx.com/gta-6-all-endings-guide/",
-      "waybackNote": null
+      "wayback": "http://web.archive.org/web/20261203063149/https://www.powerpyx.com/gta-6-all-endings-guide/"
     },
     "heistatlas": {
       "name": "Heist Atlas",
       "url": "https://heistatlas.com/en/guide/endings/",
-      "wayback": "http://web.archive.org/web/20261204140913/https://heistatlas.com/en/guide/endings/",
-      "waybackNote": null
+      "wayback": "http://web.archive.org/web/20261204140913/https://heistatlas.com/en/guide/endings/"
     },
     "screenrant": {
       "name": "Screen Rant",
       "url": "https://screenrant.com/gta-6-complete-ending-guide/",
-      "wayback": "http://web.archive.org/web/20261215092459/https://screenrant.com/gta-6-complete-ending-guide/",
-      "waybackNote": null
+      "wayback": "http://web.archive.org/web/20261215092459/https://screenrant.com/gta-6-complete-ending-guide/"
     },
     "beebom": {
       "name": "Beebom",
       "url": "https://beebom.com/gta-6-endings/",
-      "wayback": "http://web.archive.org/web/20261207134308/https://beebom.com/gta-6-endings/",
-      "waybackNote": null
+      "wayback": "http://web.archive.org/web/20261207134308/https://beebom.com/gta-6-endings/"
     },
     "guidesfactory": {
       "name": "Guides Factory",
       "url": "https://guides-factory.com/guides/gta-6-endings-guide",
-      "wayback": null,
-      "waybackNote": "the availability API returned no snapshot"
+      "wayback": "http://web.archive.org/web/20261216114708/https://guides-factory.com/guides/gta-6-endings-guide"
     },
     "insider": {
       "name": "Insider Gaming",
       "url": "https://insider-gaming.com/all-gta-6-endings-explained-how-to-get-best-ending/",
-      "wayback": "http://web.archive.org/web/20261126215726/https://insider-gaming.com/all-gta-6-endings-explained-how-to-get-best-ending/",
-      "waybackNote": null
+      "wayback": "http://web.archive.org/web/20261126215726/https://insider-gaming.com/all-gta-6-endings-explained-how-to-get-best-ending/"
     },
     "comicbook": {
       "name": "ComicBook.com",
       "url": "https://comicbook.com/gaming/list/every-known-ending-of-gta-6-explained-how-to-unlock-each-of-them/",
-      "wayback": "http://web.archive.org/web/20261129095351/https://comicbook.com/gaming/list/every-known-ending-of-gta-6-explained-how-to-unlock-each-of-them/",
-      "waybackNote": null
+      "wayback": "http://web.archive.org/web/20261129095351/https://comicbook.com/gaming/list/every-known-ending-of-gta-6-explained-how-to-unlock-each-of-them/"
     },
     "gamerant": {
       "name": "Game Rant",
       "url": "https://gamerant.com/gta-6-all-endings-requirements/",
-      "wayback": "http://web.archive.org/web/20261203084403/https://gamerant.com/gta-6-all-endings-requirements/",
-      "waybackNote": null
+      "wayback": "http://web.archive.org/web/20261203084403/https://gamerant.com/gta-6-all-endings-requirements/"
     },
     "conquestcapped": {
       "name": "ConquestCapped",
       "url": "https://conquestcapped.com/guides/gta-6/endings/",
-      "wayback": "http://web.archive.org/web/20261206085444/https://conquestcapped.com/guides/gta-6/endings/",
-      "waybackNote": null
+      "wayback": "http://web.archive.org/web/20261206085444/https://conquestcapped.com/guides/gta-6/endings/"
     },
     "mgn": {
       "name": "MGN",
       "url": "https://gta6.mgn.gg/endings",
-      "wayback": null,
-      "waybackNote": "the availability API returned no snapshot"
+      "wayback": "http://web.archive.org/web/20261216113306/https://gta6.mgn.gg/endings"
     },
     "duuro": {
       "name": "Duuro Plays",
       "url": "https://duuro.net/blog/gta-6-endings",
-      "wayback": null,
-      "waybackNote": "the availability API returned no snapshot"
+      "wayback": "http://web.archive.org/web/20261216114751/https://duuro.net/blog/gta-6-endings"
     },
     "meowdb": {
       "name": "MeowDB",
       "url": "https://meowdb.com/gta6/endings",
-      "wayback": "http://web.archive.org/web/20261213094101/https://meowdb.com/gta6/endings",
-      "waybackNote": null
+      "wayback": "http://web.archive.org/web/20261213094101/https://meowdb.com/gta6/endings"
     },
     "gtascoop": {
       "name": "GTAScoop",
       "url": "https://gtascoop.com/guides/gta-6-endings/",
-      "wayback": null,
-      "waybackNote": "the availability API returned no snapshot"
+      "wayback": "http://web.archive.org/web/20261216114709/https://gtascoop.com/guides/gta-6-endings/"
+    },
+    "game8": {
+      "name": "Game8",
+      "url": "https://game8.co/games/GTA-6/archives/639471",
+      "wayback": "http://web.archive.org/web/20261216114708/https://game8.co/games/GTA-6/archives/639471"
+    },
+    "tech4gamers": {
+      "name": "Tech4Gamers",
+      "url": "https://gta.tech4gamers.com/gta-6/story/endings/",
+      "wayback": "http://web.archive.org/web/20261216114708/https://gta.tech4gamers.com/gta-6/story/endings/"
+    },
+    "vgc": {
+      "name": "VGC",
+      "url": "https://videogameschronicle.com/guide/gta-6-all-endings-explained-how-to-get-every-ending",
+      "wayback": "http://web.archive.org/web/20261216114758/https://www.videogameschronicle.com/guide/gta-6-all-endings-explained-how-to-get-every-ending/"
+    },
+    "gameleap": {
+      "name": "GameLeap",
+      "url": "https://www.gameleap.com/articles/gta-6-endings-best-ending",
+      "wayback": "http://web.archive.org/web/20261216114848/https://www.gameleap.com/articles/gta-6-endings-best-ending"
+    },
+    "pcgamer": {
+      "name": "PC Gamer",
+      "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings/",
+      "wayback": "http://web.archive.org/web/20261210003116/https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings/"
+    },
+    "gamesradar": {
+      "name": "GamesRadar",
+      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-endings/",
+      "wayback": "http://web.archive.org/web/20261212175942/https://www.gamesradar.com/games/grand-theft-auto/gta-6-endings/"
     }
   },
   "unread": [
     {
-      "name": "PC Gamer",
-      "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings/",
-      "reason": "article body truncated in the live page and in the snapshot of 2026-12-10"
-    },
-    {
-      "name": "GamesRadar",
-      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-endings/",
-      "reason": "page body not returned"
-    },
-    {
       "name": "Retrobroker",
       "url": "https://retrobroker.com/en-US/us/blog/gta-6-endings-guide-outcomes",
-      "reason": "HTTP 403"
+      "reason": "HTTP 403 on every route tried, and no Wayback snapshot"
     },
     {
       "name": "MetaForge",
       "url": "https://metaforge.app/gta-6/gta-6-endings-how-to-get-every-ending",
-      "reason": "HTTP 403"
+      "reason": "HTTP 403 on every route tried, and no Wayback snapshot"
     },
     {
       "name": "Overgear",
       "url": "https://overgear.com/guides/gta-6/endings/",
-      "reason": "HTTP 403"
+      "reason": "HTTP 403 on every route tried, and no Wayback snapshot"
+    },
+    {
+      "name": "Ragequit",
+      "url": "https://ragequit.gg/",
+      "reason": "no GTA 6 endings guide exists on the site: its sitemaps list only news items, and the likely guide addresses return 404"
     }
   ],
   "leaves": [
@@ -121,6 +132,7 @@
       "agree": [
         "beebom",
         "conquestcapped",
+        "game8",
         "gamerant"
       ],
       "dissent": [
@@ -142,16 +154,22 @@
       "agree": [
         "conquestcapped",
         "duuro",
+        "game8",
+        "gameleap",
+        "gamesradar",
         "gtabase",
         "gtascoop",
         "heistatlas",
         "insider",
+        "pcgamer",
         "powerpyx",
-        "screenrant"
+        "screenrant",
+        "tech4gamers"
       ],
       "dissent": [
         "beebom",
-        "gamerant"
+        "gamerant",
+        "vgc"
       ],
       "note": "Stay Down after Shoot with a poor relationship and Lucia high, under $2M. Beebom wants Crazy in Love or better, and Game Rant and PowerPyx reach Stay Down through Take Deal."
     },
@@ -162,6 +180,7 @@
       "verdict": "disputed",
       "agree": [
         "conquestcapped",
+        "game8",
         "screenrant"
       ],
       "dissent": [
@@ -176,14 +195,18 @@
       "verdict": "majority",
       "agree": [
         "duuro",
+        "gameleap",
         "gtabase",
         "gtascoop",
         "guidesfactory",
         "heistatlas",
         "insider",
         "mgn",
+        "pcgamer",
         "powerpyx",
-        "screenrant"
+        "screenrant",
+        "tech4gamers",
+        "vgc"
       ],
       "dissent": [
         "beebom"
@@ -197,7 +220,9 @@
       "verdict": "majority",
       "agree": [
         "conquestcapped",
+        "game8",
         "gamerant",
+        "gamesradar",
         "guidesfactory",
         "powerpyx"
       ],
@@ -211,6 +236,9 @@
       "verdict": "majority",
       "agree": [
         "conquestcapped",
+        "game8",
+        "gameleap",
+        "gamesradar",
         "guidesfactory",
         "heistatlas",
         "powerpyx",
@@ -230,7 +258,10 @@
         "beebom",
         "conquestcapped",
         "duuro",
+        "game8",
+        "gameleap",
         "gamerant",
+        "gamesradar",
         "gtabase",
         "gtascoop",
         "guidesfactory",
@@ -238,7 +269,9 @@
         "insider",
         "mgn",
         "powerpyx",
-        "screenrant"
+        "screenrant",
+        "tech4gamers",
+        "vgc"
       ],
       "dissent": [],
       "note": "Together, Swim for It, both low, under $2M: Jason takes the fall. GTABase, Heist Atlas, Screen Rant, Duuro, MGN and PowerPyx require Hot Together. Beebom, Game Rant and ConquestCapped accept Crazy in Love (together)."
@@ -250,10 +283,13 @@
       "verdict": "disputed",
       "agree": [
         "comicbook",
-        "conquestcapped"
+        "conquestcapped",
+        "game8"
       ],
-      "dissent": [],
-      "note": "Together, Swim for It, Jason low, Lucia high. ConquestCapped and ComicBook.com say either character's profile triggers the bridge deaths. Other guides give the rule for a single profile. PowerPyx lists both as Psycho or Irredeemable."
+      "dissent": [
+        "gamesradar"
+      ],
+      "note": "Together, Swim for It, Jason low, Lucia high. ConquestCapped and ComicBook.com say either character's profile triggers the bridge deaths. Other guides give the rule for a single profile. PowerPyx lists both as Psycho or Irredeemable. Game8 says either character's profile is enough and GamesRadar says both must be high."
     },
     {
       "path": "Shoot Mendez or take his deal?: Shoot > relationship: Crazy in Love / Hot Together > Bridge: Swim for It or No Surrender?: Swim for It > jprofile: Violent / Psycho / Irredeemable > savings: < $2M",
@@ -264,16 +300,22 @@
         "comicbook",
         "conquestcapped",
         "duuro",
+        "game8",
         "gamerant",
+        "gamesradar",
         "gtabase",
         "guidesfactory",
         "heistatlas",
         "mgn",
+        "pcgamer",
         "powerpyx",
-        "screenrant"
+        "screenrant",
+        "tech4gamers",
+        "vgc"
       ],
       "dissent": [
-        "beebom"
+        "beebom",
+        "gameleap"
       ],
       "note": "Dead Fish, Jason high, under $2M. Violent is enough per GTABase, Screen Rant, Game Rant, ConquestCapped and Duuro. PowerPyx, Guides Factory, Beebom and ComicBook.com name only Psycho and Irredeemable."
     },
@@ -286,7 +328,10 @@
         "beebom",
         "conquestcapped",
         "duuro",
+        "game8",
+        "gameleap",
         "gamerant",
+        "gamesradar",
         "gtabase",
         "gtascoop",
         "guidesfactory",
@@ -294,8 +339,11 @@
         "insider",
         "meowdb",
         "mgn",
+        "pcgamer",
         "powerpyx",
-        "screenrant"
+        "screenrant",
+        "tech4gamers",
+        "vgc"
       ],
       "dissent": [],
       "note": "Together, Swim for It, both low, $2M: Family Reunion. Most require both Professional. Game Rant, ConquestCapped and Duuro accept Hardened. ComicBook.com and Insider Gaming give $2.5M and $2M respectively."
@@ -308,6 +356,7 @@
       "agree": [
         "beebom",
         "conquestcapped",
+        "gamesradar",
         "gtabase",
         "guidesfactory",
         "powerpyx"
@@ -323,7 +372,10 @@
       "agree": [
         "conquestcapped",
         "duuro",
+        "game8",
+        "gamesradar",
         "gtabase",
+        "pcgamer",
         "screenrant"
       ],
       "dissent": [
@@ -344,10 +396,12 @@
       ],
       "dissent": [
         "conquestcapped",
+        "game8",
         "gamerant",
+        "gamesradar",
         "insider"
       ],
-      "note": "Take Deal, Jason low, Lucia high. GTABase, Screen Rant and Duuro give the swamp whatever the profile. Game Rant puts a high profile after Take Deal on the rooftop, ConquestCapped needs both clean for the swamp, and Insider Gaming needs Professional."
+      "note": "Take Deal, Jason low, Lucia high. GTABase, Screen Rant and Duuro give the swamp whatever the profile. Game Rant puts a high profile after Take Deal on the rooftop, ConquestCapped needs both clean for the swamp, and Insider Gaming needs Professional. Game8 and GamesRadar give the swamp only when both profiles are Hardened or Professional."
     },
     {
       "path": "Shoot Mendez or take his deal?: Take deal > jprofile: Violent / Psycho / Irredeemable > relationship: Running on Empty / Not So Hot",
@@ -374,19 +428,25 @@
       "result": "Sources disagree",
       "verdict": "disputed",
       "agree": [
+        "gameleap",
         "gtascoop",
         "guidesfactory",
         "insider",
         "mgn",
-        "powerpyx"
+        "pcgamer",
+        "powerpyx",
+        "tech4gamers",
+        "vgc"
       ],
       "dissent": [
         "conquestcapped",
         "duuro",
+        "game8",
+        "gamesradar",
         "gtabase",
         "screenrant"
       ],
-      "note": "Take Deal, broken up, both low, $500k or more. PowerPyx, Guides Factory, Insider Gaming, GTAScoop and MGN give Rocco. GTABase, Screen Rant, Duuro and ConquestCapped give the swamp."
+      "note": "Take Deal, broken up, both low, $500k or more. PowerPyx, Guides Factory, Insider Gaming, GTAScoop and MGN give Rocco. GTABase, Screen Rant, Duuro and ConquestCapped give the swamp. Game8 and GamesRadar give the swamp here."
     },
     {
       "path": "Shoot Mendez or take his deal?: Take deal > jprofile: Professional / Hardened > lprofile: Professional / Hardened > relationship: Crazy in Love / Hot Together",
@@ -397,14 +457,19 @@
         "beebom",
         "duuro",
         "gamerant",
+        "gamesradar",
         "gtabase",
         "insider",
-        "screenrant"
+        "pcgamer",
+        "screenrant",
+        "tech4gamers",
+        "vgc"
       ],
       "dissent": [
-        "conquestcapped"
+        "conquestcapped",
+        "game8"
       ],
-      "note": "Take Deal with a couple still together and both low: swamp. ConquestCapped says such a couple has no deal option, because Jason shoots Mendez."
+      "note": "Take Deal with a couple still together and both low: swamp. ConquestCapped says such a couple has no deal option, because Jason shoots Mendez. Game8 requires a break-up for the swamp."
     },
     {
       "path": "Shoot Mendez or take his deal?: Take deal > jprofile: Violent / Psycho / Irredeemable > relationship: Crazy in Love / Hot Together",
@@ -418,13 +483,17 @@
         "gtascoop",
         "meowdb",
         "mgn",
-        "screenrant"
+        "screenrant",
+        "tech4gamers",
+        "vgc"
       ],
       "dissent": [
         "conquestcapped",
-        "gamerant"
+        "game8",
+        "gamerant",
+        "gamesradar"
       ],
-      "note": "Take Deal, Jason high, together: swamp. Game Rant gives Stay Down or Defend Jason, and ConquestCapped needs both clean for the swamp."
+      "note": "Take Deal, Jason high, together: swamp. Game Rant gives Stay Down or Defend Jason, and ConquestCapped needs both clean for the swamp. Game8 and GamesRadar need both profiles low for the swamp."
     },
     {
       "path": "Shoot Mendez or take his deal?: Shoot > relationship: Running on Empty / Not So Hot > lprofile: Violent / Psycho / Irredeemable > Rooftop: Stay Down or Defend Jason?: Defend Jason > savings: < $2M",
@@ -435,6 +504,8 @@
         "beebom",
         "conquestcapped",
         "duuro",
+        "game8",
+        "gamesradar",
         "gtabase",
         "gtascoop",
         "guidesfactory",
@@ -442,8 +513,10 @@
         "insider",
         "meowdb",
         "mgn",
+        "pcgamer",
         "powerpyx",
-        "screenrant"
+        "screenrant",
+        "tech4gamers"
       ],
       "dissent": [
         "comicbook",
@@ -458,6 +531,7 @@
       "verdict": "majority",
       "agree": [
         "beebom",
+        "gamesradar",
         "gtabase",
         "gtascoop",
         "powerpyx"
@@ -478,7 +552,10 @@
         "comicbook",
         "conquestcapped",
         "duuro",
+        "game8",
+        "gameleap",
         "gamerant",
+        "gamesradar",
         "gtabase",
         "gtascoop",
         "guidesfactory",
@@ -486,8 +563,11 @@
         "insider",
         "meowdb",
         "mgn",
+        "pcgamer",
         "powerpyx",
-        "screenrant"
+        "screenrant",
+        "tech4gamers",
+        "vgc"
       ],
       "dissent": [],
       "note": "No Surrender at the bridge ends in death whatever the profile or savings."
@@ -500,10 +580,13 @@
       "agree": [
         "beebom",
         "comicbook",
+        "gameleap",
+        "gamesradar",
         "gtabase",
         "gtascoop",
         "guidesfactory",
         "insider",
+        "pcgamer",
         "powerpyx"
       ],
       "dissent": [],
