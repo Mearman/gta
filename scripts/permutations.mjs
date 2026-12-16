@@ -41,7 +41,7 @@ export function resolve(data, assignment) {
     path.push(`${node.choice ?? node.check}: ${matches[0].answer}`);
     node = matches[0].then;
   }
-  return { ending: node.ending, disputed: node.variant?.status === "Disputed", path };
+  return { ending: node.ending, text: node.text, disputed: node.variant?.status === "Disputed", path };
 }
 
 /** Every assignment of every input, whether or not the tree reads it on that path. */
@@ -59,8 +59,24 @@ export function table(data) {
   return [...assignments(data)].map((a) => ({ ...a, ...resolve(data, a) }));
 }
 
+/** One line per combination: the inputs, the ending, and the verdict of the path it follows in data/verification.json. */
+export async function csv(data) {
+  const verification = JSON.parse(await readFile(new URL("../data/verification.json", import.meta.url), "utf8"));
+  const verdicts = new Map(verification.leaves.map((l) => [l.path, l]));
+  const { choices, checks } = inputs(data);
+  const cols = [...choices.keys(), ...Object.keys(checks)];
+  const quote = (v) => `"${String(v).replaceAll('"', '""')}"`;
+  const lines = [[...cols, "outcome", "verdict", "agree", "dissent"].map(quote).join(",")];
+  table(data).forEach((r) => {
+    const l = verdicts.get(r.path.join(" > "));
+    lines.push([...cols.map((c) => r.choices[c] ?? r.checks[c]), r.ending ?? "Sources disagree", l.verdict, l.agree.join(" "), l.dissent.join(" ")].map(quote).join(","));
+  });
+  return lines.join("\n");
+}
+
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const data = await loadData();
+  if (process.argv.includes("--csv")) { console.log(await csv(data)); process.exit(0); }
   const rows = table(data);
   const by = new Map();
   rows.forEach((r) => { const k = r.ending ?? (r.dispute !== undefined ? `DISPUTE ${r.dispute.slice(0, 50)}` : `ERROR ${r.error}`); by.set(k, (by.get(k) ?? 0) + 1); });

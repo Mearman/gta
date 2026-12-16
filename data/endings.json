@@ -160,7 +160,7 @@
                                 "answer": "< $2M",
                                 "then": {
                                   "ending": "Dead Fish",
-                                  "text": "Jason gets out armed and police shoot both on the bridge. Tommy stays with Lucia's family. Letting the Exit prompt expire after Swim for It also ends here. Sources disagree on whether Violent is enough or only Psycho or Irredeemable, and on whether one of the two or both must be.",
+                                  "text": "Jason gets out armed and police shoot both on the bridge. Tommy stays with Lucia's family. Letting the Exit prompt expire after Swim for It also ends here. Sources disagree on whether Violent is enough or only Psycho or Irredeemable, and on whether one of the two or both must be. Sources disagree: Beebom, ComicBook.com, PowerPyx and Guides Factory name only Psycho and Irredeemable.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",
@@ -313,7 +313,7 @@
                                 "answer": "$500k",
                                 "then": {
                                   "ending": "Jason Escapes with Rocco",
-                                  "text": "No prompt. Lucia is arrested buying Jason time, then pardoned, and raises Tommy. Two years later Jason leaves a bag of cash at her door and drives off with the dog Rocco. The main scene is also known as Separate Ways. Several guides require Professional, not Hardened, and most reach it by taking the deal after the break-up rather than by shooting.",
+                                  "text": "No prompt. Lucia is arrested buying Jason time, then pardoned, and raises Tommy. Two years later Jason leaves a bag of cash at her door and drives off with the dog Rocco. The main scene is also known as Separate Ways. Several guides require Professional, not Hardened, and most reach it by taking the deal after the break-up rather than by shooting. Sources disagree: Beebom gives Rocco at any savings, and Game Rant and ConquestCapped accept Hardened.",
                                   "outcomes": [
                                     "jfree",
                                     "llive",
@@ -365,7 +365,7 @@
                                 "answer": "< $2M",
                                 "then": {
                                   "ending": "The Sacrifice",
-                                  "text": "Jason is shot shielding Lucia. She takes the deal but leaves Tommy with Lorena and goes back to robbery. The main scene is also known as Sacrificial Lamb. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot.",
+                                  "text": "Jason is shot shielding Lucia. She takes the deal but leaves Tommy with Lorena and goes back to robbery. The main scene is also known as Sacrificial Lamb. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Sources disagree: Beebom wants Crazy in Love or better, and Game Rant reaches Stay Down through Take Deal.",
                                   "outcomes": [
                                     "jdie",
                                     "llive",
@@ -380,7 +380,7 @@
                                 "answer": "$2M",
                                 "then": {
                                   "ending": "The Sacrifice, rich",
-                                  "text": "Jason is shot shielding Lucia. Two years later she has Abe deliver the savings to her family, watches them from a distance and rides away. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot.",
+                                  "text": "Jason is shot shielding Lucia. Two years later she has Abe deliver the savings to her family, watches them from a distance and rides away. Two guides say she reunites with Tommy instead, and some reach this ending by taking the deal. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Sources disagree: Beebom wants Crazy in Love or better, and some guides reach Stay Down through Take Deal.",
                                   "outcomes": [
                                     "jdie",
                                     "llive",
@@ -404,7 +404,7 @@
                                 "answer": "< $2M",
                                 "then": {
                                   "ending": "Defend Jason",
-                                  "text": "Lucia opens fire to protect Jason and both are killed. Tommy stays with Lucia's family. Also known as Suicidal Tendencies. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot.",
+                                  "text": "Lucia opens fire to protect Jason and both are killed. Tommy stays with Lucia's family. Also known as Suicidal Tendencies. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Sources disagree: Game Rant and ComicBook.com reach this after Take Deal instead of Shoot.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",
@@ -419,7 +419,7 @@
                                 "answer": "$2M",
                                 "then": {
                                   "ending": "Defend Jason, rich",
-                                  "text": "Both are killed in the shootout. Two years later Abe delivers the $2M to Lorena for Tommy. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot.",
+                                  "text": "Both are killed in the shootout. Two years later Abe delivers the $2M to Lorena for Tommy. Several guides place this ending after Take Deal with a broken-up couple instead of after Shoot. Sources disagree: Game Rant and ComicBook.com reach this after Take Deal instead of Shoot.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",
@@ -456,7 +456,7 @@
                     "answer": "Crazy in Love / Hot Together",
                     "then": {
                       "ending": "Méndez's Deal",
-                      "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Most sources agree when the couple is still together: Screen Rant, GTABase, Beebom and Duuro give it for any relationship and any profile. ConquestCapped says a together couple with clean profiles has no deal option, and Game Rant puts a high profile on the rooftop after Take Deal. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped.",
+                      "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Most sources agree when the couple is still together: Screen Rant, GTABase, Beebom and Duuro give it for any relationship and any profile. ConquestCapped says a together couple with clean profiles has no deal option, and Game Rant puts a high profile on the rooftop after Take Deal. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped. Sources disagree: ConquestCapped needs both profiles clean for the swamp, and Game Rant gives a rooftop ending after Take Deal.",
                       "outcomes": [
                         "jdie",
                         "ldie",
@@ -490,7 +490,7 @@
                     "answer": "Violent / Psycho / Irredeemable",
                     "then": {
                       "ending": "Méndez's Deal (disputed, Lucia high)",
-                      "text": "Jason low, Lucia high. One source gives the swamp because one of them is Violent or worse. The other requires Lucia to be low.",
+                      "text": "Sources disagree. Jason low, Lucia high. One source gives the swamp because one of them is Violent or worse. The other requires Lucia to be low.",
                       "outcomes": [
                         "jdie",
                         "ldie",
@@ -515,7 +515,7 @@
                           "answer": "Crazy in Love / Hot Together",
                           "then": {
                             "ending": "Méndez's Deal",
-                            "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Most sources agree when the couple is still together: Screen Rant, GTABase, Beebom and Duuro give it for any relationship and any profile. ConquestCapped says a together couple with clean profiles has no deal option, and Game Rant puts a high profile on the rooftop after Take Deal. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped.",
+                            "text": "Mendez betrays them and has them driven to the swamp and executed. In the credits he runs for office while Cal gives the TV the finger. Most sources agree when the couple is still together: Screen Rant, GTABase, Beebom and Duuro give it for any relationship and any profile. ConquestCapped says a together couple with clean profiles has no deal option, and Game Rant puts a high profile on the rooftop after Take Deal. A $2M scene is a rumour. The last shot shows two skulls with bullet holes in the mud beside an alligator, and Cal's post-credits scene is skipped. Sources disagree: ConquestCapped says a together couple with clean profiles gets no deal option.",
                             "outcomes": [
                               "jdie",
                               "ldie",
@@ -540,7 +540,7 @@
                                 "answer": "Under $500k",
                                 "then": {
                                   "ending": "Méndez's Deal (disputed, both low)",
-                                  "text": "Both low and broken up. One source gives the swamp whenever Lucia is low. The other says this couple gets a rooftop ending instead. Five guides instead give Jason Escapes with Rocco here when both are Professional and at least $500k is saved, and one gives Stay Down for a Hardened pair.",
+                                  "text": "Sources disagree. Both low and broken up. One source gives the swamp whenever Lucia is low. The other says this couple gets a rooftop ending instead. Five guides instead give Jason Escapes with Rocco here when both are Professional and at least $500k is saved, and one gives Stay Down for a Hardened pair.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",

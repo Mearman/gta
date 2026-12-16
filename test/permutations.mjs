@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { loadData, table } from "../scripts/permutations.mjs";
+import { csv, loadData, table } from "../scripts/permutations.mjs";
 
 const verification = JSON.parse(await readFile(new URL("../data/verification.json", import.meta.url), "utf8"));
 const data = await loadData();
@@ -27,10 +27,10 @@ describe("permutations of the inputs", () => {
     verification.leaves.forEach((l) => assert.equal(disputed.has(l.path), l.verdict === "disputed", l.path));
   });
 
-  it("every verdict names sources that were read, each with an address and a snapshot or the reason there is none", () => {
+  it("every verdict names sources that were read, each with an address and a Wayback snapshot", () => {
     Object.values(verification.sources).forEach((s) => {
       assert.match(s.url, /^https:\/\//);
-      assert.ok(s.wayback === null ? typeof s.waybackNote === "string" : /^http:\/\/web\.archive\.org\/web\/\d{14}\//.test(s.wayback), s.name);
+      assert.match(s.wayback, /^http:\/\/web\.archive\.org\/web\/\d{14}\//, `${s.name} has a Wayback snapshot`);
     });
     verification.leaves.forEach((l) => {
       assert.ok(VERDICTS.includes(l.verdict), l.path);
@@ -39,5 +39,21 @@ describe("permutations of the inputs", () => {
       assert.ok(l.note.length > 0);
     });
     verification.unread.forEach((u) => assert.ok(u.reason.length > 0, `${u.name} says why it was not read`));
+  });
+
+  it("a path with dissenting guides says so in its ending text", () => {
+    const withDissent = new Set(verification.leaves.filter((l) => l.dissent.length > 0).map((l) => l.path));
+    const seen = new Set();
+    rows.forEach((r) => {
+      const k = r.path.join(" > ");
+      if (withDissent.has(k) && r.ending !== undefined && !seen.has(k)) { seen.add(k); assert.match(r.text, /Sources disagree/, k); }
+    });
+    assert.ok(seen.size > 0);
+  });
+
+  it("every combination is listed with the verdict of its path", async () => {
+    const lines = (await csv(data)).split("\n");
+    assert.equal(lines.length, rows.length + 1);
+    assert.ok(lines.slice(1).every((l) => /,"(confirmed|majority|disputed)",/.test(l)));
   });
 });
