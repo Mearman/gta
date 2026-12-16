@@ -99,4 +99,15 @@ describe("permutations of the inputs", () => {
     const { stdout } = await promisify(execFile)(process.execPath, [new URL("../scripts/permutations.mjs", import.meta.url).pathname, "--csv"], { maxBuffer: 1 << 28 });
     assert.equal(stdout.trimEnd().split("\n").length, rows.length + 1);
   });
+
+  it("a path that some guide's rules contradict says so in its ending text", async () => {
+    const rules = await loadRules();
+    const unmarked = new Set();
+    rows.forEach((r) => {
+      if (r.ending === undefined) { return; }
+      const contradicted = predictions(rules, r).some((p) => !p.endings.includes(family(r.ending)));
+      if (contradicted && !/Sources disagree|Several guides/.test(r.text)) { unmarked.add(`${r.ending}: ${r.path.slice(-3).join(" > ")}`); }
+    });
+    assert.deepEqual([...unmarked], []);
+  });
 });

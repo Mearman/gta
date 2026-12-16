@@ -175,7 +175,7 @@
                                 "answer": "$2M",
                                 "then": {
                                   "ending": "Dead Fish, rich",
-                                  "text": "Both shot on the bridge. Two years later Abe delivers the $2M to Lorena, who buys a bigger home for Tommy. Letting the Exit prompt expire after Swim for It also ends here.",
+                                  "text": "Both shot on the bridge. Two years later Abe delivers the $2M to Lorena, who buys a bigger home for Tommy. Letting the Exit prompt expire after Swim for It also ends here. Sources disagree: Beebom and Retrobroker name only Psycho and Irredeemable, not Violent.",
                                   "outcomes": [
                                     "jdie",
                                     "ldie",
@@ -219,7 +219,7 @@
                                       "answer": "$2M",
                                       "then": {
                                         "ending": "Family Reunion",
-                                        "text": "Jason is arrested so Lucia can jump. Two years later she pays $2.5M of the grown savings for his release and the family leaves together. Also known as Happily Ever After.",
+                                        "text": "Jason is arrested so Lucia can jump. Two years later she pays $2.5M of the grown savings for his release and the family leaves together. Also known as Happily Ever After. Sources disagree: Beebom, ComicBook.com and Retrobroker require Hot Together where others accept Crazy in Love, and Beebom wants both Professional where others accept Hardened.",
                                         "outcomes": [
                                           "jarrest",
                                           "llive",
@@ -328,7 +328,7 @@
                                 "answer": "$2M",
                                 "then": {
                                   "ending": "Jason Watches from Afar",
-                                  "text": "No prompt. Lucia is pardoned and buys a home with the savings. Jason watches her and Tommy from a distance, then leaves Leonida with Rocco.",
+                                  "text": "No prompt. Lucia is pardoned and buys a home with the savings. Jason watches her and Tommy from a distance, then leaves Leonida with Rocco. Sources disagree: GTABase, Screen Rant, Duuro and others give Jason Escapes with Rocco for a broken-up pair with both Professional and at least $500k, which includes $2M, and have no separate ending at $2M.",
                                   "outcomes": [
                                     "jfree",
                                     "llive",
