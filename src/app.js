@@ -561,9 +561,9 @@
     if (e.gap || v === undefined) { return; }
     e.main = v.of; e.sgroup = v.group; e.who = v.status; e.credit = v.label;
   });
-  // a credits scene that several endings share is named once, in a box those endings share
+  // a credits scene that several different endings share is named once, in a box those endings share; one ending reached by two routes keeps its own boxes
   endings.forEach(function (e) {
-    e.generic = e.gid !== null && endings.some(function (o) { return o.gid !== null && o.gid !== e.gid && o.credit === e.credit; });
+    e.generic = e.gid !== null && endings.some(function (o) { return o.gid !== null && o.gid !== e.gid && o.credit === e.credit && o.name !== e.name; });
   });
   function groupKey(e) { return e.gid !== null ? "g" + e.gid : e.sgroup !== undefined ? e.sgroup : null; }
   function subLabel(e) { return e.who !== undefined ? e.who + ": " + e.credit : e.credit; }
