@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { csv, loadData, table } from "../scripts/permutations.mjs";
+import { csv, family, loadData, loadRules, predictions, table } from "../scripts/permutations.mjs";
 
 const verification = JSON.parse(await readFile(new URL("../data/verification.json", import.meta.url), "utf8"));
 const data = await loadData();
@@ -56,5 +56,39 @@ describe("permutations of the inputs", () => {
     assert.equal(lines.length, rows.length + 1);
     assert.ok(lines.slice(1).every((l) => /,"(confirmed|majority|disputed)",/.test(l)));
     assert.ok(lines.slice(1).every((l) => l.includes("http://web.archive.org/web/")), "every combination lists at least one snapshot");
+  });
+
+  it("every rule of every guide names a guide that is a verified source and an ending the tree has", async () => {
+    const rules = await loadRules();
+    const endings = new Set();
+    rows.forEach((r) => { if (r.ending !== undefined) { endings.add(family(r.ending)); } });
+    Object.entries(rules.guides).forEach(([guide, list]) => {
+      assert.ok(verification.sources[guide] !== undefined, `${guide} is a listed source`);
+      list.forEach((rule) => assert.ok(endings.has(rule.ending), `${guide}: ${rule.ending} is an ending of the tree`));
+    });
+    // evaluating every combination resolves every macro, and throws on an unknown one
+    rows.forEach((r) => predictions(rules, r));
+  });
+
+  it("guides that speak about the same combination agree where the sources are unanimous", async () => {
+    const rules = await loadRules();
+    const unanimous = [
+      [(r) => r.choices["Shoot Mendez or take his deal?"] === "Shoot" && r.choices["Bridge: Swim for It or No Surrender?"] === "No Surrender" && r.checks.relationship === "Hot Together", "Bonnie & Clyde"],
+      [(r) => r.choices["Shoot Mendez or take his deal?"] === "Shoot" && r.choices["Bridge: Swim for It or No Surrender?"] === "Swim for It" && r.checks.relationship === "Hot Together" && r.checks.jprofile === "Professional" && r.checks.lprofile === "Professional" && r.checks.savings === "$2M", "Family Reunion"],
+    ];
+    unanimous.forEach(([select, ending]) => {
+      const chosen = rows.filter(select);
+      assert.ok(chosen.length > 0);
+      chosen.forEach((r) => predictions(rules, r).forEach((p) => assert.ok(p.endings.includes(ending), `${p.guide} for ${r.path.join(" > ")}`)));
+    });
+  });
+
+  it("a changed rule changes the listing, so the listing reads the rules", async () => {
+    const rules = await loadRules();
+    const before = rows.filter((r) => predictions(rules, r).some((p) => p.guide === "gtabase" && p.endings.includes("Dead Fish"))).length;
+    const changed = structuredClone(rules);
+    changed.guides.gtabase = changed.guides.gtabase.filter((rule) => rule.ending !== "Dead Fish");
+    const after = rows.filter((r) => predictions(changed, r).some((p) => p.guide === "gtabase" && p.endings.includes("Dead Fish"))).length;
+    assert.ok(before > 0 && after === 0);
   });
 });

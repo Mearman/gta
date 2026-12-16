@@ -59,18 +59,64 @@ export function table(data) {
   return [...assignments(data)].map((a) => ({ ...a, ...resolve(data, a) }));
 }
 
+const CHOICE_KEYS = { deal: "Shoot Mendez or take his deal?", bridge: "Bridge: Swim for It or No Surrender?", roof: "Rooftop: Stay Down or Defend Jason?" };
+const CATEGORY = { deal: "deal", bridge: "bridge", roof: "roof", rel: "rel", savings: "savings", both: "profile", either: "profile", jp: "profile", lp: "profile" };
+
+/** The tree's name for an ending without its savings variant or dispute label, so guides that do not split on those compare equal. */
+export function family(ending) {
+  return ending.replace(/, rich$/, "").replace(/ \(disputed.*\)$/, "");
+}
+
+export async function loadRules() {
+  return JSON.parse(await readFile(new URL("../data/guide-rules.json", import.meta.url), "utf8"));
+}
+
+/** Whether one rule's conditions hold for an assignment. A condition names a macro of rules.macros, so every guide reads the levels the same way. */
+function matches(rules, when, a) {
+  const set = (key) => {
+    const found = rules.macros[CATEGORY[key]][when[key]];
+    if (found === undefined) { throw new Error(`unknown ${key} macro ${when[key]}`); }
+    return found;
+  };
+  const value = { deal: a.choices[CHOICE_KEYS.deal], bridge: a.choices[CHOICE_KEYS.bridge], roof: a.choices[CHOICE_KEYS.roof], rel: a.checks.relationship, savings: a.checks.savings };
+  return Object.keys(when).every((key) => {
+    if (key === "both") { return set(key).includes(a.checks.jprofile) && set(key).includes(a.checks.lprofile); }
+    if (key === "either") { return set(key).includes(a.checks.jprofile) || set(key).includes(a.checks.lprofile); }
+    if (key === "jp") { return set(key).includes(a.checks.jprofile); }
+    if (key === "lp") { return set(key).includes(a.checks.lprofile); }
+    return set(key).includes(value[key]);
+  });
+}
+
+/**
+ * What each guide's own rules allow for one assignment: every ending a rule of the guide gives. An assignment names both a
+ * bridge and a rooftop choice although a run takes one route, so a guide that allows either route allows both endings.
+ * A guide that no rule of holds is silent and is left out.
+ */
+export function predictions(rules, assignment) {
+  return Object.entries(rules.guides).flatMap(([guide, list]) => {
+    const endings = [...new Set(list.filter((r) => matches(rules, r.when, assignment)).map((r) => r.ending))];
+    return endings.length === 0 ? [] : [{ guide, endings }];
+  });
+}
+
 /** One line per combination: the inputs, the ending, the verdict of the path it follows in data/verification.json, and each guide on either side with its Wayback snapshot. */
 export async function csv(data) {
+  const rules = await loadRules();
   const verification = JSON.parse(await readFile(new URL("../data/verification.json", import.meta.url), "utf8"));
   const verdicts = new Map(verification.leaves.map((l) => [l.path, l]));
   const { choices, checks } = inputs(data);
   const cols = [...choices.keys(), ...Object.keys(checks)];
   const snapshot = (id) => verification.sources[id].wayback;
   const quote = (v) => `"${String(v).replaceAll('"', '""')}"`;
-  const lines = [[...cols, "outcome", "verdict", "agree", "agreeSnapshots", "dissent", "dissentSnapshots"].map(quote).join(",")];
+  const lines = [[...cols, "outcome", "verdict", "agree", "agreeSnapshots", "dissent", "dissentSnapshots", "rulesAgree", "rulesContradict", "rulesSilent"].map(quote).join(",")];
   table(data).forEach((r) => {
     const l = verdicts.get(r.path.join(" > "));
-    lines.push([...cols.map((c) => r.choices[c] ?? r.checks[c]), r.ending ?? "Sources disagree", l.verdict, l.agree.join(" "), l.agree.map(snapshot).join(" "), l.dissent.join(" "), l.dissent.map(snapshot).join(" ")].map(quote).join(","));
+    const said = predictions(rules, r);
+    const own = r.ending === undefined ? undefined : family(r.ending);
+    const agree = said.filter((x) => x.endings.includes(own)).map((x) => x.guide);
+    const contradict = said.filter((x) => !x.endings.includes(own)).map((x) => `${x.guide}=${x.endings.join("/")}`);
+    lines.push([...cols.map((c) => r.choices[c] ?? r.checks[c]), r.ending ?? "Sources disagree", l.verdict, l.agree.join(" "), l.agree.map(snapshot).join(" "), l.dissent.join(" "), l.dissent.map(snapshot).join(" "), agree.join(" "), contradict.join(" "), Object.keys(rules.guides).length - said.length].map(quote).join(","));
   });
   return lines.join("\n");
 }
