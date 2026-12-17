@@ -114,6 +114,13 @@
     }
   ],
   "levels": {
+    "profile": [
+      "Professional",
+      "Hardened",
+      "Violent",
+      "Psycho",
+      "Irredeemable"
+    ],
     "relationship": [
       "Running on Empty",
       "Not So Hot",
@@ -134,6 +141,8 @@
   },
   "tree": {
     "choice": "Shoot Mendez or take his deal?",
+    "title": "Méndez",
+        "short": "Méndez",
     "branches": [
       {
         "answer": "Shoot",

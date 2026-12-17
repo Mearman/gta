@@ -1,9 +1,8 @@
 // Enumerates every full assignment of the endings inputs and the ending the tree reaches for it.
 // A choice is an input with one value per branch; a check is an input whose values are the levels in `levels`
-// (profiles use PROFILE_LEVELS). An assignment that reaches no ending, or matches two branches at a check, is reported.
+// (both profiles use the levels listed for profile). An assignment that reaches no ending, or matches two branches at a check, is reported.
 import { readFile } from "node:fs/promises";
 
-export const PROFILE_LEVELS = ["Professional", "Hardened", "Violent", "Psycho", "Irredeemable"];
 
 export async function loadData() {
   return JSON.parse(await readFile(new URL("../data/endings.json", import.meta.url), "utf8"));
@@ -19,7 +18,7 @@ export function inputs(data) {
       choices.set(node.choice, set);
     } else if (node.check !== undefined) { node.branches.forEach((b) => walk(b.then)); }
   })(data.tree);
-  const checks = { relationship: data.levels.relationship, savings: data.levels.savings, jprofile: PROFILE_LEVELS, lprofile: PROFILE_LEVELS };
+  const checks = { relationship: data.levels.relationship, savings: data.levels.savings, jprofile: data.levels.profile, lprofile: data.levels.profile };
   return { choices: new Map([...choices].map(([k, v]) => [k, [...v]])), checks };
 }
 

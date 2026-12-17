@@ -1,7 +1,7 @@
 // Link-preview metadata: what a crawler reads from the head, and the image it points at.
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { cp, mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
@@ -117,7 +117,8 @@ describe("preview image", () => {
   it("is required by the build", async () => {
     const dir = await mkdtemp(join(tmpdir(), "gta-build-"));
     try {
-      await Promise.all(["build.mjs", "package.json", "src", "data"].map((name) => cp(new URL(name, root), join(dir, name), { recursive: true })));
+      await mkdir(join(dir, "scripts"));
+      await Promise.all(["build.mjs", "package.json", "src", "data", "scripts/assemble.mjs"].map((name) => cp(new URL(name, root), join(dir, name), { recursive: true })));
       await rm(join(dir, "src", "og.png"));
       await assert.rejects(run("node", ["build.mjs"], { cwd: dir }), /og\.png/);
     } finally { await rm(dir, { recursive: true, force: true }); }

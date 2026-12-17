@@ -20,6 +20,8 @@ Open `dist/index.html` in a browser. It works straight from disk.
 
 ## Gates
 
+The data holds no gates: they are worked out from the tree and from `levels`, and the labels in either can be changed without touching the page (`test/derived-layout.mjs` renames every one and compares the drawing). The drawing is laid out for one shape of tree, a first choice of two routes, one of which has an earlier later-choice, a route with none and a second later-choice, and the page throws if the tree has another shape. The first choice's optional `"title"` names its box.
+
 Each ending is the AND of the starting-state levels it needs, drawn as wires from the starting-state panel. A level range is one OR gate. When an ending needs the same band of Jason's and Lucia's profile, one AND gate binds the two and a single wire runs on. From 1400px wide, any two inputs that three or more targets need together are joined the same way, so one wire replaces several, and it alternates the colours of the wires it joined; narrower, the gutter beside the starting state has no room for the extra track.
 
 The drawing keeps its geometry at every width, and `test/gates.mjs` checks it: no gate overlaps another, no wire runs through a gate or a node, wires of different colours cross only where one hops over the other, and parallel wires keep a minimum clearance.
@@ -84,4 +86,4 @@ Pushes to `main` build the page and publish it to GitHub Pages (`.github/workflo
 - an ending: `{ "ending": "<name>", "text": "...", "outcomes": ["<outcome key>", ...] }`, with optional `creditsScene`, `rank`, and `variant` for an ending that fills several rows.
 - a gap: `{ "dispute": "<what the guides disagree on>" }` or `{ "undocumented": true }`.
 
-Each branch is `{ "answer": "<label>", "then": <node> }`. A stat answer lists the levels it covers joined by " / ", using the names in `levels` or a key of `aliases`.
+Each branch is `{ "answer": "<label>", "then": <node> }`. A stat answer lists the levels it covers joined by " / ", using the names in `levels` (`profile` serves both Jason and Lucia) or a key of `aliases`.
