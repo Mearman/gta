@@ -128,28 +128,14 @@
   }
   // the text colour of a range, which is shown on the tint of its kind; wires of a range use it too
   var TINT_FG = { profile: themed("#1f4688", "#a9c4f5"), jprofile: themed("#1f4688", "#a9c4f5"), lprofile: themed("#14594a", "#8fdcc6"), savings: themed("#7d1b52", "#f0a6cc"), relationship: themed("#3f4650", "#c3cad4") };
-  var VALUES = {
-    profile: {
-      "Professional": { step: null, span: [0, 0.2] },
-      "Hardened": { step: null, span: [0.2, 0.4] },
-      "Violent": { step: null, span: [0.4, 0.6] },
-      "Psycho": { step: null, span: [0.6, 0.8] },
-      "Irredeemable": { step: null, span: [0.8, 1] },
-      "Hardened / Professional": { step: null, span: [0, 0.4] },
-      "Professional / Hardened": { step: null, span: [0, 0.4] },
-      "Psycho / Hardened": { step: null, span: [0.2, 0.8] },
-      "Violent / Psycho / Irredeemable": { step: null, span: [0.4, 1] }
-    },
-    savings: {},
-    relationship: {}
-  };
   function valueFor(cat, label) {
-    if (isProf(cat)) { return VALUES.profile[label]; }
-    var lv = levelsOf(cat, label);
+    // both profiles are measured on the one list of profile levels, and a profile is shown as a span, never as one step of a ramp
+    var key = isProf(cat) ? "profile" : cat;
+    var lv = levelsOf(key, label);
     if (lv.length === 0) { return undefined; }
     var lo = Math.min.apply(null, lv), hi = Math.max.apply(null, lv);
-    var n = LEVELS[cat].length;
-    return { step: lo === hi ? lo - 1 : null, span: [(lo - 1) / n, hi / n] };
+    var n = LEVELS[key].length;
+    return { step: lo === hi && isProf(cat) === false ? lo - 1 : null, span: [(lo - 1) / n, hi / n] };
   }
   function paintValue(node, cat, label) {
     var v = valueFor(cat, label);
@@ -454,7 +440,7 @@
 
   buildNode(TREE, treeEl);
   var scalesEl = document.getElementById("scales");
-  var PROFILE_LEVELS = ["Professional", "Hardened", "Violent", "Psycho", "Irredeemable"];
+  var PROFILE_LEVELS = LEVELS.profile;
   var STATE_CATS = [["jprofile", PROFILE_LEVELS], ["lprofile", PROFILE_LEVELS], ["savings", LEVELS.savings], ["relationship", LEVELS.relationship]];
   var stateEls = [];   // { cat, label, el, col }
   // a wire colour that is too dark to show on the dark page has a lighter counterpart for it
@@ -1712,6 +1698,26 @@
   }
   // HTML and CSS port: the forks and endings are ordinary elements placed by a CSS grid and a flex column.
   // Script only measures where the browser put them, then draws the wires between them.
+  // the first choice's two routes and the later choices on the one that has them, in the order the tree meets them
+  function hybridShape() {
+    var root = TREE.next;
+    function hasChoice(n) { return n.kind === "dec" && (n.cat === "choice" || n.branches.some(function (b) { return hasChoice(b.node); })); }
+    var mains = root.branches.filter(function (b) { return hasChoice(b.node); });
+    if (root.branches.length !== 2 || mains.length !== 1) { throw new Error("the diagram needs a first choice of two routes, one of which has later choices"); }
+    var seq = [];
+    (function walk(n) {
+      if (n.kind === "end") { if (seq.indexOf("direct") === -1) { seq.push("direct"); } return; }
+      // one choice can be reached by several routes: it is one fork
+      if (n.cat === "choice") { if (seq.every(function (f) { return f === "direct" || f.q !== n.q; })) { seq.push({ q: n.q, labels: n.branches.map(function (b) { return b.label; }) }); } return; }
+      n.branches.forEach(function (b) { walk(b.node); });
+    })(mains[0].node);
+    var ok = seq.length === 3 && seq[0] !== "direct" && seq[1] === "direct" && seq[2] !== "direct" && seq[0].labels.length === 2 && seq[2].labels.length === 2;
+    if (ok === false) { throw new Error("the diagram needs a later choice, a route with none, then another later choice"); }
+    var other = root.branches.filter(function (b) { return b !== mains[0]; })[0];
+    return { main: mains[0].label, other: other.label, early: seq[0], late: seq[2], rootTitle: DATA.tree.title !== undefined ? DATA.tree.title : root.q };
+  }
+  // a later choice is named by what comes before the colon in its question
+  function forkTitle(q) { var i = q.indexOf(":"); return i > 0 ? q.slice(0, i) : q; }
   function buildHybrid() {
     var host = document.getElementById("hybrid");
     while (host.firstChild !== null) { host.removeChild(host.firstChild); }
@@ -1853,17 +1859,32 @@
       hd.appendChild(box);
       return box;
     }
-    var take = firstOpt("Take deal"), shoot = firstOpt("Shoot");
-    var defend = option("Shoot", "Defend Jason"), stay = option("Shoot", "Stay Down");
-    var noSur = option("Shoot", "No Surrender"), swim = option("Shoot", "Swim for It");
-    var mendezEl = fork("mendez", "Méndez", null, [take, shoot], false);
-    var direct = byChoice("Shoot", undefined);
-    var nopEnds = direct.filter(function (e) { return e.facts.some(function (f) { return f.cat === "jprofile" && f.label === "Professional / Hardened"; }) && e.facts.some(function (f) { return f.cat === "lprofile" && f.label === "Professional / Hardened"; }); });
+    // The drawing below is laid out for one shape of tree: a first choice, then on one of its routes an earlier later-choice, a route
+    // with no later choice, and a second later-choice. Which labels fill that shape comes from the data. The slot names below
+    // (swim, noSur, stay, defend and the like) only name slots and are never compared with a label.
+    var shape = hybridShape();
+    var take = firstOpt(shape.other), shoot = firstOpt(shape.main);
+    var defend = option(shape.main, shape.late.labels[1]), stay = option(shape.main, shape.late.labels[0]);
+    var noSur = option(shape.main, shape.early.labels[1]), swim = option(shape.main, shape.early.labels[0]);
+    var mendezEl = fork("mendez", shape.rootTitle, null, [take, shoot], false);
+    var direct = byChoice(shape.main, undefined);
+    // the small AND gate leads to the endings on this route that need both profiles at their lowest band
+    function lowestBand(cat) {
+      var found;
+      (function walk(n) {
+        if (found !== undefined || n.kind !== "dec") { return; }
+        if (n.cat === cat) { found = n.branches.filter(function (b) { return expandLabel(b.label).indexOf(PROFILE_LEVELS[0]) !== -1; })[0].label; return; }
+        n.branches.forEach(function (b) { walk(b.node); });
+      })(TREE.next);
+      return found;
+    }
+    var lowJ = lowestBand("jprofile"), lowL = lowestBand("lprofile");
+    var nopEnds = direct.filter(function (e) { return e.facts.some(function (f) { return f.cat === "jprofile" && f.label === lowJ; }) && e.facts.some(function (f) { return f.cat === "lprofile" && f.label === lowL; }); });
     var loneEnds = direct.filter(function (e) { return nopEnds.indexOf(e) === -1; });
     var roofEnds = stay.ends.concat(defend.ends), bridgeEnds = swim.ends.concat(noSur.ends);
-    var roofEl = fork("roof", "Rooftop", null, [defend, stay], true);
+    var roofEl = fork("roof", forkTitle(shape.late.q), null, [defend, stay], true);
     var nopEl = fork("nop", "No prompt", null, [], true);
-    var bridgeEl = fork("bridge", "Bridge", null, [noSur, swim], true);
+    var bridgeEl = fork("bridge", forkTitle(shape.early.q), null, [noSur, swim], true);
     var forksEl = el("div", "forks");
     [roofEl, nopEl, bridgeEl].forEach(function (f) { forksEl.appendChild(f); });
     hd.appendChild(forksEl);
@@ -2090,7 +2111,7 @@
     if (sharedGroups.length > seenStay) { sharedRow(sharedGroups.slice(seenStay)); }
     rowsFor(defend.ends.filter(function (e) { return e.generic === false; }), "defend", gated[0].skip);
     // the deal's cases the guides agree on share one box; a case they disagree on is a row of its own
-    var dealEnds = byChoice("Take deal", undefined);
+    var dealEnds = byChoice(shape.other, undefined);
     groupRow(dealEnds.filter(function (e) { return e.gap === false; }), "swamp", ["jprofile", "lprofile", "relationship"], true);
     rowsFor(dealEnds.filter(function (e) { return e.gap; }), "swamp", []);
     gated.forEach(function (g) { feedFacts({ el: g.pin }, g.ends, g.common); });

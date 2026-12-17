@@ -7,8 +7,12 @@ import { chromium } from "playwright-core";
 export const SPOILER_KEY = "gta6-endings-spoiler-ack";
 export const TAP_TARGET = 44;
 
-export async function startHarness() {
-  const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
+/**
+ * Serves one page over HTTP and starts Chrome.
+ * @param {string} [page] The page to serve; the built dist/index.html when omitted.
+ */
+export async function startHarness(page) {
+  const html = page ?? await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
   const server = createServer((req, res) => {
     // the page answers at its path with or without a query; anything else is missing, as on the real host,
     // so a request for a favicon the page does not declare shows up as a console error
